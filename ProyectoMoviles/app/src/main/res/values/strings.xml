@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">retoMoviles</string>
+    <string name="tvName">Nombre:</string>
+    <string name="tvLastName">Apellido:</string>
+    <string name="tvEmail">Email:</string>
+    <string name="tvPassword">Contraseña:</string>
+    <string name="tvPasswordConfirm">Confirmar contraseña:</string>
+    <string name="tvUser">Usuario:</string>
+    <string name="tvFecNac">Fecha de nacimiento:</string>
+    <string name="tvNivel">Nivel:</string>
+    <string name="tvVideo">Video(opcional):</string>
+    <string name="tvDescripcion">Descripción:</string>
+    <string name="tvTime">Tiempo estimado(segs):</string>
+    <string name="btn_sign_up">Iniciar sesión</string>
+    <string name="btnLog_in">Registrarse</string>
+    <string name="btnGoBack">Volver atras</string>
+    <string name="btnUpdateProfile">Modificar perfil</string>
+    <string name="btnHistoric">Histórico</string>
+    <string name="btnIncomplete">Descompletar</string>
+    <string name="btnComplete">Completar</string>
+    <string name="btnIniciar">Iniciar</string>
+    <string name="btnExit_exercise">Salir del ejercicio</string>
+    <string name="btnAdd">Añadir</string>"
+    <string name="btnDelete">Eliminar</string>
+    <string name="btnModify">Modificar</string>
+</resources>

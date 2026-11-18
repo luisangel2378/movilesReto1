@@ -1,0 +1,21 @@
+package es.elorrieta.app.ProyectoMoviles.room.dao
+
+import androidx.room.Query
+
+interface EjercicioDao {
+
+    @Query("select * from Ejercicio")
+    fun getAll()
+
+    @Query("select * from Ejercicio where name = :name ")
+    fun getAllID(name: String)
+
+    @Query("insert into Ejercicio (name, `desc`, time, wID) values (:name, :desc, :time, :wID)")
+    fun registrarEjercicio(name: String, desc: String, time: Int, wID: Int)
+
+    @Query("delete from Ejercicio where id = :id")
+    fun deleteEjercicioID(id: Int)
+
+    @Query("Update Ejercicio set name = :name, `desc` = :desc, time = :time where id = :wId")
+    fun updateEjercicio(name: String, desc: String, time: Int, wId: Int)
+}
