@@ -8,6 +8,10 @@ android {
         version = release(37)
     }
 
+    configurations.all {
+        exclude(group = "com.intellij", module = "annotations")
+    }
+
     defaultConfig {
         applicationId = "es.elorrieta.app.trasteandoroom"
         minSdk = 23
