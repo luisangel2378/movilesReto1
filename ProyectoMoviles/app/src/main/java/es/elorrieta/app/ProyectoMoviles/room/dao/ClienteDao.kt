@@ -1,15 +1,13 @@
 package es.elorrieta.app.ProyectoMoviles.room.dao
 
-import androidx.room.Dao
-import androidx.room.Insert
 import androidx.room.Query
-import es.elorrieta.app.ProyectoMoviles.room.entity.Client
 
-@Dao
 interface ClienteDao {
-    @Query("select * from Client")
-    fun getAll(): List<Client>
 
-    @Insert
-    fun insertClient(client: Client)
+    @Query("select mail, pass from Client where mail = :mail and pass = :pass")
+    fun login(mail: String, pass: String)
+
+
+    @Query("insert into Client (firstName, lastName, birth, mail, pass, img) values (:firstName, :lastName, :birth, :mail, :pass, :img)")
+    fun register(firstName: String, lastName: String, birth: String, mail: String, pass: String, img: String)
 }
