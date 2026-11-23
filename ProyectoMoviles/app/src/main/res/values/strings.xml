@@ -40,4 +40,7 @@
     <string name="fecha_de_nac">fecha de Nac.</string>
     <string name="e_mail">E-mail</string>
     <string name="nombre">Nombre</string>
+    <string name="atras">Atras</string>
+    <string name="filtrar_por_nivel">Filtrar por nivel</string>
+    <string name="etFiltrar">Name</string>
 </resources>

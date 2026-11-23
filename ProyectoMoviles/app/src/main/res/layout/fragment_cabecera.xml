@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/fragmentCabecera"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -12,7 +13,7 @@
         android:layout_height="66dp"
         android:layout_weight="1"
         android:contentDescription="@string/todo"
-        android:src="@drawable/ic_launcher_foreground"
+        android:src="@drawable/logo"
         tools:ignore="ImageContrastCheck" />
 
     <TextView
@@ -33,6 +34,7 @@
         android:layout_height="66dp"
         android:layout_weight="1"
         android:contentDescription="@android:string/yes"
-        android:src="@android:drawable/ic_menu_camera"
+        android:src="@drawable/perfil"
         tools:ignore="ImageContrastCheck" />
+
 </LinearLayout>
