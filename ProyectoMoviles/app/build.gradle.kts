@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "es.elorrieta.app.trasteandoroom"
+    namespace = "es.elorrieta.app.ProyectoMoviles"
     compileSdk {
         version = release(37)
     }
@@ -13,7 +13,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "es.elorrieta.app.trasteandoroom"
+        applicationId = "es.elorrieta.app.ProyectoMoviles"
         minSdk = 23
         targetSdk = 37
         versionCode = 1
@@ -40,6 +40,7 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.recyclerview)
     implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
