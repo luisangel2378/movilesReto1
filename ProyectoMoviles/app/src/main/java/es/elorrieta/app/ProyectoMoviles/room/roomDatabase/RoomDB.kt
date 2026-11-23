@@ -8,10 +8,15 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import es.elorrieta.app.ProyectoMoviles.room.dao.ClienteDao
 import es.elorrieta.app.ProyectoMoviles.room.dao.EjercicioDao
+import es.elorrieta.app.ProyectoMoviles.room.dao.EjercicioHechoDao
 import es.elorrieta.app.ProyectoMoviles.room.dao.WorkoutDao
+import es.elorrieta.app.ProyectoMoviles.room.dao.WorkoutHechoDao
 import es.elorrieta.app.ProyectoMoviles.room.entity.Client
+import es.elorrieta.app.ProyectoMoviles.room.entity.EjercicioHecho
+import es.elorrieta.app.ProyectoMoviles.room.entity.WorkoutHecho
 
-@Database (entities = [Client::class, Ejercicio::class, Workout::class], version = 1)
+
+@Database (entities = [Client::class, Ejercicio::class, Workout::class, WorkoutHecho::class, EjercicioHecho::class], version = 1)
 abstract class RoomDB : RoomDatabase(){
     companion object{
 
@@ -30,4 +35,6 @@ abstract class RoomDB : RoomDatabase(){
     abstract fun getClienteDao () : ClienteDao
     abstract fun getEjercicioDao () : EjercicioDao
     abstract fun getWorkoutDao () : WorkoutDao
+    abstract fun getWorkoutHechoDao () : WorkoutHechoDao
+    abstract fun getEjercicioHechoDao () : EjercicioHechoDao
 }
