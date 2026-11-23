@@ -38,4 +38,8 @@
     <string name="fecha_de_nac">fecha de Nac.</string>
     <string name="e_mail">E-mail</string>
     <string name="nombre">Nombre</string>
+    <string name="actualizar_datos">Actualizar datos</string>
+    <string name="perfil">Perfil</string>
+    <string name="sol">☀</string>
+    <string name="luna">🌙</string>
 </resources>

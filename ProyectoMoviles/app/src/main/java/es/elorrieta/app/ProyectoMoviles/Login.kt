@@ -22,6 +22,8 @@ class Login : AppCompatActivity() {
         findViewById<Button>(R.id.btnLogin).setOnClickListener{
             /* comprobar credenciales e iniciar sesión*/
             /* comprobar también si el botón del remeber mi está pulsado*/
+
+
         }
 
         findViewById<Button>(R.id.btnRegist).setOnClickListener {
