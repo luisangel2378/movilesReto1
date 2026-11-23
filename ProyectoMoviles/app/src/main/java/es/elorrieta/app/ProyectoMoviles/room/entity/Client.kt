@@ -10,7 +10,7 @@ data class Client(
     var firstName: String,
     var lastName: String,
     var birth: String,
-    var user: String,
+    var mail: String,
     var pass: String,
     var img: String
 
