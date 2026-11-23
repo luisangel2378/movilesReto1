@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".workout">
+    tools:context=".Workout">
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentCabecera"
@@ -20,7 +20,7 @@
         android:layout_height="match_parent">
 
         <Button
-            android:id="@+id/btnAtras2"
+            android:id="@+id/btnAtrasWorkout"
             android:layout_width="150dp"
             android:layout_height="75dp"
             android:text="@string/atras"

@@ -30,11 +30,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="es.elorrieta.app.ProyectoMoviles.workouts"
+            android:name="es.elorrieta.app.ProyectoMoviles.Workouts"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".workout"
+            android:name=".Workout"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
