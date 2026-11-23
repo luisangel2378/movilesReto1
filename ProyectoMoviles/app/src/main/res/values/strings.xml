@@ -24,4 +24,22 @@
     <string name="btnAdd">Añadir</string>"
     <string name="btnDelete">Eliminar</string>
     <string name="btnModify">Modificar</string>
+    <string name="registrate">Registrate</string>
+    <string name="contrase_a">Contraseña</string>
+    <string name="correo">Correo</string>
+    <string name="recordar_usuario">Recordar usuario</string>
+    <string name="login">Login</string>
+    <string name="todo">TODO</string>
+    <string name="atr_s">Atrás</string>
+    <string name="registrarse">Registrarse</string>
+    <string name="name">Name</string>
+    <string name="confirmar_contrase_a">Confirmar contraseña</string>
+    <string name="apellidos">Apellidos</string>
+    <string name="fecha_de_nac">fecha de Nac.</string>
+    <string name="e_mail">E-mail</string>
+    <string name="nombre">Nombre</string>
+    <string name="actualizar_datos">Actualizar datos</string>
+    <string name="perfil">Perfil</string>
+    <string name="sol">☀</string>
+    <string name="luna">🌙</string>
 </resources>
