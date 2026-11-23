@@ -30,4 +30,12 @@
     <string name="recordar_usuario">Recordar usuario</string>
     <string name="login">Login</string>
     <string name="todo">TODO</string>
+    <string name="atr_s">Atrás</string>
+    <string name="registrarse">Registrarse</string>
+    <string name="name">Name</string>
+    <string name="confirmar_contrase_a">Confirmar contraseña</string>
+    <string name="apellidos">Apellidos</string>
+    <string name="fecha_de_nac">fecha de Nac.</string>
+    <string name="e_mail">E-mail</string>
+    <string name="nombre">Nombre</string>
 </resources>
