@@ -30,6 +30,14 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name="es.elorrieta.app.ProyectoMoviles.workouts"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".workout"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name="es.elorrieta.app.ProyectoMoviles.Perfil"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
