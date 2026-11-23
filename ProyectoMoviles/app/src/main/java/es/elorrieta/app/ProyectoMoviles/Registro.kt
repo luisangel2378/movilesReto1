@@ -1,11 +1,20 @@
 package es.elorrieta.app.ProyectoMoviles
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.room.Room
+import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class Registro : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,12 +27,59 @@ class Registro : AppCompatActivity() {
             insets
         }
 
+        val db = Room.databaseBuilder(
+            applicationContext,
+            RoomDB::class.java,
+            "GimnasioDB"
+        ).build()
+
+        val etNombre = findViewById<EditText>(R.id.etNom)
+        val etApellidos = findViewById<EditText>(R.id.etApe)
+        val etFechaNac = findViewById<EditText>(R.id.etFecNac)
+        val etMail = findViewById<EditText>(R.id.etMail)
+        val etPass = findViewById<EditText>(R.id.etPassword)
+
+
         findViewById<Button>(R.id.btnAtrasReg).setOnClickListener {
-            /*volver al login*/
+            val intent = Intent(this, Login::class.java)
+            startActivity(intent)
+            finish()
         }
         findViewById<Button>(R.id.btnRegistro).setOnClickListener {
-            /*volver comprobar datos e insertarlos en la bd*/
-        }
+            val firstName = etNombre.text.toString().trim()
+            val lastName = etApellidos.text.toString().trim()
+            val birth = etFechaNac.text.toString().trim()
+            val mail = etMail.text.toString().trim()
+            val pass = etPass.text.toString().trim()
 
+            if (firstName.isEmpty() || lastName.isEmpty() || birth.isEmpty() || mail.isEmpty() || pass.isEmpty()) {
+                Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            lifecycleScope.launch {
+                val existe = withContext(Dispatchers.IO) {
+                    db.getClienteDao().existeCliente(mail)
+                }
+
+                if (existe != null) {
+                    Toast.makeText(this@Registro, "Error: El usuario ya existe", Toast.LENGTH_SHORT)
+                        .show()
+                } else {
+                    withContext(Dispatchers.IO) {
+                        db.getClienteDao().register(
+                            firstName = firstName,
+                            lastName = lastName,
+                            birth = birth,
+                            mail = mail,
+                            pass = pass,
+                            img = ""
+                        )
+                    }
+                    Toast.makeText(this@Registro, "Registro completado", Toast.LENGTH_SHORT).show()
+                    finish()
+                }
+            }
+        }
     }
 }
