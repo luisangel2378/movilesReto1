@@ -1,10 +1,9 @@
 plugins {
     alias(libs.plugins.android.application)
-    id("com.google.devtools.ksp")
 }
 
 android {
-    namespace = "es.elorrieta.app.ProyectoMoviles"
+    namespace = "es.elorrieta.app.trasteandoroom"
     compileSdk {
         version = release(37)
     }
@@ -14,7 +13,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "es.elorrieta.app.ProyectoMoviles"
+        applicationId = "es.elorrieta.app.trasteandoroom"
         minSdk = 23
         targetSdk = 37
         versionCode = 1
@@ -46,7 +45,7 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     //ROOM
-    ksp(libs.androidx.room.compiler)
+    implementation(libs.androidx.room.compiler)
     implementation(libs.androidx.room.ktx)
     implementation(libs.androidx.room.runtime)
 }

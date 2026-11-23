@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles
+package es.elorrieta.app.trasteandoroom
 
 import org.junit.Test
 

@@ -17,7 +17,7 @@ import androidx.room.PrimaryKey
     )
 data class Ejercicio(
     @PrimaryKey (autoGenerate = true)
-    var id: Int = 0,
+    var id: Int,
     var name: String,
     var desc: String,
     var time: Int,

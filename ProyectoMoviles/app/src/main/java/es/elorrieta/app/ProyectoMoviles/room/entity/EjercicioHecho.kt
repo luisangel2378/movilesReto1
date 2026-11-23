@@ -1,6 +1,5 @@
 package es.elorrieta.app.ProyectoMoviles.room.entity
 
-import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
@@ -23,8 +22,6 @@ import androidx.room.PrimaryKey
 data class EjercicioHecho(
     @PrimaryKey(autoGenerate = true)
     var id: Int = 0,
-    @ColumnInfo(name = "clientID")
-    var clientId: Int = 0,
-    @ColumnInfo(name = "EjercicioID")
-    var ejercicioID: Int = 0
+    var clientId: Int,
+    var ejercicioID: Int
 )
