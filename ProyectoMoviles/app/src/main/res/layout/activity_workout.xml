@@ -32,7 +32,7 @@
             app:layout_constraintVertical_bias="0.975" />
 
         <EditText
-            android:id="@+id/etFiltrar2"
+            android:id="@+id/etFiltrarWorkout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:autofillHints=""
@@ -49,7 +49,7 @@
             tools:ignore="LabelFor" />
 
         <ImageButton
-            android:id="@+id/btnFiltrar2"
+            android:id="@+id/btnFiltrarWorkout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:contentDescription="@string/filtrar_por_nivel"
@@ -63,7 +63,7 @@
             tools:ignore="DuplicateSpeakableTextCheck" />
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView2"
+            android:id="@+id/recyclerWorkout"
             android:layout_width="341dp"
             android:layout_height="157dp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -73,7 +73,7 @@
             app:layout_constraintVertical_bias="0.611" />
 
         <Button
-            android:id="@+id/btnIniciar"
+            android:id="@+id/btnIniciarWorkout"
             android:layout_width="150dp"
             android:layout_height="75dp"
             android:text="@string/btnIniciar"
@@ -85,7 +85,7 @@
             app:layout_constraintVertical_bias="0.975" />
 
         <Button
-            android:id="@+id/btnCompletar"
+            android:id="@+id/btnCompletarWorkout"
             android:layout_width="150dp"
             android:layout_height="75dp"
             android:text="@string/completar"
@@ -97,7 +97,7 @@
             app:layout_constraintVertical_bias="0.847" />
 
         <Button
-            android:id="@+id/btnDescompletar"
+            android:id="@+id/btnDescompletarWorkout"
             android:layout_width="150dp"
             android:layout_height="75dp"
             android:importantForAccessibility="no"
@@ -110,7 +110,7 @@
             app:layout_constraintVertical_bias="0.846" />
 
         <ImageView
-            android:id="@+id/imageView"
+            android:id="@+id/ivWorkout"
             android:layout_width="200dp"
             android:layout_height="200dp"
             app:layout_constraintBottom_toBottomOf="parent"
