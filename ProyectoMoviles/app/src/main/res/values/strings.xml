@@ -49,4 +49,6 @@
     <string name="perfil">Perfil</string>
     <string name="sol">☀</string>
     <string name="luna">🌙</string>
+    <string name="placeholder">placeholder</string>
+    <string name="salir_del_ejercicio">Salir del ejercicio</string>
 </resources>
