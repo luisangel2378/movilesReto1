@@ -9,10 +9,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.room.Room
-import es.elorrieta.app.ProyectoMoviles.R
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class Registro : AppCompatActivity() {
@@ -55,7 +56,30 @@ class Registro : AppCompatActivity() {
                 Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-        }
 
+            lifecycleScope.launch {
+                val existe = withContext(Dispatchers.IO) {
+                    db.getClienteDao().existeCliente(mail)
+                }
+
+                if (existe != null) {
+                    Toast.makeText(this@Registro, "Error: El usuario ya existe", Toast.LENGTH_SHORT)
+                        .show()
+                } else {
+                    withContext(Dispatchers.IO) {
+                        db.getClienteDao().register(
+                            firstName = firstName,
+                            lastName = lastName,
+                            birth = birth,
+                            mail = mail,
+                            pass = pass,
+                            img = ""
+                        )
+                    }
+                    Toast.makeText(this@Registro, "Registro completado", Toast.LENGTH_SHORT).show()
+                    finish()
+                }
+            }
+        }
     }
 }
