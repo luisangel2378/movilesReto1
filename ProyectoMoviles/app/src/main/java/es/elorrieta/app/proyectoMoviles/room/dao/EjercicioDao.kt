@@ -1,7 +1,8 @@
-package es.elorrieta.app.ProyectoMoviles.room.dao
+package es.elorrieta.app.proyectoMoviles.room.dao
 
+import androidx.room.Dao
 import androidx.room.Query
-
+@Dao
 interface EjercicioDao {
 
     @Query("select * from Ejercicio")

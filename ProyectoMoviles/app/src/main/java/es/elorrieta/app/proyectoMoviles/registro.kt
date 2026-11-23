@@ -1,11 +1,10 @@
-package es.elorrieta.app.ProyectoMoviles
+package es.elorrieta.app.proyectoMoviles
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import es.elorrieta.app.trasteandoroom.R
 
 class registro : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
