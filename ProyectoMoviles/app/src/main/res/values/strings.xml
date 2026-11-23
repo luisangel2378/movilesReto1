@@ -43,4 +43,6 @@
     <string name="atras">Atras</string>
     <string name="filtrar_por_nivel">Filtrar por nivel</string>
     <string name="etFiltrar">Name</string>
+    <string name="completar">Completar</string>
+    <string name="descompletar">Descompletar</string>
 </resources>
