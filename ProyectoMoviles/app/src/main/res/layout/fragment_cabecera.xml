@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/fragmentCabecera"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".cabeceraFragment">
+
+    <ImageView
+        android:id="@+id/logo"
+        android:layout_width="0dp"
+        android:layout_height="66dp"
+        android:layout_weight="1"
+        android:contentDescription="@string/todo"
+        android:src="@drawable/logo"
+        tools:ignore="ImageContrastCheck" />
+
+    <TextView
+        android:id="@+id/tvPantallaNombre"
+        android:layout_width="233dp"
+        android:layout_height="66dp"
+        android:layout_weight="1"
+        android:fontFamily="sans-serif"
+        android:text="PANTALLA ACTUAL"
+        android:textAlignment="center"
+        android:textSize="24sp"
+        android:typeface="normal"
+        tools:ignore="HardcodedText,TextSizeCheck,VisualLintSystemUi" />
+
+    <ImageButton
+        android:id="@+id/btnPerfil"
+        android:layout_width="3dp"
+        android:layout_height="66dp"
+        android:layout_weight="1"
+        android:contentDescription="@android:string/yes"
+        android:src="@drawable/perfil"
+        tools:ignore="ImageContrastCheck" />
+
+</LinearLayout>
