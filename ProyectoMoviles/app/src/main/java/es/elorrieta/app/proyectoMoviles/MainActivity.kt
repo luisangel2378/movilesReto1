@@ -1,5 +1,6 @@
 package es.elorrieta.app.proyectoMoviles
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -34,5 +35,7 @@ class MainActivity : AppCompatActivity() {
             db.getClienteDao().register(firstName, lastName, birth, mail, pass, img)
         }
 
+        val intent = Intent(this, Login::class.java)
+        startActivity(intent)
     }
 }
