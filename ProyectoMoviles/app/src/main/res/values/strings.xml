@@ -24,4 +24,10 @@
     <string name="btnAdd">Añadir</string>"
     <string name="btnDelete">Eliminar</string>
     <string name="btnModify">Modificar</string>
+    <string name="registrate">Registrate</string>
+    <string name="contrase_a">Contraseña</string>
+    <string name="correo">Correo</string>
+    <string name="recordar_usuario">Recordar usuario</string>
+    <string name="login">Login</string>
+    <string name="todo">TODO</string>
 </resources>
