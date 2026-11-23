@@ -26,6 +26,8 @@ class MainActivity : AppCompatActivity() {
         startActivity(intent)
 
 
+
+
         val db = RoomDB(this)
         lifecycleScope.launch(Dispatchers.IO) {
             val firstName = "Juan"
@@ -38,6 +40,7 @@ class MainActivity : AppCompatActivity() {
             db.getClienteDao().register(firstName, lastName, birth, mail, pass, img)
         }
     }
+
 
 
 }
