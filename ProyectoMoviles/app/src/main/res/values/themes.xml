@@ -1,10 +1,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Base.Theme.Idiomas" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.ProyecoMoviles" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primario_claro</item>
         <item name="android:windowBackground">@color/fondo_claro</item>
         <item name="android:textColor">@color/texto_claro</item>
     </style>
 
-    <style name="Theme.Idiomas" parent="Base.Theme.Idiomas" />
+    <style name="Theme.ProyecoMoviles" parent="Base.Theme.ProyecoMoviles" />
 </resources>
