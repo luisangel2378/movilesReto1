@@ -17,5 +17,13 @@ class Workout : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        val tipoUsuario = intent.getStringExtra("Tipo cliente")
+
+        if (tipoUsuario == "entrenador") {
+            // Mostrar opciones de entrenador (ej. crear o editar rutinas)
+        } else if (tipoUsuario == "cliente") {
+            // Mostrar vista de cliente (ej. solo lectura o marcar ejercicios)
+        }
     }
 }

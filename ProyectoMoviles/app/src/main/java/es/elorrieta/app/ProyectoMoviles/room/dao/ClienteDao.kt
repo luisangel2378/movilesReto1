@@ -1,11 +1,12 @@
 package es.elorrieta.app.ProyectoMoviles.room.dao
 
 import androidx.room.Query
+import es.elorrieta.app.ProyectoMoviles.room.entity.Client
 
 interface ClienteDao {
 
     @Query("select mail, pass from Client where mail = :mail and pass = :pass")
-    fun login(mail: String, pass: String)
+    fun login(mail: String, pass: String): Client?
 
 
     @Query("insert into Client (firstName, lastName, birth, mail, pass, img) values (:firstName, :lastName, :birth, :mail, :pass, :img)")
