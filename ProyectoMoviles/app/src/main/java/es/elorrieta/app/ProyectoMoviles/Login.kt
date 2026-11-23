@@ -1,5 +1,6 @@
 package es.elorrieta.app.ProyectoMoviles
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import androidx.activity.enableEdgeToEdge
@@ -22,11 +23,14 @@ class Login : AppCompatActivity() {
             /* comprobar credenciales e iniciar sesión*/
             /* comprobar también si el botón del remeber mi está pulsado*/
 
-
+            val intent = Intent(this, Workouts::class.java)
+            startActivity(intent)
         }
 
         findViewById<Button>(R.id.btnRegist).setOnClickListener {
 
+            val intent = Intent(this, Registro::class.java)
+            startActivity(intent)
         }
 
 
