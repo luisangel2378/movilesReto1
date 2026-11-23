@@ -22,11 +22,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="es.elorrieta.app.ProyectoMoviles.registro"
+            android:name="es.elorrieta.app.ProyectoMoviles.Registro"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="es.elorrieta.app.ProyectoMoviles.login"
+            android:name="es.elorrieta.app.ProyectoMoviles.Login"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
