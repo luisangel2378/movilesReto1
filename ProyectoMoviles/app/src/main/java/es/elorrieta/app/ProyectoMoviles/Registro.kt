@@ -9,20 +9,15 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-<<<<<<< HEAD
-import es.elorrieta.app.ProyectoMoviles.R
-=======
->>>>>>> main
 import androidx.lifecycle.lifecycleScope
 import androidx.room.Room
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-<<<<<<< HEAD
 
-=======
->>>>>>> main
+
+
 
 class Registro : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

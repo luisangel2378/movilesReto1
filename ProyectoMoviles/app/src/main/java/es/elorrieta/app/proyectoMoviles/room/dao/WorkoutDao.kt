@@ -1,6 +1,7 @@
 package es.elorrieta.app.ProyectoMoviles.room.dao
 
 import androidx.room.Dao
+import androidx.room.Insert
 import androidx.room.Query
 import es.elorrieta.app.ProyectoMoviles.room.entity.Workout
 @Dao
@@ -19,9 +20,15 @@ interface WorkoutDao {
     @Query("insert into Workout (name, level, video ) values (:name, :level, :video)")
     fun insertWorkout (name: String, level: Int, video:String): Long
 
+    @Insert
+    suspend fun insertWorkouts(workout: List<Workout>)
+
     @Query("delete from Workout where id = :id")
     fun deleteWorkoutID(id: Int)
 
     @Query("Update Workout set name = :name, level = :level, video = :video where id = :id")
     fun updateWorkout(name: String, level: Int, video: String, id: Int)
+
+    @Query("SELECT COUNT(*) FROM Workout")
+    suspend fun getWorkoutCount(): Int
 }
