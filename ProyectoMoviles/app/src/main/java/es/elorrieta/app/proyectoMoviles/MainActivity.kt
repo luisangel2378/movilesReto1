@@ -2,6 +2,7 @@ package es.elorrieta.app.ProyectoMoviles
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -21,31 +22,31 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        val intent = Intent(this, Login::class.java)
-        startActivity(intent)
-
         val db = RoomDB(this)
         lifecycleScope.launch(Dispatchers.IO) {
-            val dao = db.getWorkoutDao()
+            val firstName = "Juan"
+            val lastName = "Pérez"
+            val birth = "2000-01-01"
+            val mail = "j@mail.com"
+            val pass = "123"
+            val img = "url"
+            val type = "cliente"
 
-            if (dao.getWorkoutCount() == 0) {
-                val workouts = listOf(
-                    Workout(name = "Full Body", level = 1, video = "video1.mp4"),
-                    Workout(name = "Upper Body", level = 2, video = "video2.mp4"),
-                    Workout(name = "Leg Day", level = 3, video = "video3.mp4"),
-                    Workout(name = "Cardio", level = 1, video = "video4.mp4"),
-                    Workout(name = "Core Training", level = 2, video = "video5.mp4"),
-                    Workout(name = "HIIT Training", level = 3, video = "video6.mp4"),
-                    Workout(name = "Fat Burning", level = 2, video = "video7.mp4"),
-                    Workout(name = "Strength Training", level = 3, video = "video8.mp4"),
-                    Workout(name = "Beginner Fitness", level = 1, video = null),
-                    Workout(name = "Stretching", level = 1, video = "video10.mp4")
-                )
-                db.getWorkoutDao().insertWorkouts(workouts)
-
-
-            }
+            db.getClienteDao().register(firstName, lastName, birth, mail, pass, img, type)
         }
 
+        // La animacion guapa de la intro va aqui, para que sepan
+        val bg = findViewById<ImageView>(R.id.ivBackgroundLogo)
+
+        bg.animate()
+            .scaleX(.3f)
+            .scaleY(.3f)
+            .setDuration(2000L)
+            .withEndAction {
+                val intent = Intent(this, Login::class.java)
+                startActivity(intent)
+                finish()
+            }
+            .start()
     }
 }

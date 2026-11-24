@@ -15,6 +15,6 @@ interface ClienteDao {
     @Query("select * from Client where mail = :mail")
     fun existeCliente(mail: String): Client?
 
-    @Query("insert into Client (firstName, lastName, birth, mail, pass, img) values (:firstName, :lastName, :birth, :mail, :pass, :img)")
-    fun register(firstName: String, lastName: String, birth: String, mail: String, pass: String, img: String)
+    @Query("insert into Client (firstName, lastName, birth, mail, pass, img, typeUser) values (:firstName, :lastName, :birth, :mail, :pass, :img, :typeUser)")
+    fun register(firstName: String, lastName: String, birth: String, mail: String, pass: String, img: String, typeUser: String)
 }

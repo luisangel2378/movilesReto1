@@ -142,7 +142,7 @@
         app:layout_constraintVertical_bias="0.042" />
 
     <TextView
-        android:id="@+id/tvNombre"
+        android:id="@+id/tvNombreWorkoutsItem"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:autofillHints=""
