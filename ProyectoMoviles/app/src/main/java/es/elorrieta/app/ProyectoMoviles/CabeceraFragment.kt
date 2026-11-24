@@ -44,7 +44,7 @@ class cabeceraFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         view.findViewById<ImageButton>(R.id.btnPerfil).setOnClickListener {
-            val intent = Intent(requireContext(), Registro::class.java)
+            val intent = Intent(requireContext(), Perfil::class.java)
             startActivity(intent)
         }
     }
