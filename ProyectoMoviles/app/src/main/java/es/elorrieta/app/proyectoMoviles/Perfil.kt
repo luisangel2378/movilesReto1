@@ -33,5 +33,7 @@ class Perfil : AppCompatActivity() {
         findViewById<Button>(R.id.btnAtrasPerf).setOnClickListener {
             finish()
         }
+
+        
     }
 }
