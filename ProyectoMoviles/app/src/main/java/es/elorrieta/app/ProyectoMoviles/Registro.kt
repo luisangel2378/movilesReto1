@@ -23,6 +23,9 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 class Registro : AppCompatActivity() {
+
+    private var fotoBitmap: Bitmap? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -59,7 +62,9 @@ class Registro : AppCompatActivity() {
                 val extras = result.data?.extras
                 val imageBitmap = extras?.get("data") as Bitmap
                 findViewById<ImageButton>(R.id.btnFotoPerf).setImageBitmap(imageBitmap)
-                /*falta guardar la imagen en memoria para el usuario*/
+
+
+                fotoBitmap = imageBitmap
             }
         }
         findViewById<ImageButton>(R.id.btnFotoPerf).setOnClickListener {
@@ -96,13 +101,21 @@ class Registro : AppCompatActivity() {
                         .show()
                 } else {
                     withContext(Dispatchers.IO) {
+                        var rutaImagen = ""
+                        if (fotoBitmap != null) {
+                            val archivo = java.io.File(filesDir, "foto_${System.currentTimeMillis()}.jpg")
+                            java.io.FileOutputStream(archivo).use {
+                                fotoBitmap!!.compress(Bitmap.CompressFormat.JPEG, 90, it)
+                            }
+                            rutaImagen = archivo.absolutePath
+                        }
                         db.getClienteDao().register(
                             firstName = firstName,
                             lastName = lastName,
                             birth = birth,
                             mail = mail,
                             pass = pass,
-                            img = "",
+                            img = rutaImagen,
                             typeUser = typeUser
                         )
                     }
