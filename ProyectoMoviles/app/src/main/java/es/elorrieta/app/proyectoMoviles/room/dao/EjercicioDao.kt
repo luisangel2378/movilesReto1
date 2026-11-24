@@ -1,14 +1,16 @@
 package es.elorrieta.app.ProyectoMoviles.room.dao
 
+import androidx.room.Dao
 import androidx.room.Query
-
+import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
+@Dao
 interface EjercicioDao {
 
     @Query("select * from Ejercicio")
-    fun getAll()
+    fun getAll(): List<Ejercicio>
 
     @Query("select * from Ejercicio where name = :name ")
-    fun getAllID(name: String)
+    fun getAllID(name: String): List<Ejercicio>
 
     @Query("insert into Ejercicio (name, `desc`, time, wID) values (:name, :desc, :time, :wID)")
     fun registrarEjercicio(name: String, desc: String, time: Int, wID: Int)
