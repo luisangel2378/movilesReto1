@@ -1,4 +1,4 @@
-package es.elorrieta.app.proyectoMoviles.room.entity
+package es.elorrieta.app.ProyectoMoviles.room.entity
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -17,7 +17,7 @@ import androidx.room.PrimaryKey
     )
 data class Ejercicio(
     @PrimaryKey (autoGenerate = true)
-    var id: Int,
+    var id: Int = 0,
     var name: String,
     var desc: String,
     var time: Int,

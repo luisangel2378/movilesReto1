@@ -1,11 +1,14 @@
 package es.elorrieta.app.ProyectoMoviles.room.dao
 
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import es.elorrieta.app.ProyectoMoviles.room.entity.Client
-
+@Dao
 interface ClienteDao {
 
-    @Query("select mail, pass from Client where mail = :mail and pass = :pass")
+    @Query("select * from Client where mail = :mail and pass = :pass")
     fun login(mail: String, pass: String): Client?
 
 

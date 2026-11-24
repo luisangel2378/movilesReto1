@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Idiomas">
         <activity
-            android:name="es.elorrieta.app.proyectoMoviles.MainActivity"
+            android:name="es.elorrieta.app.ProyectoMoviles.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -30,11 +30,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="es.elorrieta.app.ProyectoMoviles.Workouts"
+            android:name="es.elorrieta.app.ProyectoMoviles.workouts"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Workout"
+            android:name=".workout"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

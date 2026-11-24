@@ -1,4 +1,4 @@
-package es.elorrieta.app.proyectoMoviles.room.entity
+package es.elorrieta.app.ProyectoMoviles.room.entity
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
@@ -9,12 +9,12 @@ import androidx.room.PrimaryKey
     foreignKeys = [
         ForeignKey(entity = Client::class,
                    parentColumns = ["id"],
-                   childColumns = ["clientID"],
+                   childColumns = ["clientId"],
                    onDelete = ForeignKey.CASCADE,
                    onUpdate = ForeignKey.CASCADE),
         ForeignKey(entity = Ejercicio::class,
                    parentColumns = ["id"],
-                   childColumns = ["EjercicioID"],
+                   childColumns = ["ejercicioID"],
                    onDelete = ForeignKey.CASCADE,
                    onUpdate = ForeignKey.CASCADE)
     ]

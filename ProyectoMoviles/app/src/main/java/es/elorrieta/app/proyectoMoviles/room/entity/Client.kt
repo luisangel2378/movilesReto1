@@ -1,4 +1,4 @@
-package es.elorrieta.app.proyectoMoviles.room.entity
+package es.elorrieta.app.ProyectoMoviles.room.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
@@ -12,7 +12,7 @@ data class Client(
     var birth: String,
     var mail: String,
     var pass: String,
-    var img: String,
-    var typeUser: String
+    var img: String
+
 
 )
