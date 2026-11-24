@@ -1,11 +1,15 @@
 package es.elorrieta.app.ProyectoMoviles
 
 import android.content.Intent
+import android.graphics.Bitmap
 import android.os.Bundle
+import android.provider.MediaStore
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -45,6 +49,22 @@ class Registro : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+
+        val cameraLauncher = registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ){result ->
+            if (result.resultCode == RESULT_OK){
+                val extras = result.data?.extras
+                val imageBitmap = extras?.get("data") as Bitmap
+                findViewById<ImageButton>(R.id.btnFotoPerf).setImageBitmap(imageBitmap)
+                /*falta guardar la imagen en memoria para el usuario*/
+            }
+        }
+        findViewById<ImageButton>(R.id.btnFotoPerf).setOnClickListener {
+            val intent = android.content.Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+            cameraLauncher.launch(intent)
+        }
+
         findViewById<Button>(R.id.btnRegistro).setOnClickListener {
             val firstName = etNombre.text.toString().trim()
             val lastName = etApellidos.text.toString().trim()
