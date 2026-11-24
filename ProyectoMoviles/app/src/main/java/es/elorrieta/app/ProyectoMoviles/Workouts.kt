@@ -19,8 +19,8 @@ class Workouts : AppCompatActivity() {
             insets
         }
         findViewById<Button>(R.id.btnAtrasWorkouts).setOnClickListener {
-            val intent = Intent(this, Login::class.java)
             startActivity(intent)
+            finish()
         }
     }
 }
