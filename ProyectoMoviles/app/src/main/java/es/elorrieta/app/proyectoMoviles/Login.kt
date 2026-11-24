@@ -50,21 +50,27 @@ class Login : AppCompatActivity() {
                 }
 
                 if (cliente != null) {
-                    val intent = Intent(this@Login, Workouts::class.java).apply {
-                        putExtra("Tipo cliente", cliente.typeUser)
-                        putExtra("Id cliente", cliente.id)
-                    }
+
                     if (cliente.typeUser.equals("cliente")){
+                        val intent = Intent(this@Login, Workouts::class.java).apply {
+                            putExtra("Id cliente", cliente.id)
+                        }
+                        startActivity(intent)
+                        finish()
+
+                    }else if (cliente.typeUser.equals("entrenador")){
+                        /*modificar a la ventana en la que tiene que ir*/
+                        val intent = Intent(this@Login, Workouts::class.java).apply {
+                            putExtra("Id cliente", cliente.id)
+                        }
                         startActivity(intent)
                         finish()
                     }
-
                 } else {
                     Toast.makeText(this@Login, "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show()
                 }
             }
         }
-
         btnRegist.setOnClickListener {
             val intent = Intent(this, Registro::class.java)
             startActivity(intent)
