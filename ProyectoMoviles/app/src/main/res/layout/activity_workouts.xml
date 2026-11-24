@@ -21,7 +21,7 @@
         android:layout_height="match_parent">
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView"
+            android:id="@+id/recyclerWorkouts"
             android:layout_width="350dp"
             android:layout_height="472dp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -32,7 +32,7 @@
             app:layout_constraintVertical_bias="0.567" />
 
         <TextView
-            android:id="@+id/tvFiltrar"
+            android:id="@+id/tvFiltrarWorkouts"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/filtrar_por_nivel"
@@ -58,7 +58,7 @@
             app:layout_constraintVertical_bias="1.0" />
 
         <ImageButton
-            android:id="@+id/btnFiltrar"
+            android:id="@+id/btnFiltrarWorkouts"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:contentDescription="@string/filtrar_por_nivel"
@@ -72,7 +72,7 @@
             tools:ignore="DuplicateSpeakableTextCheck" />
 
         <EditText
-            android:id="@+id/etFiltrar"
+            android:id="@+id/etFiltrarWorkouts"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:autofillHints=""
