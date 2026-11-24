@@ -10,7 +10,5 @@ data class Workout(
     var id: Int = 0,
     var name: String,
     var level: Int,
-    var video: String? = null,
-    @Ignore
-    var lstEjercicos: List<Ejercicio> = emptyList()
+    var video: String? = null
 )
