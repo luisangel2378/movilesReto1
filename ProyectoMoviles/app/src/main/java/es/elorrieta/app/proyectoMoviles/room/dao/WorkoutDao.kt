@@ -17,7 +17,7 @@ interface WorkoutDao {
     fun selectWorkout (id: Int) : List<Workout>
 
     @Query("insert into Workout (name, level, video ) values (:name, :level, :video)")
-    fun insertWorkout (name: String, level: Int, video:String)
+    fun insertWorkout (name: String, level: Int, video:String): Long
 
     @Query("delete from Workout where id = :id")
     fun deleteWorkoutID(id: Int)

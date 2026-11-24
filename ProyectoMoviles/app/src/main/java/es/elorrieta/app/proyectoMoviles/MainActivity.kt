@@ -26,6 +26,13 @@ class MainActivity : AppCompatActivity() {
 
         val db = RoomDB(this)
         lifecycleScope.launch(Dispatchers.IO) {
+            val workouts = listOf(
+            Workout("Full Body", 1, "video1.mp4"),
+            Workout("Upper Body", 1, "video2.mp4"),
+            Workout("Leg Day", 2, "video3.mp4"),
+            Workout("Cardio", 2, "video4.mp4"),
+            Workout("Core Training", 3, "video5.mp4")
+            )
             val firstName = "Juan"
             val lastName = "Pérez"
             val birth = "2000-01-01"
