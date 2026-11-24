@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.room.Room
 import es.elorrieta.app.ProyectoMoviles.room.entity.Client
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
@@ -21,7 +22,11 @@ class Login : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        val db = RoomDB(applicationContext)
+        val db = Room.databaseBuilder(
+            applicationContext,
+            RoomDB::class.java,
+            "GimnasioDB"
+        ).build()
 
         setContentView(R.layout.activity_login)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -30,7 +35,7 @@ class Login : AppCompatActivity() {
             insets
         }
 
-        // Referenciamos los campos y el botón
+        // Referenciamos los campos y el botón (cambia btnLogin por el ID de tu XML)
         val etEmail = findViewById<EditText>(R.id.etvEmail)
         val etPassword = findViewById<EditText>(R.id.etvPassword)
         val btnLogin = findViewById<Button>(R.id.btnLogin)
@@ -39,11 +44,6 @@ class Login : AppCompatActivity() {
         btnLogin.setOnClickListener {
             val email = etEmail.text.toString().trim()
             val password = etPassword.text.toString().trim()
-
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this@Login, "Por favor, introduce usuario y contraseña", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
 
             lifecycleScope.launch {
                 val cliente: Client? = withContext(Dispatchers.IO) {
@@ -64,8 +64,9 @@ class Login : AppCompatActivity() {
         }
 
         btnRegist.setOnClickListener {
-            val intent = Intent(this@Login, Registro::class.java)
+            val intent = Intent(this, Registro::class.java)
             startActivity(intent)
+            finish()
         }
     }
 }
