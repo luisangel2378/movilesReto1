@@ -10,12 +10,12 @@ import androidx.room.PrimaryKey
     foreignKeys = [
         ForeignKey(entity = Client::class,
             parentColumns = ["id"],
-            childColumns = ["clientID"],
+            childColumns = ["clientId"],
             onDelete = ForeignKey.CASCADE,
             onUpdate = ForeignKey.CASCADE),
         ForeignKey(entity = Workout::class,
             parentColumns = ["id"],
-            childColumns = ["workoutID"],
+            childColumns = ["workoutId"],
             onDelete = ForeignKey.CASCADE,
             onUpdate = ForeignKey.CASCADE)
     ]
