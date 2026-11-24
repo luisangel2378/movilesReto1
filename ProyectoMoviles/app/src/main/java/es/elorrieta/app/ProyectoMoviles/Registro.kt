@@ -1,6 +1,7 @@
 package es.elorrieta.app.ProyectoMoviles
 
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.provider.MediaStore
@@ -19,6 +20,7 @@ import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
 class Registro : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,7 +36,7 @@ class Registro : AppCompatActivity() {
         val db = Room.databaseBuilder(
             applicationContext,
             RoomDB::class.java,
-            "GimnasioDB"
+            getString(R.string.gimnasiodb)
         ).build()
 
         val etNombre = findViewById<EditText>(R.id.etNom)
@@ -61,8 +63,12 @@ class Registro : AppCompatActivity() {
             }
         }
         findViewById<ImageButton>(R.id.btnFotoPerf).setOnClickListener {
-            val intent = android.content.Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-            cameraLauncher.launch(intent)
+            if(existeCamara()){
+                val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+                cameraLauncher.launch(intent)
+            }else{
+                Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
+            }
         }
 
         findViewById<Button>(R.id.btnRegistro).setOnClickListener {
@@ -71,10 +77,11 @@ class Registro : AppCompatActivity() {
             val birth = etFechaNac.text.toString().trim()
             val mail = etMail.text.toString().trim()
             val pass = etPass.text.toString().trim()
-            val typeUser = "cliente"
+            val typeUser = getString(R.string.cliente)
 
             if (firstName.isEmpty() || lastName.isEmpty() || birth.isEmpty() || mail.isEmpty() || pass.isEmpty()) {
-                Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this,
+                    getString(R.string.rellena_todos_los_campos), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -84,7 +91,8 @@ class Registro : AppCompatActivity() {
                 }
 
                 if (existe != null) {
-                    Toast.makeText(this@Registro, "Error: El usuario ya existe", Toast.LENGTH_SHORT)
+                    Toast.makeText(this@Registro,
+                        getString(R.string.error_el_usuario_ya_existe), Toast.LENGTH_SHORT)
                         .show()
                 } else {
                     withContext(Dispatchers.IO) {
@@ -98,10 +106,23 @@ class Registro : AppCompatActivity() {
                             typeUser = typeUser
                         )
                     }
-                    Toast.makeText(this@Registro, "Registro completado", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@Registro,
+                        getString(R.string.registro_completado), Toast.LENGTH_SHORT).show()
                     finish()
                 }
             }
         }
+    }
+    private fun existeCamara(): Boolean {
+        return packageManager
+            .hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
+    }
+    fun guardarImagen(bitmap: Bitmap, usuarioId: Int): String {
+        val file = File(filesDir, "fotos/usuario_${usuarioId}_foto_.png")
+        file.parentFile?.mkdirs()  // crea la carpeta si no existe
+        file.outputStream().use { out ->
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+        }
+        return file.absolutePath
     }
 }

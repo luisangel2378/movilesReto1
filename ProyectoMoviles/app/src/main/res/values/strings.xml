@@ -52,4 +52,11 @@
     <string name="placeholder">placeholder</string>
     <string name="salir_del_ejercicio">Salir del ejercicio</string>
     <string name="logo">logo</string>
+    <string name="no_tienes_c_mara">no tienes cámara</string>
+    <string name="rellena_todos_los_campos">Rellena todos los campos</string>
+    <string name="error_el_usuario_ya_existe">Error: El usuario ya existe</string>
+    <string name="registro_completado">Registro completado</string>
+    <string name="gimnasiodb">GimnasioDB</string>
+    <string name="cliente">cliente</string>
+    <string name="usuario_o_contrase_a_incorrectos">Usuario o contraseña incorrectos</string>
 </resources>
