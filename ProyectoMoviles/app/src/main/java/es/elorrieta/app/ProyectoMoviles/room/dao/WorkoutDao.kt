@@ -1,8 +1,10 @@
 package es.elorrieta.app.ProyectoMoviles.room.dao
 
+import androidx.room.Dao
 import androidx.room.Query
 import es.elorrieta.app.ProyectoMoviles.room.entity.Workout
 
+@Dao
 interface WorkoutDao {
     @Query("select * from Workout")
     fun getAll () : List<Workout>

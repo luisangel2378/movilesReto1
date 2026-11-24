@@ -1,6 +1,5 @@
 package es.elorrieta.app.ProyectoMoviles
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -10,7 +9,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import androidx.room.Room
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -27,11 +25,7 @@ class Registro : AppCompatActivity() {
             insets
         }
 
-        val db = Room.databaseBuilder(
-            applicationContext,
-            RoomDB::class.java,
-            "GimnasioDB"
-        ).build()
+        val db = RoomDB(applicationContext)
 
         val etNombre = findViewById<EditText>(R.id.etNom)
         val etApellidos = findViewById<EditText>(R.id.etApe)
@@ -41,8 +35,6 @@ class Registro : AppCompatActivity() {
 
 
         findViewById<Button>(R.id.btnAtrasReg).setOnClickListener {
-            val intent = Intent(this, Login::class.java)
-            startActivity(intent)
             finish()
         }
         findViewById<Button>(R.id.btnRegistro).setOnClickListener {
@@ -73,7 +65,8 @@ class Registro : AppCompatActivity() {
                             birth = birth,
                             mail = mail,
                             pass = pass,
-                            img = ""
+                            img = "",
+                            typeUser = "cliente"
                         )
                     }
                     Toast.makeText(this@Registro, "Registro completado", Toast.LENGTH_SHORT).show()

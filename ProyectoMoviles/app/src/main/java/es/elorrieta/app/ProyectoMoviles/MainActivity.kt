@@ -1,6 +1,5 @@
 package es.elorrieta.app.ProyectoMoviles
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -21,25 +20,21 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        val intent = Intent(this, Login::class.java)
-        startActivity(intent)
 
-
-
-
-        val db = RoomDB(this)
+        val db = RoomDB(applicationContext)
         lifecycleScope.launch(Dispatchers.IO) {
-            val firstName = "Juan"
-            val lastName = "Pérez"
-            val birth = "2000-01-01"
             val mail = "j@mail.com"
-            val pass = "123"
-            val img = "url"
-
-            db.getClienteDao().register(firstName, lastName, birth, mail, pass, img)
+            if (db.getClienteDao().existeCliente(mail) == null) {
+                db.getClienteDao().register(
+                    firstName = "Juan",
+                    lastName = "Pérez",
+                    birth = "2000-01-01",
+                    mail = mail,
+                    pass = "123",
+                    img = "url",
+                    typeUser = "cliente"
+                )
+            }
         }
     }
-
-
-
 }
