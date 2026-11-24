@@ -1,5 +1,6 @@
 package es.elorrieta.app.ProyectoMoviles
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
@@ -21,33 +22,17 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-<<<<<<< HEAD
-
-        val db = RoomDB(applicationContext)
-=======
         val db = RoomDB(this)
->>>>>>> main
         lifecycleScope.launch(Dispatchers.IO) {
+            val firstName = "Juan"
+            val lastName = "Pérez"
+            val birth = "2000-01-01"
             val mail = "j@mail.com"
-<<<<<<< HEAD
-            if (db.getClienteDao().existeCliente(mail) == null) {
-                db.getClienteDao().register(
-                    firstName = "Juan",
-                    lastName = "Pérez",
-                    birth = "2000-01-01",
-                    mail = mail,
-                    pass = "123",
-                    img = "url",
-                    typeUser = "cliente"
-                )
-            }
-=======
             val pass = "123"
             val img = "url"
             val type = "cliente"
 
             db.getClienteDao().register(firstName, lastName, birth, mail, pass, img, type)
->>>>>>> main
         }
 
         // La animacion guapa de la intro va aqui, para que sepan
