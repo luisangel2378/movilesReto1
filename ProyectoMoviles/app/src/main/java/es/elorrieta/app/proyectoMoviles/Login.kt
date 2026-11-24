@@ -1,5 +1,6 @@
 package es.elorrieta.app.ProyectoMoviles
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
@@ -18,6 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class Login : AppCompatActivity() {
+    @SuppressLint("UseKtx")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -50,6 +52,8 @@ class Login : AppCompatActivity() {
                 }
 
                 if (cliente != null) {
+                    val prefs = getSharedPreferences("SesionUsuario", MODE_PRIVATE)
+                    prefs.edit().putString("email", email).apply()
 
                     if (cliente.typeUser.equals("cliente")){
                         val intent = Intent(this@Login, Workouts::class.java).apply {
