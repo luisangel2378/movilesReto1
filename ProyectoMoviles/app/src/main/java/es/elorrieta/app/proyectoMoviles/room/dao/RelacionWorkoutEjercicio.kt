@@ -2,8 +2,8 @@ package es.elorrieta.app.proyectoMoviles.room.dao
 
 import androidx.room.Embedded
 import androidx.room.Relation
-import es.elorrieta.app.proyectoMoviles.room.entity.Ejercicio
-import es.elorrieta.app.proyectoMoviles.room.entity.Workout
+import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
+import es.elorrieta.app.ProyectoMoviles.room.entity.Workout
 
 data class RelacionWorkoutEjercicio(
 
