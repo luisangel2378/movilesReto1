@@ -1,6 +1,7 @@
 package es.elorrieta.app.ProyectoMoviles
 
 import android.os.Bundle
+import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -20,8 +21,12 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+<<<<<<< HEAD
 
         val db = RoomDB(applicationContext)
+=======
+        val db = RoomDB(this)
+>>>>>>> main
         lifecycleScope.launch(Dispatchers.IO) {
             val mail = "j@mail.com"
 <<<<<<< HEAD
@@ -44,5 +49,19 @@ class MainActivity : AppCompatActivity() {
             db.getClienteDao().register(firstName, lastName, birth, mail, pass, img, type)
 >>>>>>> main
         }
+
+        // La animacion guapa de la intro va aqui, para que sepan
+        val bg = findViewById<ImageView>(R.id.ivBackgroundLogo)
+
+        bg.animate()
+            .scaleX(.3f)
+            .scaleY(.3f)
+            .setDuration(2000L)
+            .withEndAction {
+                val intent = Intent(this, Login::class.java)
+                startActivity(intent)
+                finish()
+            }
+            .start()
     }
 }
