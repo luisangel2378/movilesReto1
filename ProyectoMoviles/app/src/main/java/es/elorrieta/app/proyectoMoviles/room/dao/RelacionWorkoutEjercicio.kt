@@ -5,7 +5,6 @@ import androidx.room.Relation
 import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
 import es.elorrieta.app.ProyectoMoviles.room.entity.Workout
 
-
 data class RelacionWorkoutEjercicio(
 
     @Embedded
