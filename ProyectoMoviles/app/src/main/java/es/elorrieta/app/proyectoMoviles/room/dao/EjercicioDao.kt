@@ -24,4 +24,7 @@ interface EjercicioDao {
 
     @Insert
     suspend fun insertEjercicios(ejercicios: List<Ejercicio>)
+
+    @Query("SELECT COUNT(*) FROM Ejercicio")
+    suspend fun getEjercicioCount(): Int
 }
