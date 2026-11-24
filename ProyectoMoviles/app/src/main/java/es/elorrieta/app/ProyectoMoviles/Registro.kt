@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.room.Room
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -30,7 +31,11 @@ class Registro : AppCompatActivity() {
             insets
         }
 
-        val db = RoomDB(applicationContext)
+        val db = Room.databaseBuilder(
+            applicationContext,
+            RoomDB::class.java,
+            "GimnasioDB"
+        ).build()
 
         val etNombre = findViewById<EditText>(R.id.etNom)
         val etApellidos = findViewById<EditText>(R.id.etApe)
@@ -40,6 +45,8 @@ class Registro : AppCompatActivity() {
 
 
         findViewById<Button>(R.id.btnAtrasReg).setOnClickListener {
+            val intent = Intent(this, Login::class.java)
+            startActivity(intent)
             finish()
         }
 
