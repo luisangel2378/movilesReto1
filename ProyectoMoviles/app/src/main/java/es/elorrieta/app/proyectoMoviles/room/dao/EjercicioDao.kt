@@ -1,6 +1,7 @@
 package es.elorrieta.app.ProyectoMoviles.room.dao
 
 import androidx.room.Dao
+import androidx.room.Insert
 import androidx.room.Query
 import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
 @Dao
@@ -20,4 +21,7 @@ interface EjercicioDao {
 
     @Query("Update Ejercicio set name = :name, `desc` = :desc, time = :time where id = :wId")
     fun updateEjercicio(name: String, desc: String, time: Int, wId: Int)
+
+    @Insert
+    suspend fun insertEjercicios(ejercicios: List<Ejercicio>)
 }

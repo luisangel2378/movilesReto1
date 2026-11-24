@@ -22,7 +22,7 @@ interface WorkoutDao {
     fun insertWorkout (name: String, level: Int, video:String): Long
 
     @Insert
-    suspend fun insertWorkouts(workout: List<Workout>)
+    suspend fun insertWorkouts(workout: List<Workout>):List<Long>
 
     @Query("delete from Workout where id = :id")
     fun deleteWorkoutID(id: Int)
@@ -32,4 +32,7 @@ interface WorkoutDao {
 
     @Query("SELECT COUNT(*) FROM Workout")
     suspend fun getWorkoutCount(): Int
+
+    @Query("DELETE FROM workout")
+    suspend fun deleteAllWorkouts()
 }
