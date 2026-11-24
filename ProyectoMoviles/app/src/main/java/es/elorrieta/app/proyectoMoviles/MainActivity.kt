@@ -32,8 +32,9 @@ class MainActivity : AppCompatActivity() {
             val mail = "j@mail.com"
             val pass = "123"
             val img = "url"
+            val type = "cliente"
 
-            db.getClienteDao().register(firstName, lastName, birth, mail, pass, img)
+            db.getClienteDao().register(firstName, lastName, birth, mail, pass, img, type)
         }
     }
 
