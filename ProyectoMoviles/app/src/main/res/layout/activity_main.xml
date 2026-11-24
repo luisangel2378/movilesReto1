@@ -6,4 +6,31 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:theme="@style/Base.Theme.Idiomas"
-    tools:context="es.elorrieta.app.ProyectoMoviles.MainActivity"/>
+    tools:context="es.elorrieta.app.ProyectoMoviles.MainActivity">
+
+    <ImageView
+        android:id="@+id/ivBackgroundLogo"
+        android:layout_width="1350dp"
+        android:layout_height="1350dp"
+        android:contentDescription="@string/placeholder"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/empty_logo"
+        tools:ignore="MissingConstraints" />
+
+    <ImageView
+        android:id="@+id/ivLogoIntro"
+        android:layout_width="410dp"
+        android:layout_height="410dp"
+        android:contentDescription="@string/logo"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/logo"
+        tools:ignore="VisualLintBounds" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
