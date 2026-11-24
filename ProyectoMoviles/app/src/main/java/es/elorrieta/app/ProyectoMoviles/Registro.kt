@@ -1,6 +1,7 @@
 package es.elorrieta.app.ProyectoMoviles
 
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.provider.MediaStore
@@ -11,6 +12,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
@@ -61,8 +63,12 @@ class Registro : AppCompatActivity() {
             }
         }
         findViewById<ImageButton>(R.id.btnFotoPerf).setOnClickListener {
-            val intent = android.content.Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-            cameraLauncher.launch(intent)
+            if(existeCamara()){
+                val intent = android.content.Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+                cameraLauncher.launch(intent)
+            }else{
+                Toast.makeText(this, "no tienes cámara", Toast.LENGTH_SHORT).show()
+            }
         }
 
         findViewById<Button>(R.id.btnRegistro).setOnClickListener {
@@ -103,5 +109,9 @@ class Registro : AppCompatActivity() {
                 }
             }
         }
+    }
+    private fun existeCamara(): Boolean {
+        return packageManager
+            .hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
     }
 }
