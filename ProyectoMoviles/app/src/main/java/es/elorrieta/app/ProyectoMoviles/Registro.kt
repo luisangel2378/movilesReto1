@@ -43,6 +43,7 @@ class Registro : AppCompatActivity() {
             val birth = etFechaNac.text.toString().trim()
             val mail = etMail.text.toString().trim()
             val pass = etPass.text.toString().trim()
+            val typeUser = "cliente"
 
             if (firstName.isEmpty() || lastName.isEmpty() || birth.isEmpty() || mail.isEmpty() || pass.isEmpty()) {
                 Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show()
@@ -66,7 +67,11 @@ class Registro : AppCompatActivity() {
                             mail = mail,
                             pass = pass,
                             img = "",
+<<<<<<< HEAD
                             typeUser = "cliente"
+=======
+                            typeUser = typeUser
+>>>>>>> main
                         )
                     }
                     Toast.makeText(this@Registro, "Registro completado", Toast.LENGTH_SHORT).show()

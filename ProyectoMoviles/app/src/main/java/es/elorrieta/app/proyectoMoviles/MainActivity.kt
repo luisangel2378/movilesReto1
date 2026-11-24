@@ -24,6 +24,7 @@ class MainActivity : AppCompatActivity() {
         val db = RoomDB(applicationContext)
         lifecycleScope.launch(Dispatchers.IO) {
             val mail = "j@mail.com"
+<<<<<<< HEAD
             if (db.getClienteDao().existeCliente(mail) == null) {
                 db.getClienteDao().register(
                     firstName = "Juan",
@@ -35,6 +36,13 @@ class MainActivity : AppCompatActivity() {
                     typeUser = "cliente"
                 )
             }
+=======
+            val pass = "123"
+            val img = "url"
+            val type = "cliente"
+
+            db.getClienteDao().register(firstName, lastName, birth, mail, pass, img, type)
+>>>>>>> main
         }
     }
 }
