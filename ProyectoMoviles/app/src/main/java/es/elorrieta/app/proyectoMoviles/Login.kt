@@ -71,7 +71,8 @@ class Login : AppCompatActivity() {
                         finish()
                     }
                 } else {
-                    Toast.makeText(this@Login, "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@Login,
+                        getString(R.string.usuario_o_contrase_a_incorrectos), Toast.LENGTH_SHORT).show()
                 }
             }
         }
