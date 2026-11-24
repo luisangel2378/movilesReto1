@@ -2,6 +2,7 @@ package es.elorrieta.app.ProyectoMoviles
 
 import android.os.Bundle
 import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.Spinner
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -29,6 +30,8 @@ class Perfil : AppCompatActivity() {
         val spinner: Spinner = findViewById(R.id.spinner)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinner.adapter = adapter
-
+        findViewById<Button>(R.id.btnAtrasPerf).setOnClickListener {
+            finish()
+        }
     }
 }

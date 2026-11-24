@@ -8,7 +8,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
-import es.elorrieta.app.ProyectoMoviles.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -24,7 +23,6 @@ class MainActivity : AppCompatActivity() {
         }
         val intent = Intent(this, Login::class.java)
         startActivity(intent)
-
 
         val db = RoomDB(this)
         lifecycleScope.launch(Dispatchers.IO) {

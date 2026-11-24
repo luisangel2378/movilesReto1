@@ -12,7 +12,8 @@ data class Client(
     var birth: String,
     var mail: String,
     var pass: String,
-    var img: String
+    var img: String,
+    var typeUser: String
 
 
 )
