@@ -35,7 +35,6 @@ class Login : AppCompatActivity() {
             insets
         }
 
-        // Referenciamos los campos y el botón (cambia btnLogin por el ID de tu XML)
         val etEmail = findViewById<EditText>(R.id.etvEmail)
         val etPassword = findViewById<EditText>(R.id.etvPassword)
         val btnLogin = findViewById<Button>(R.id.btnLogin)
@@ -51,12 +50,15 @@ class Login : AppCompatActivity() {
                 }
 
                 if (cliente != null) {
-                    val intent = Intent(this@Login, MainActivity::class.java).apply {
+                    val intent = Intent(this@Login, Workouts::class.java).apply {
                         putExtra("Tipo cliente", cliente.typeUser)
                         putExtra("Id cliente", cliente.id)
                     }
-                    startActivity(intent)
-                    finish()
+                    if (cliente.typeUser.equals("cliente")){
+                        startActivity(intent)
+                        finish()
+                    }
+
                 } else {
                     Toast.makeText(this@Login, "Usuario o contraseña incorrectos", Toast.LENGTH_SHORT).show()
                 }
