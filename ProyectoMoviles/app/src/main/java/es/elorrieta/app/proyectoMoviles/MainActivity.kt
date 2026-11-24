@@ -22,6 +22,19 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val db = RoomDB(this)
+        lifecycleScope.launch(Dispatchers.IO) {
+            val firstName = "Juan"
+            val lastName = "Pérez"
+            val birth = "2000-01-01"
+            val mail = "j@mail.com"
+            val pass = "123"
+            val img = "url"
+            val type = "cliente"
+
+            db.getClienteDao().register(firstName, lastName, birth, mail, pass, img, type)
+        }
+
         // La animacion guapa de la intro va aqui, para que sepan
         val bg = findViewById<ImageView>(R.id.ivBackgroundLogo)
 
