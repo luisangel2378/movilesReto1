@@ -23,4 +23,10 @@ interface ClienteDao {
 
     @Update
     fun updateCliente(cliente: Client)
+
+    @Insert
+    suspend fun insertClientes(lstCliente: List<Client>)
+
+    @Query("SELECT COUNT(*) FROM Client")
+    suspend fun getClientCount(): Int
 }
