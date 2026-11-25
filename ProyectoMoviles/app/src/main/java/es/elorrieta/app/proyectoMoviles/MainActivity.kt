@@ -15,8 +15,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import es.elorrieta.app.ProyectoMoviles.room.entity.Workout
 import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
-import kotlin.collections.get
-import kotlin.text.toInt
 
 class MainActivity : AppCompatActivity() {
     private lateinit var db: RoomDB
@@ -95,7 +93,7 @@ class MainActivity : AppCompatActivity() {
                 workoutIds = db.getWorkoutDao().insertWorkouts(workouts)
             }
         }
-    private suspend fun insertarEjercicios() {
+    private fun insertarEjercicios() {
 
         val lstEjercicios = listOf(
 
@@ -324,7 +322,7 @@ class MainActivity : AppCompatActivity() {
 
 
     }
-    private suspend fun insertarCliente(){
+    private fun insertarCliente(){
         val lstClients = listOf(
             Client(
                 firstName = "Carlos",
