@@ -30,7 +30,6 @@ class EjerciciosAdapter (
 
     override fun onBindViewHolder(holder: EjercicioViewHolder, position: Int) {
         val ejercicio = listaFiltrada[position]
-        holder.tvDesc.text = ejercicio.description
 
     }
 }

@@ -4,17 +4,18 @@ import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import es.elorrieta.app.ProyectoMoviles.room.entity.Workout
 
 class WorkoutsAdapter(
     private val listaCompleta: List<Workout>,
+    private val porcentajesCompletados: Map<Int, Int> = emptyMap(),
     private val onClickWorkout: (Workout) -> Unit,
     private val onClickVideo: (String?) -> Unit
 ) : RecyclerView.Adapter<WorkoutsAdapter.WorkoutViewHolder>() {
 
-    // Lista que se muestra en pantalla (empieza con todos los workouts)
     private var listaFiltrada: List<Workout> = listaCompleta
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): WorkoutViewHolder {
@@ -25,7 +26,8 @@ class WorkoutsAdapter(
 
     override fun onBindViewHolder(holder: WorkoutViewHolder, position: Int) {
         val workout = listaFiltrada[position]
-        holder.bind(workout, onClickWorkout, onClickVideo)
+        val porcentaje = porcentajesCompletados[workout.id] ?: 0
+        holder.bind(workout, porcentaje, onClickWorkout, onClickVideo)
     }
 
     override fun getItemCount(): Int = listaFiltrada.size
@@ -48,16 +50,35 @@ class WorkoutsAdapter(
     class WorkoutViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val txtNombre: TextView = view.findViewById(R.id.tvNombreWorkoutsItem)
         private val txtNivel: TextView = view.findViewById(R.id.tvNivelWorkoutsItem)
+        private val txtCompletado: TextView = view.findViewById(R.id.tvCompletadoWorkoutsItem)
+        private val txtPorcentaje: TextView = view.findViewById(R.id.tvPorWorkoutsItem)
+        private val btnVideo: Button = view.findViewById(R.id.btnVideoWorkoutsItem)
 
+        @SuppressLint("SetTextI18n")
         fun bind(
             workout: Workout,
+            porcentaje: Int,
             onClickWorkout: (Workout) -> Unit,
             onClickVideo: (String?) -> Unit
         ) {
             txtNombre.text = workout.name
             txtNivel.text = workout.level.toString()
 
-            // Al pulsar la tarjeta del workout, entramos a sus ejercicios
+            // Porcentaje y estado de completado
+            txtPorcentaje.text = "$porcentaje%"
+            txtCompletado.text = if (porcentaje == 100) "✔" else "✘"
+
+            // Si tiene vídeo asociado mostramos el botón; si no, lo ocultamos
+            if (!workout.video.isNullOrBlank()) {
+                btnVideo.visibility = View.VISIBLE
+                btnVideo.setOnClickListener {
+                    onClickVideo(workout.video)
+                }
+            } else {
+                btnVideo.visibility = View.INVISIBLE
+            }
+
+            // Al pulsar la fila entramos a los ejercicios del workout
             itemView.setOnClickListener {
                 onClickWorkout(workout)
             }
