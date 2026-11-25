@@ -85,7 +85,7 @@ class Login : AppCompatActivity() {
                         prefsRemember.edit().clear().apply()
                     }
 
-                    if (cliente.typeUser.equals("cliente")){
+                    if (cliente.typeUser.equals("client")){
                         val intent = Intent(this@Login, Workouts::class.java).apply {
                             putExtra("Id cliente", cliente.id)
                         }
