@@ -6,6 +6,8 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import es.elorrieta.app.ProyectoMoviles.room.entity.Client
+import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
+
 @Dao
 interface ClienteDao {
 
@@ -21,4 +23,10 @@ interface ClienteDao {
 
     @Update
     fun updateCliente(cliente: Client)
+
+    @Insert
+    suspend fun insertClientes(lstCliente: List<Client>)
+
+    @Query("SELECT COUNT(*) FROM Client")
+    suspend fun getClientCount(): Int
 }

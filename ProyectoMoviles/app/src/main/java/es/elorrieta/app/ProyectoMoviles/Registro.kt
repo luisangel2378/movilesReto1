@@ -22,6 +22,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
+
+
+
 class Registro : AppCompatActivity() {
 
     private var fotoBitmap: Bitmap? = null
