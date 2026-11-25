@@ -1,5 +1,6 @@
 package es.elorrieta.app.ProyectoMoviles
 
+import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -12,6 +13,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
@@ -20,10 +22,6 @@ import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
-
-
-
 
 class Registro : AppCompatActivity() {
 
@@ -63,19 +61,39 @@ class Registro : AppCompatActivity() {
         ){result ->
             if (result.resultCode == RESULT_OK){
                 val extras = result.data?.extras
-                val imageBitmap = extras?.get("data") as Bitmap
+                val imageBitmap = extras?.get("data") as? Bitmap
                 findViewById<ImageButton>(R.id.btnFotoPerf).setImageBitmap(imageBitmap)
-
-
                 fotoBitmap = imageBitmap
             }
         }
-        findViewById<ImageButton>(R.id.btnFotoPerf).setOnClickListener {
-            if(existeCamara()){
+        val cameraPermission = registerForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) { granted ->
+            if (granted) {
                 val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-                cameraLauncher.launch(intent)
-            }else{
-                Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
+                try {
+                    cameraLauncher.launch(intent)
+                } catch (e: Exception) {
+                    Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                Toast.makeText(this,
+                    getString(R.string.no_tienes_permisos_de_camara), Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        findViewById<ImageButton>(R.id.btnFotoPerf).setOnClickListener {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+                == PackageManager.PERMISSION_GRANTED) {
+
+                val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+                try {
+                    cameraLauncher.launch(intent)
+                } catch (e: Exception) {
+                    Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                cameraPermission.launch(Manifest.permission.CAMERA)
             }
         }
 
@@ -133,12 +151,5 @@ class Registro : AppCompatActivity() {
         return packageManager
             .hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
     }
-    fun guardarImagen(bitmap: Bitmap, usuarioId: Int): String {
-        val file = File(filesDir, "fotos/usuario_${usuarioId}_foto_.png")
-        file.parentFile?.mkdirs()  // crea la carpeta si no existe
-        file.outputStream().use { out ->
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
-        }
-        return file.absolutePath
-    }
+
 }
