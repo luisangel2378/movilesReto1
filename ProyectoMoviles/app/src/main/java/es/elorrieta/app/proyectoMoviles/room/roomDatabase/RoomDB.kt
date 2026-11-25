@@ -16,7 +16,7 @@ import es.elorrieta.app.ProyectoMoviles.room.entity.EjercicioHecho
 import es.elorrieta.app.ProyectoMoviles.room.entity.WorkoutHecho
 
 
-@Database (entities = [Client::class, Ejercicio::class, Workout::class, WorkoutHecho::class, EjercicioHecho::class], version = 1)
+@Database (entities = [Client::class, Ejercicio::class, Workout::class, WorkoutHecho::class, EjercicioHecho::class], version = 2)
 abstract class RoomDB : RoomDatabase(){
     companion object{
 
@@ -29,6 +29,7 @@ abstract class RoomDB : RoomDatabase(){
         }
         private fun buildDatabase(context: Context) = Room.databaseBuilder(context,
             RoomDB::class.java, "GimnasioDB")
+            .fallbackToDestructiveMigration()
             .build()
     }
 

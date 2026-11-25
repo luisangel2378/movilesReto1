@@ -4,7 +4,10 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Update
 import es.elorrieta.app.ProyectoMoviles.room.entity.Client
+import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
+
 @Dao
 interface ClienteDao {
 
@@ -17,4 +20,13 @@ interface ClienteDao {
 
     @Query("insert into Client (firstName, lastName, birth, mail, pass, img, typeUser) values (:firstName, :lastName, :birth, :mail, :pass, :img, :typeUser)")
     fun register(firstName: String, lastName: String, birth: String, mail: String, pass: String, img: String, typeUser: String)
+
+    @Update
+    fun updateCliente(cliente: Client)
+
+    @Insert
+    suspend fun insertClientes(lstCliente: List<Client>)
+
+    @Query("SELECT COUNT(*) FROM Client")
+    suspend fun getClientCount(): Int
 }
