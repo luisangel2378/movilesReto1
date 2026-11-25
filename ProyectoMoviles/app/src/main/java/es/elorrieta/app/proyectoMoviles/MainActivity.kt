@@ -63,7 +63,7 @@ class MainActivity : AppCompatActivity() {
         val workoutExiste = db.getWorkoutDao().getWorkoutCount() > 0
         val ejercicioExiste = db.getEjercicioDao().getEjercicioCount() > 0
         val clientExiste = db.getClienteDao().getClientCount() > 0
-
+        workoutIds = db.getWorkoutDao().getWorkoutID()
         if (!workoutExiste) {
             insertarWorkouts()
         }
