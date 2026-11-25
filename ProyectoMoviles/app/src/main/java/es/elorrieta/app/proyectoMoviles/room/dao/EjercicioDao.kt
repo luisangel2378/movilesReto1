@@ -27,4 +27,7 @@ interface EjercicioDao {
 
     @Query("SELECT COUNT(*) FROM Ejercicio")
     suspend fun getEjercicioCount(): Int
+
+    @Query("SELECT * FROM Ejercicio WHERE wID = :workoutId ORDER BY id ASC")
+    fun getEjerciciosPorWorkout(workoutId: Int): List<Ejercicio>
 }
