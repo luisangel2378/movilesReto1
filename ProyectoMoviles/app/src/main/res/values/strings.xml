@@ -63,4 +63,5 @@
     <string name="cliente">client</string>
     <string name="usuario_o_contrase_a_incorrectos">Usuario o contraseña incorrectos</string>
     <string name="nombre">Nombre</string>
+    <string name="no_hay_workouts_disponibles">Error: No hay workouts disponibles</string>
 </resources>

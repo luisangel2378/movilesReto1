@@ -38,7 +38,6 @@
     <string name="todo">TODO</string>
     <string name="atr_s">Back</string>
     <string name="registrarse">Register</string>
-    <string name="name">Name</string>
     <string name="confirmar_contrase_a">Confirm password</string>
     <string name="apellidos">Surnames</string>
     <string name="fecha_de_nac">Date of birth</string>
@@ -63,4 +62,5 @@
     <string name="cliente">client</string>
     <string name="usuario_o_contrase_a_incorrectos">User or password incorrect</string>
     <string name="nombre">Name</string>
+    <string name="no_hay_workouts_disponibles">Error: No workouts available</string>
 </resources>

@@ -63,4 +63,5 @@
     <string name="cliente">cliente</string>
     <string name="usuario_o_contrase_a_incorrectos">Erabiltzailea edo pasahitza okerrak dira</string>
     <string name="nombre">Izena</string>
+    <string name="no_hay_workouts_disponibles">Errorea: Ez dago entrenamendurik eskuragarri</string>
 </resources>
