@@ -54,7 +54,7 @@ class Perfil : AppCompatActivity() {
                 /*falta guardar la imagen en memoria para el usuario*/
             }
         }
-        findViewById<ImageButton>(R.id.imageButton2).setOnClickListener {
+        findViewById<ImageButton>(R.id.ivFotoPerfil).setOnClickListener {
             val intent = android.content.Intent(MediaStore.ACTION_IMAGE_CAPTURE)
             cameraLauncher.launch(intent)
         }
