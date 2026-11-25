@@ -60,4 +60,7 @@
     <string name="gimnasiodb">GimnasioDB</string>
     <string name="cliente">client</string>
     <string name="usuario_o_contrase_a_incorrectos">Usuario o contraseña incorrectos</string>
+    <string name="euskera">Euskera</string>
+    <string name="english">English</string>
+    <string name="castellano">Castellano</string>
 </resources>

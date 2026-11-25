@@ -1,7 +1,6 @@
 package es.elorrieta.app.ProyectoMoviles
 
 import android.graphics.Bitmap
-import android.os.Bundle
 import android.provider.MediaStore
 import android.annotation.SuppressLint
 import android.os.Bundle
@@ -36,7 +35,8 @@ class Perfil : AppCompatActivity() {
             insets
         }
         /*rellenar spinner con los idiomas*/
-        val opciones = listOf("Castellano", "English", "Euskera")
+        val opciones = listOf(getString(R.string.castellano), getString(R.string.english), getString(R.string.euskera))
+        val codigosIdioma = listOf("es","en","eu")
 
         val adapter = ArrayAdapter(
             this,
