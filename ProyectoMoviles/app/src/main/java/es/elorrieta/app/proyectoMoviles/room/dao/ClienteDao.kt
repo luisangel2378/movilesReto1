@@ -29,4 +29,26 @@ interface ClienteDao {
 
     @Query("SELECT COUNT(*) FROM Client")
     suspend fun getClientCount(): Int
+
+    @Query("UPDATE Client SET theme = :theme, idiom = :idiom WHERE id = :id")
+    suspend fun updateThemeIdiom(id: Int, theme: String, idiom: String)
+
+    @Query("UPDATE Client SET theme = :theme WHERE id = :id")
+    suspend fun updateTheme(id: Int, theme: String)
+
+    @Query("UPDATE Client SET idiom = :idiom WHERE id = :id")
+    suspend fun updateIdiom(id: Int, idiom: String)
+
+
+    @Query("UPDATE Client SET " +
+            "firstName = COALESCE(:firstName, firstName)," +
+            "lastName = COALESCE(:lastName, lastName), " +
+            "birth = COALESCE(:birth, birth), " +
+            "mail = COALESCE(:mail, mail), " +
+            "pass = COALESCE(:pass, pass), " +
+            "img = COALESCE(:img, img), " +
+            "theme = COALESCE(:theme, theme)," +
+            " idiom = COALESCE(:idiom, idiom) " +
+                "WHERE id = :id")
+    suspend fun updateProfile(id: Int, firstName : String, lastName: String, birth: String, pass: String, mail: String, img : String, theme: String, idiom: String)
 }

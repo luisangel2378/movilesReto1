@@ -28,10 +28,22 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        //db = RoomDB(this)
-        //lifecycleScope.launch(Dispatchers.IO) {
-        //    comprobarBaseDatos()
-        //}
+
+
+        val prefsApp = getSharedPreferences("ConfiguracionApp", MODE_PRIVATE)
+        if (prefsApp.getBoolean("modo_oscuro", false)) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+        } else {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+        }
+
+        db = RoomDB(this)
+        lifecycleScope.launch(Dispatchers.IO) {
+            comprobarBaseDatos()
+
+
+        }
+
 
         // La animacion guapa de la intro va aqui, para que sepan
         val bg = findViewById<ImageView>(R.id.ivBackgroundLogo)
@@ -52,7 +64,7 @@ class MainActivity : AppCompatActivity() {
         val workoutExiste = db.getWorkoutDao().getWorkoutCount() > 0
         val ejercicioExiste = db.getEjercicioDao().getEjercicioCount() > 0
         val clientExiste = db.getClienteDao().getClientCount() > 0
-
+        workoutIds = db.getWorkoutDao().getWorkoutID()
         if (!workoutExiste) {
             insertarWorkouts()
         }
@@ -316,7 +328,9 @@ class MainActivity : AppCompatActivity() {
                 mail = "carlos@gmail.com",
                 pass = "1234",
                 img = "carlos.jpg",
-                typeUser = "admin"
+                typeUser = "admin",
+                theme = "oscuro",
+                idiom = "es"
             ),
             Client(
                 firstName = "Laura",
@@ -325,7 +339,9 @@ class MainActivity : AppCompatActivity() {
                 mail = "laura@gmail.com",
                 pass = "1234",
                 img = "laura.jpg",
-                typeUser = "client"
+                typeUser = "client",
+                theme = "claro",
+                idiom = "en"
             ),
             Client(
                 firstName = "Daniel",
@@ -334,7 +350,9 @@ class MainActivity : AppCompatActivity() {
                 mail = "daniel@gmail.com",
                 pass = "1234",
                 img = "daniel.jpg",
-                typeUser = "client"
+                typeUser = "client",
+                theme = "oscuro",
+                idiom = "eu"
             ),
             Client(
                 firstName = "Sara",
@@ -343,7 +361,9 @@ class MainActivity : AppCompatActivity() {
                 mail = "sara@gmail.com",
                 pass = "1234",
                 img = "sara.jpg",
-                typeUser = "client"
+                typeUser = "client",
+                theme = "claro",
+                idiom = "es"
             ),
             Client(
                 firstName = "Alejandro",
@@ -352,7 +372,9 @@ class MainActivity : AppCompatActivity() {
                 mail = "alejandro@gmail.com",
                 pass = "1234",
                 img = "alejandro.jpg",
-                typeUser = "client"
+                typeUser = "client",
+                theme = "oscuro",
+                idiom = "en"
             )
         )
         lifecycleScope.launch(Dispatchers.IO) {
