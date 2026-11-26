@@ -28,23 +28,10 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-
-        val prefsApp = getSharedPreferences("ConfiguracionApp", MODE_PRIVATE)
-        if (prefsApp.getBoolean("modo_oscuro", false)) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-        } else {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-        }
-
         db = RoomDB(this)
         lifecycleScope.launch(Dispatchers.IO) {
             comprobarBaseDatos()
-
-
         }
-
-
         // La animacion guapa de la intro va aqui, para que sepan
         val bg = findViewById<ImageView>(R.id.ivBackgroundLogo)
 
