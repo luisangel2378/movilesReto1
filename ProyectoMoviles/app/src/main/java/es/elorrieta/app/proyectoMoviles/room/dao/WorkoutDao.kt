@@ -35,4 +35,7 @@ interface WorkoutDao {
 
     @Query("DELETE FROM workout")
     suspend fun deleteAllWorkouts()
+
+    @Query("SELECT id FROM Workout ORDER BY id ASC")
+    suspend fun getWorkoutID(): List<Long>
 }

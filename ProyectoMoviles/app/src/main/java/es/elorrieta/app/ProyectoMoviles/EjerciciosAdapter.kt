@@ -1,0 +1,66 @@
+package es.elorrieta.app.ProyectoMoviles
+
+import android.annotation.SuppressLint
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.CheckBox
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
+
+class EjerciciosAdapter (
+    private var listaCompleta: List<Ejercicio>,
+    private var idsCompletados: Set<Int>,
+    private var onClickEjercicio: (Ejercicio) -> Unit
+) : RecyclerView.Adapter<EjerciciosAdapter.EjercicioViewHolder>(){
+
+    private var listaFiltrada: List<Ejercicio> = listaCompleta
+
+    class EjercicioViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val tvDesc: TextView = view.findViewById<TextView>(R.id.tvDescripcionEje)
+        val tvTiempo: TextView = view.findViewById<TextView>(R.id.tvTiempoEjercicio)
+        val cbCompletado: CheckBox = view.findViewById<CheckBox>(R.id.cbCompletado)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EjercicioViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_ejercicio,parent,false)
+        return EjercicioViewHolder(view)
+    }
+
+    @SuppressLint("SetTextI18n")
+    override fun onBindViewHolder(holder: EjercicioViewHolder, position: Int) {
+        val ejercicio = listaFiltrada[position]
+
+        holder.tvDesc.text = ejercicio.desc
+        holder.tvTiempo.text = "${ejercicio.time} s"
+        holder.cbCompletado.isChecked = idsCompletados.contains(ejercicio.id)
+
+        holder.itemView.setOnClickListener {
+            onClickEjercicio(ejercicio)
+        }
+    }
+
+    override fun getItemCount(): Int = listaFiltrada.size
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun filtrar(texto: String){
+        listaFiltrada = if (texto.isBlank()){
+            listaCompleta
+        }else{
+            listaCompleta.filter {
+                it.desc.contains(texto, ignoreCase = true) ||
+                it.name.contains(texto, ignoreCase = true)
+            }
+        }
+
+        notifyDataSetChanged()
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun actualizarCompletados(nuevosIds: Set<Int>){
+        idsCompletados = nuevosIds
+        notifyDataSetChanged()
+    }
+}
