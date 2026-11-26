@@ -20,6 +20,19 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <Button
+            android:id="@+id/btnEliminarWorkouts"
+            android:layout_width="103dp"
+            android:layout_height="47dp"
+            android:text="@string/eliminar"
+            android:visibility="invisible"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.691"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.996" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerWorkouts"
             android:layout_width="350dp"
@@ -87,6 +100,19 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.051"
             tools:ignore="LabelFor" />
+
+        <Button
+            android:id="@+id/btnAnnadirWorkouts"
+            android:layout_width="91dp"
+            android:layout_height="47dp"
+            android:text="@string/a_adir"
+            android:visibility="invisible"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.353"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.998" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -24,5 +24,6 @@ class Workouts : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+        
     }
 }
