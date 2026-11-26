@@ -39,6 +39,8 @@ class MainActivity : AppCompatActivity() {
         db = RoomDB(this)
         lifecycleScope.launch(Dispatchers.IO) {
             comprobarBaseDatos()
+
+
         }
 
 
@@ -331,7 +333,9 @@ class MainActivity : AppCompatActivity() {
                 mail = "carlos@gmail.com",
                 pass = "1234",
                 img = "carlos.jpg",
-                typeUser = "admin"
+                typeUser = "admin",
+                theme = "oscuro",
+                idiom = "es"
             ),
             Client(
                 firstName = "Laura",
@@ -340,7 +344,9 @@ class MainActivity : AppCompatActivity() {
                 mail = "laura@gmail.com",
                 pass = "1234",
                 img = "laura.jpg",
-                typeUser = "client"
+                typeUser = "client",
+                theme = "claro",
+                idiom = "en"
             ),
             Client(
                 firstName = "Daniel",
@@ -349,7 +355,9 @@ class MainActivity : AppCompatActivity() {
                 mail = "daniel@gmail.com",
                 pass = "1234",
                 img = "daniel.jpg",
-                typeUser = "client"
+                typeUser = "client",
+                theme = "oscuro",
+                idiom = "eu"
             ),
             Client(
                 firstName = "Sara",
@@ -358,7 +366,9 @@ class MainActivity : AppCompatActivity() {
                 mail = "sara@gmail.com",
                 pass = "1234",
                 img = "sara.jpg",
-                typeUser = "client"
+                typeUser = "client",
+                theme = "claro",
+                idiom = "es"
             ),
             Client(
                 firstName = "Alejandro",
@@ -367,7 +377,9 @@ class MainActivity : AppCompatActivity() {
                 mail = "alejandro@gmail.com",
                 pass = "1234",
                 img = "alejandro.jpg",
-                typeUser = "client"
+                typeUser = "client",
+                theme = "oscuro",
+                idiom = "en"
             )
         )
         lifecycleScope.launch(Dispatchers.IO) {

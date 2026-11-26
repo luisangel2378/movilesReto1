@@ -13,7 +13,9 @@ data class Client(
     var mail: String,
     var pass: String,
     var img: String,
-    var typeUser: String
+    var typeUser: String,
+    var theme: String,
+    var idiom : String
 
 
 )
