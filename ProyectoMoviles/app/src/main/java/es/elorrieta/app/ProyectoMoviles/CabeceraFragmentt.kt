@@ -1,6 +1,7 @@
 package es.elorrieta.app.ProyectoMoviles
 
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -39,14 +40,16 @@ class cabeceraFragment : Fragment() {
         return inflater.inflate(R.layout.fragment_cabecera, container, false)
     }
 
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        val appSes = requireActivity().application as AppSession
+        val perbtn = view.findViewById<ImageButton>(R.id.btnPerfil)
 
-        view.findViewById<ImageButton>(R.id.btnPerfil).setOnClickListener {
+        perbtn.setOnClickListener {
             val intent = Intent(requireContext(), Perfil::class.java)
             startActivity(intent)
         }
+        perbtn.setImageBitmap(BitmapFactory.decodeFile(appSes.usuActual?.img))
     }
 
 

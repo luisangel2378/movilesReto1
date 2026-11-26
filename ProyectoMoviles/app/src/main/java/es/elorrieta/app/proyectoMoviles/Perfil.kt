@@ -1,8 +1,12 @@
 package es.elorrieta.app.ProyectoMoviles
 
+import android.Manifest
 import android.graphics.Bitmap
 import android.provider.MediaStore
 import android.annotation.SuppressLint
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.BitmapFactory
 import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
@@ -18,6 +22,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -42,6 +47,7 @@ class Perfil : AppCompatActivity() {
         val passcon = findViewById<EditText>(R.id.etpPassConfPerf)
         val birthdate = findViewById<EditText>(R.id.etdPerf)
         val swi = findViewById<Switch>(R.id.switch1)
+        val perbtn = findViewById<ImageButton>(R.id.ivFotoPerfil)
         // Fin de las variables importantes
 
         val appSes = application as AppSession
@@ -49,6 +55,7 @@ class Perfil : AppCompatActivity() {
         ape.setText(appSes.usuActual?.lastName)
         emaa.setText(appSes.usuActual?.mail)
         birthdate.setText(appSes.usuActual?.birth)
+        perbtn.setImageBitmap(BitmapFactory.decodeFile(appSes.usuActual?.img))
 
         /*rellenar spinner con los idiomas*/
         val opciones = listOf(getString(R.string.castellano), getString(R.string.english), getString(R.string.euskera))
@@ -82,24 +89,49 @@ class Perfil : AppCompatActivity() {
 
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
-
+        // Salir
         findViewById<Button>(R.id.btnAtrasPerf).setOnClickListener {
             finish()
         }
-
+        // Logica de la camara
         val cameraLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ){result ->
             if (result.resultCode == RESULT_OK){
                 val extras = result.data?.extras
-                val imageBitmap = extras?.get("data") as Bitmap
-                findViewById<ImageButton>(R.id.btnFotoPerf).setImageBitmap(imageBitmap)
-                /*falta guardar la imagen en memoria para el usuario*/
+                val imageBitmap = extras?.get("data") as? Bitmap
+                findViewById<ImageButton>(R.id.ivFotoPerfil).setImageBitmap(imageBitmap)
             }
         }
+        val cameraPermission = registerForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) { granted ->
+            if (granted) {
+                val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+                try {
+                    cameraLauncher.launch(intent)
+                } catch (e: Exception) {
+                    Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                Toast.makeText(this,
+                    getString(R.string.no_tienes_permisos_de_camara), Toast.LENGTH_SHORT).show()
+            }
+        }
+        // Boton de la camara
         findViewById<ImageButton>(R.id.ivFotoPerfil).setOnClickListener {
-            val intent = android.content.Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-            cameraLauncher.launch(intent)
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+                == PackageManager.PERMISSION_GRANTED) {
+
+                val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+                try {
+                    cameraLauncher.launch(intent)
+                } catch (e: Exception) {
+                    Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                cameraPermission.launch(Manifest.permission.CAMERA)
+            }
         }
 
         val btn = findViewById<Button>(R.id.btnActuPerf)
