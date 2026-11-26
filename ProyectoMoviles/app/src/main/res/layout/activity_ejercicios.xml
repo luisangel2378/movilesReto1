@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Ejercicio">
+
+    <ImageView
+        android:id="@+id/ivLogoEjercicios"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/logo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/logo" />
+
+    <TextView
+        android:id="@+id/tvTituloEjercicios"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/ejercicios"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@+id/ivLogoEjercicios"
+        app:layout_constraintEnd_toStartOf="@+id/tvNivelUsuarioEj"
+        app:layout_constraintStart_toEndOf="@+id/ivLogoEjercicios"
+        app:layout_constraintTop_toTopOf="@+id/ivLogoEjercicios" />
+
+    <TextView
+        android:id="@+id/tvNivelUsuarioEj"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/nivel_placeholder"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@+id/ivLogoEjercicios"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/ivLogoEjercicios" />
+
+    <!-- FILTRO POR DESCRIPCIÓN / TIPO -->
+    <EditText
+        android:id="@+id/etFiltroEjercicios"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:autofillHints=""
+        android:hint="@string/filtrar_por_tipo_o_descripcion"
+        android:inputType="text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/ivLogoEjercicios" />
+
+    <!-- LISTADO DE EJERCICIOS (RecyclerView) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvEjercicios"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintBottom_toTopOf="@+id/btnVolverEjercicios"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/etFiltroEjercicios" />
+
+    <!-- MENSAJE DE ERROR SI NO HAY EJERCICIOS -->
+    <TextView
+        android:id="@+id/tvErrorSinEjercicios"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/no_hay_ejercicios_disponibles"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@+id/rvEjercicios"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/rvEjercicios" />
+
+    <!-- BOTÓN VOLVER -->
+    <Button
+        android:id="@+id/btnVolverEjercicios"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/atr_s"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- BOTÓN COMPLETAR / DESMARCAR WORKOUT -->
+    <Button
+        android:id="@+id/btnCompletarWorkout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/completar_workout"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/btnDesmarcarWorkout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/descompletar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/btnCompletarWorkout"
+        app:layout_constraintStart_toEndOf="@+id/btnVolverEjercicios" />
+
+
+    <ImageButton
+        android:id="@+id/btnFiltrarEjercicios"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/filtrar_por_tipo_o_descripcion"
+        app:layout_constraintBottom_toBottomOf="@+id/etFiltroEjercicios"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/etFiltroEjercicios"
+        app:srcCompat="@android:drawable/ic_menu_search" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
