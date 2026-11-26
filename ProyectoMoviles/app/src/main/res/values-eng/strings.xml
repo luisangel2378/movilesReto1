@@ -54,6 +54,7 @@
     <string name="placeholder">placeholder</string>
     <string name="salir_del_ejercicio">Exit the exercise</string>
     <string name="logo">logo</string>
+    <string name="contrasena_no_coincide">"Password does not match "</string>
     <string name="no_tienes_c_mara">Don´t have camera</string>
     <string name="rellena_todos_los_campos">Fill in all the fields</string>
     <string name="error_el_usuario_ya_existe">Error: User exists</string>
@@ -63,4 +64,8 @@
     <string name="usuario_o_contrase_a_incorrectos">User or password incorrect</string>
     <string name="nombre">Name</string>
     <string name="no_hay_workouts_disponibles">Error: No workouts available</string>
+    <string name="euskera">Basque</string>
+    <string name="english">English</string>
+    <string name="castellano">Spanish</string>
+    <string name="no_tienes_permisos_de_camara">You do not have camera permissions.</string>
 </resources>

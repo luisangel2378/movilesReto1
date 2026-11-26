@@ -1,17 +1,18 @@
 package es.elorrieta.app.ProyectoMoviles
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import org.w3c.dom.Text
+import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
 
 class EjerciciosAdapter (
     private var listaCompleta: List<Ejercicio>,
     private var idsCompletados: Set<Int>,
-    private var onclickEjercicio: (Ejercicio) -> Unit
+    private var onClickEjercicio: (Ejercicio) -> Unit
 ) : RecyclerView.Adapter<EjerciciosAdapter.EjercicioViewHolder>(){
 
     private var listaFiltrada: List<Ejercicio> = listaCompleta
@@ -28,9 +29,38 @@ class EjerciciosAdapter (
         return EjercicioViewHolder(view)
     }
 
+    @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: EjercicioViewHolder, position: Int) {
         val ejercicio = listaFiltrada[position]
 
-        holder.tvDesc.text = ejercicio
+        holder.tvDesc.text = ejercicio.desc
+        holder.tvTiempo.text = "${ejercicio.time} s"
+        holder.cbCompletado.isChecked = idsCompletados.contains(ejercicio.id)
+
+        holder.itemView.setOnClickListener {
+            onClickEjercicio(ejercicio)
+        }
+    }
+
+    override fun getItemCount(): Int = listaFiltrada.size
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun filtrar(texto: String){
+        listaFiltrada = if (texto.isBlank()){
+            listaCompleta
+        }else{
+            listaCompleta.filter {
+                it.desc.contains(texto, ignoreCase = true) ||
+                it.name.contains(texto, ignoreCase = true)
+            }
+        }
+
+        notifyDataSetChanged()
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun actualizarCompletados(nuevosIds: Set<Int>){
+        idsCompletados = nuevosIds
+        notifyDataSetChanged()
     }
 }

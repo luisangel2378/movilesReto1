@@ -64,7 +64,9 @@
     <string name="cliente">client</string>
     <string name="usuario_o_contrase_a_incorrectos">Usuario o contraseña incorrectos</string>
     <string name="euskera">Euskera</string>
-    <string name="english">English</string>
+    <string name="english">Ingles</string>
     <string name="castellano">Castellano</string>
     <string name="no_tienes_permisos_de_camara">no tienes permisos de camara</string>
+    <string name="nombre">Nombre</string>
+    <string name="no_hay_workouts_disponibles">Error: No hay workouts disponibles</string>
 </resources>

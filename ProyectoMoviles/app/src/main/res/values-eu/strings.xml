@@ -55,6 +55,7 @@
     <string name="placeholder">Leku-marka</string>
     <string name="salir_del_ejercicio">Ariketatik irten</string>
     <string name="logo">Logoa</string>
+    <string name="contrasena_no_coincide">Pasahitza ez dator bat</string>
     <string name="no_tienes_c_mara">Ez duzu kamerarik</string>
     <string name="rellena_todos_los_campos">Bete eremu guztiak</string>
     <string name="error_el_usuario_ya_existe">Errorea: Erabiltzailea badago lehendik</string>
@@ -64,4 +65,8 @@
     <string name="usuario_o_contrase_a_incorrectos">Erabiltzailea edo pasahitza okerrak dira</string>
     <string name="nombre">Izena</string>
     <string name="no_hay_workouts_disponibles">Errorea: Ez dago entrenamendurik eskuragarri</string>
+    <string name="euskera">Euskara</string>
+    <string name="english">Ingelesa</string>
+    <string name="castellano">Gaztelania</string>
+    <string name="no_tienes_permisos_de_camara">Ez duzu kamerarako baimenik.</string>
 </resources>

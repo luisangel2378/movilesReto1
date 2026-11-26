@@ -2,7 +2,6 @@ package es.elorrieta.app.ProyectoMoviles
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.PersistableBundle
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -16,6 +15,9 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.room.Room
+import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
+import es.elorrieta.app.ProyectoMoviles.room.entity.EjercicioHecho
+import es.elorrieta.app.ProyectoMoviles.room.entity.WorkoutHecho
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -24,6 +26,8 @@ import kotlinx.coroutines.withContext
 class Ejercicios : AppCompatActivity() {
 
     private lateinit var adapter: EjerciciosAdapter
+
+    private var listaEjercicios: List<Ejercicio> = emptyList()
     private var idWorkout: Int = 0
     private var idCliente: Int = 0
 
@@ -31,7 +35,7 @@ class Ejercicios : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_ejercicios)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)){ v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
@@ -50,26 +54,93 @@ class Ejercicios : AppCompatActivity() {
         val etFiltro = findViewById<EditText>(R.id.etFiltroEjercicios)
         val btnFiltrar = findViewById<ImageButton>(R.id.btnFiltrarEjercicios)
         val tvError = findViewById<TextView>(R.id.tvErrorSinEjercicios)
+        val btnCompletar = findViewById<Button>(R.id.btnCompletarWorkout)
+        val btnDesmarcar = findViewById<Button>(R.id.btnDesmarcarWorkout)
+
 
         recycler.layoutManager = LinearLayoutManager(this)
 
+        // Cargar ejercicios de Room
         lifecycleScope.launch {
-            val listaEjercicios = withContext(Dispatchers.IO){
+            listaEjercicios = withContext(Dispatchers.IO) {
                 db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
             }
 
-            if (listaEjercicios.isEmpty()){
+            if (listaEjercicios.isEmpty()) {
                 recycler.visibility = View.GONE
                 tvError.visibility = View.VISIBLE
-            }else{
+            } else {
                 recycler.visibility = View.VISIBLE
                 tvError.visibility = View.GONE
 
+                val idsHechos = withContext(Dispatchers.IO){
+                    db.getEjercicioHechoDao().getIdsEjerciciosHechos(idCliente).toSet()
+                }
+
                 adapter = EjerciciosAdapter(
                     listaCompleta = listaEjercicios,
-                    idsCompletados = 
+                    idsCompletados = idsHechos,
+                    onClickEjercicio = { ejercicio ->
+                        // Al pulsar un ejercicio, vamos al Detalle del Ejercicio (Ejercicio.kt)
+                        val intent = Intent(this@Ejercicios, Ejercicio::class.java).apply {
+                            putExtra("Id ejercicio", ejercicio.id)
+                            putExtra("Id workout", idWorkout)
+                            putExtra("Id cliente", idCliente)
+                        }
+                        startActivity(intent)
+                    }
                 )
+                recycler.adapter = adapter
             }
+        }
+
+        // Filtrar al pulsar la lupa
+        btnFiltrar.setOnClickListener {
+            val texto = etFiltro.text.toString().trim()
+            if (::adapter.isInitialized) {
+                adapter.filtrar(texto)
+            }
+        }
+
+        btnCompletar.setOnClickListener {
+            if (listaEjercicios.isEmpty()){
+                return@setOnClickListener
+            }
+
+            lifecycleScope.launch {
+                withContext(Dispatchers.IO){
+                    db.getWorkoutHechoDao().insertar(WorkoutHecho(clientId = idCliente, workoutId = idWorkout))
+                    for (ej in listaEjercicios){
+                        db.getEjercicioHechoDao().insertar(EjercicioHecho(clientId = idCliente, ejercicioID = ej.id))
+                    }
+                }
+                val todosLosIds = listaEjercicios.map { it.id }.toSet()
+                if(::adapter.isInitialized){
+                    adapter.actualizarCompletados(todosLosIds)
+                }
+            }
+        }
+
+        btnDesmarcar.setOnClickListener {
+            if (listaEjercicios.isEmpty()){
+                return@setOnClickListener
+            }
+            lifecycleScope.launch {
+                withContext(Dispatchers.IO) {
+                    db.getWorkoutHechoDao().borrar(idCliente, idWorkout)
+                    for (ej in listaEjercicios) {
+                        db.getEjercicioHechoDao().borrar(idCliente, ej.id)
+                    }
+                }
+                if (::adapter.isInitialized) {
+                    adapter.actualizarCompletados(emptySet())
+                }
+            }
+        }
+
+        // Volver a Workouts
+        findViewById<Button>(R.id.btnVolverEjercicios).setOnClickListener {
+            finish()
         }
     }
 }

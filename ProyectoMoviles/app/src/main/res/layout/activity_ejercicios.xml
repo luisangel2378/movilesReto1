@@ -96,6 +96,16 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <Button
+        android:id="@+id/btnDesmarcarWorkout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/descompletar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/btnCompletarWorkout"
+        app:layout_constraintStart_toEndOf="@+id/btnVolverEjercicios" />
+
+
     <ImageButton
         android:id="@+id/btnFiltrarEjercicios"
         android:layout_width="48dp"
