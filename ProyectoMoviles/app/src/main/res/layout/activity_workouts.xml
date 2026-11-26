@@ -35,7 +35,7 @@
             android:id="@+id/tvFiltrarWorkouts"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/filtrar_por_nivel"
+            android:hint="@string/filtrar_por_nivel"
             android:textSize="24sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"

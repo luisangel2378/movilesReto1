@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tvErrorSinEjercicios" type="id"/>
+    <item name="btnVolverEjercicios" type="id"/>
+    <item name="rvEjercicios" type="id"/>
+    <item name="etFiltroEjercicios" type="id"/>
+    <item name="ivLogoEjercicios" type="id" />
+    <item name="tvNivelUsuarioEj" type="id" />
+    <item name="tvTituloEjercicios" type="id" />
+</resources>
