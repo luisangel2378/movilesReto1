@@ -137,7 +137,9 @@ class Registro : AppCompatActivity() {
                             mail = mail,
                             pass = pass,
                             img = rutaImagen,
-                            typeUser = typeUser
+                            typeUser = typeUser,
+                            theme = "claro",
+                            idiom = "es"
                         )
                     }
                     Toast.makeText(this@Registro,

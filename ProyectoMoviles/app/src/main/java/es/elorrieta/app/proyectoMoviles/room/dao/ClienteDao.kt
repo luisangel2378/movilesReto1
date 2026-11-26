@@ -18,8 +18,8 @@ interface ClienteDao {
     @Query("select * from Client where mail = :mail")
     fun existeCliente(mail: String): Client?
 
-    @Query("insert into Client (firstName, lastName, birth, mail, pass, img, typeUser) values (:firstName, :lastName, :birth, :mail, :pass, :img, :typeUser)")
-    fun register(firstName: String, lastName: String, birth: String, mail: String, pass: String, img: String, typeUser: String)
+    @Query("insert into Client (firstName, lastName, birth, mail, pass, img, typeUser, theme, idiom) values (:firstName, :lastName, :birth, :mail, :pass, :img, :typeUser, :theme, :idiom)")
+    fun register(firstName: String, lastName: String, birth: String, mail: String, pass: String, img: String, typeUser: String, theme: String, idiom: String)
 
     @Update
     fun updateCliente(cliente: Client)
