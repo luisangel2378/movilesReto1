@@ -96,4 +96,14 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <ImageButton
+        android:id="@+id/btnFiltrarEjercicios"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/filtrar_por_tipo_o_descripcion"
+        app:layout_constraintBottom_toBottomOf="@+id/etFiltroEjercicios"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/etFiltroEjercicios"
+        app:srcCompat="@android:drawable/ic_menu_search" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
