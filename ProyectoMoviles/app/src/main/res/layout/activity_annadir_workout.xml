@@ -8,6 +8,14 @@
     android:orientation="vertical"
     tools:context=".AnnadirWorkout">
 
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragmentCabecera"
+        android:name="es.elorrieta.app.ProyectoMoviles.cabeceraFragment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:ignore="MissingConstraints"
+        tools:layout="@layout/fragment_cabecera" />
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -43,14 +51,6 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.333" />
 
-        <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/fragmentCabecera"
-            android:name="es.elorrieta.app.ProyectoMoviles.cabeceraFragment"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            tools:layout="@layout/fragment_cabecera"
-            tools:ignore="MissingConstraints" />
-
         <EditText
             android:id="@+id/editTextText3"
             android:layout_width="wrap_content"
@@ -65,19 +65,7 @@
             app:layout_constraintHorizontal_bias="0.497"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.182" />
-
-        <TextView
-            android:id="@+id/textView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="TextView"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.47"
-            app:layout_constraintStart_toStartOf="@+id/fragmentCabecera"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.133" />
+            app:layout_constraintVertical_bias="0.199" />
 
         <Button
             android:id="@+id/button2"
@@ -87,9 +75,10 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.498"
-            app:layout_constraintStart_toStartOf="@+id/fragmentCabecera"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.938" />
+            app:layout_constraintVertical_bias="0.938"
+            tools:ignore="NotSibling" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </LinearLayout>
