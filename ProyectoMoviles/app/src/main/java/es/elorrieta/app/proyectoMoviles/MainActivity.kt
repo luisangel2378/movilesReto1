@@ -29,6 +29,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+
         val prefsApp = getSharedPreferences("ConfiguracionApp", MODE_PRIVATE)
         if (prefsApp.getBoolean("modo_oscuro", false)) {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
@@ -44,7 +45,6 @@ class MainActivity : AppCompatActivity() {
         }
 
 
-
         // La animacion guapa de la intro va aqui, para que sepan
         val bg = findViewById<ImageView>(R.id.ivBackgroundLogo)
 
@@ -58,7 +58,6 @@ class MainActivity : AppCompatActivity() {
                 finish()
             }
             .start()
-
     }
 
     private suspend fun comprobarBaseDatos() {
@@ -319,10 +318,6 @@ class MainActivity : AppCompatActivity() {
         lifecycleScope.launch(Dispatchers.IO) {
             db.getEjercicioDao().insertEjercicios(lstEjercicios)
         }
-
-
-
-
     }
     private fun insertarCliente(){
         val lstClients = listOf(
