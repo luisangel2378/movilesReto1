@@ -8,6 +8,33 @@
     tools:context=".Ejercicio">
 
     <Button
+        android:id="@+id/btnEliminarEjer"
+        android:layout_width="150dp"
+        android:layout_height="75dp"
+        android:importantForAccessibility="no"
+        android:text="@string/eliminar"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.134"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.846" />
+
+    <Button
+        android:id="@+id/btnEditEjerc"
+        android:layout_width="150dp"
+        android:layout_height="75dp"
+        android:text="@string/editar"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.865"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.847" />
+
+    <Button
         android:id="@+id/btnCompletarEje"
         android:layout_width="150dp"
         android:layout_height="75dp"
