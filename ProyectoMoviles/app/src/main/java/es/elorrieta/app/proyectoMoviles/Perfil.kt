@@ -34,6 +34,18 @@ class Perfil : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        // Variables importantes
+        val nom = findViewById<EditText>(R.id.etNomPerf)
+        val ape = findViewById<EditText>(R.id.etApePerf)
+        val emaa = findViewById<EditText>(R.id.etEmailPerf)
+        val pass = findViewById<EditText>(R.id.etpPassPerf)
+        val passcon = findViewById<EditText>(R.id.etpPassConfPerf)
+        val birthdate = findViewById<EditText>(R.id.etdPerf)
+        val swi = findViewById<Switch>(R.id.switch1)
+        // Fin de las variables importantes
+
+
+
         /*rellenar spinner con los idiomas*/
         val opciones = listOf(getString(R.string.castellano), getString(R.string.english), getString(R.string.euskera))
         val codigosIdioma = listOf("es","en","eu")
@@ -88,14 +100,6 @@ class Perfil : AppCompatActivity() {
 
         val btn = findViewById<Button>(R.id.btnActuPerf)
         btn.setOnClickListener {
-            val nom = findViewById<EditText>(R.id.etNomPerf)
-            val ape = findViewById<EditText>(R.id.etApePerf)
-            val emaa = findViewById<EditText>(R.id.etEmailPerf)
-            val pass = findViewById<EditText>(R.id.etpPassPerf)
-            val passcon = findViewById<EditText>(R.id.etpPassConfPerf)
-            val birthdate = findViewById<EditText>(R.id.etdPerf)
-            val swi = findViewById<Switch>(R.id.switch1)
-
             if (!pass.text.equals(passcon.text)){
                 Toast.makeText(this, getString(R.string.contrasena_no_coincide), Toast.LENGTH_SHORT).show()
             }

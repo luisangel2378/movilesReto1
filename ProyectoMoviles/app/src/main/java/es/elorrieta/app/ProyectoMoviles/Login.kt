@@ -85,6 +85,11 @@ class Login : AppCompatActivity() {
                         prefsRemember.edit().clear().apply()
                     }
 
+                    // Aqui esta lo que guarda el ID usuario en memoria
+                    val appSes = application as AppSession
+                    appSes.idUsuActual = cliente.id
+                    // ------------------------------------------------
+
                     if (cliente.typeUser.equals("client")){
                         val intent = Intent(this@Login, Workouts::class.java).apply {
                             putExtra("Id cliente", cliente.id)
