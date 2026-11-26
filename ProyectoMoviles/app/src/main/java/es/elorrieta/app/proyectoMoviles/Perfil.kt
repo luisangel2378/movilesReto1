@@ -44,7 +44,8 @@ class Perfil : AppCompatActivity() {
         val swi = findViewById<Switch>(R.id.switch1)
         // Fin de las variables importantes
 
-
+        val appSes = application as AppSession
+        nom.setText(appSes.usuActual?.firstName)
 
         /*rellenar spinner con los idiomas*/
         val opciones = listOf(getString(R.string.castellano), getString(R.string.english), getString(R.string.euskera))

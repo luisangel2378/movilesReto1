@@ -87,7 +87,7 @@ class Login : AppCompatActivity() {
 
                     // Aqui esta lo que guarda el ID usuario en memoria
                     val appSes = application as AppSession
-                    appSes.idUsuActual = cliente.id
+                    appSes.usuActual = cliente
                     // ------------------------------------------------
 
                     if (cliente.typeUser.equals("client")){
