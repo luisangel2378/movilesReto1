@@ -46,6 +46,9 @@ class Perfil : AppCompatActivity() {
 
         val appSes = application as AppSession
         nom.setText(appSes.usuActual?.firstName)
+        ape.setText(appSes.usuActual?.lastName)
+        emaa.setText(appSes.usuActual?.mail)
+        birthdate.setText(appSes.usuActual?.birth)
 
         /*rellenar spinner con los idiomas*/
         val opciones = listOf(getString(R.string.castellano), getString(R.string.english), getString(R.string.euskera))
