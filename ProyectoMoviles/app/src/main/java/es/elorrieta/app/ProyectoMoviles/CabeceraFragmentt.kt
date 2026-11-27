@@ -8,6 +8,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
+import android.widget.TextView
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -50,6 +51,13 @@ class cabeceraFragment : Fragment() {
             startActivity(intent)
         }
         perbtn.setImageBitmap(BitmapFactory.decodeFile(appSes.usuActual?.img))
+
+        val title = when (requireActivity()) {
+            is Workouts -> "Workouts"
+            is Ejercicios -> "Ejercicios"
+            else -> "Mi aplicación"
+        }
+        view.findViewById<TextView>(R.id.tvPantallaNombre).text = title
     }
 
 

@@ -32,7 +32,7 @@ class MainActivity : AppCompatActivity() {
         lifecycleScope.launch(Dispatchers.IO) {
             comprobarBaseDatos()
         }
-        // La animacion guapa de la intro va aqui, para que sepan
+
         val bg = findViewById<ImageView>(R.id.ivBackgroundLogo)
 
         bg.animate()
@@ -82,10 +82,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
     private fun insertarEjercicios() {
-
         val lstEjercicios = listOf(
-
-            // FULL BODY (0)
             Ejercicio(
                 name = "Jumping Jacks", desc = "Saltos abriendo y cerrando piernas y brazos.",
                 time = 30, wID = workoutIds[0].toInt()
@@ -107,7 +104,6 @@ class MainActivity : AppCompatActivity() {
                 time = 45, wID = workoutIds[0].toInt()
             ),
 
-            // UPPER BODY (1)
             Ejercicio(
                 name = "Push Ups", desc = "Flexiones tradicionales para trabajar el pecho.",
                 time = 45, wID = workoutIds[1].toInt()
@@ -129,7 +125,6 @@ class MainActivity : AppCompatActivity() {
                 time = 40, wID = workoutIds[1].toInt()
             ),
 
-            // LEG DAY (2)
             Ejercicio(
                 name = "Squats", desc = "Sentadillas para fortalecer cuádriceps y glúteos.",
                 time = 45, wID = workoutIds[2].toInt()
@@ -148,7 +143,6 @@ class MainActivity : AppCompatActivity() {
                 name = "Wall Sit", desc = "Sentadilla isométrica apoyado contra una pared.",
                 time = 45, wID = workoutIds[2].toInt()),
 
-            // CARDIO (3)
             Ejercicio(
                 name = "High Knees", desc = "Carrera en el sitio elevando las rodillas.",
                 time = 30, wID = workoutIds[3].toInt()
@@ -170,7 +164,6 @@ class MainActivity : AppCompatActivity() {
                 time = 40, wID = workoutIds[3].toInt()
             ),
 
-            // CORE TRAINING (4)
             Ejercicio(
                 name = "Plank", desc = "Plancha abdominal para fortalecer el core.",
                 time = 45, wID = workoutIds[4].toInt()
@@ -192,7 +185,6 @@ class MainActivity : AppCompatActivity() {
                 time = 45, wID = workoutIds[4].toInt()
             ),
 
-            // HIIT TRAINING (5)
             Ejercicio(
                 name = "Burpees", desc = "Ejercicio explosivo de cuerpo completo.",
                 time = 30, wID = workoutIds[5].toInt()
@@ -214,7 +206,6 @@ class MainActivity : AppCompatActivity() {
                 time = 30, wID = workoutIds[5].toInt()
             ),
 
-            // FAT BURNING (6)
             Ejercicio(
                 name = "Jumping Jacks", desc = "Saltos para activar el sistema cardiovascular.",
                 time = 45, wID = workoutIds[6].toInt()
@@ -236,7 +227,6 @@ class MainActivity : AppCompatActivity() {
                 time = 40, wID = workoutIds[6].toInt()
             ),
 
-            // STRENGTH TRAINING (7)
             Ejercicio(
                 name = "Push Ups", desc = "Flexiones controladas para desarrollar fuerza.",
                 time = 45, wID = workoutIds[7].toInt()
@@ -258,7 +248,6 @@ class MainActivity : AppCompatActivity() {
                 time = 40, wID = workoutIds[7].toInt()
             ),
 
-            // BEGINNER FITNESS (8)
             Ejercicio(
                 name = "Marching in Place", desc = "Marcha suave en el sitio para comenzar a moverse.",
                 time = 30, wID = workoutIds[8].toInt()
@@ -367,9 +356,7 @@ class MainActivity : AppCompatActivity() {
         lifecycleScope.launch(Dispatchers.IO) {
             db.getClienteDao().insertClientes(lstClients)
         }
-
     }
-
 }
 
 

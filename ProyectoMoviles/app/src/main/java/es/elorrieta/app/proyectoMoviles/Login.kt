@@ -97,8 +97,7 @@ class Login : AppCompatActivity() {
                         startActivity(intent)
                         finish()
 
-                    }else if (cliente.typeUser.equals("entrenador")){
-                        /*modificar a la ventana en la que tiene que ir*/
+                    }else if (cliente.typeUser.equals("admin")){
                         val intent = Intent(this@Login, Workouts::class.java).apply {
                             putExtra("Id cliente", cliente.id)
                         }
