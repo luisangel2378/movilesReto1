@@ -58,6 +58,8 @@ class cabeceraFragment : Fragment() {
             else -> "Mi aplicación"
         }
         view.findViewById<TextView>(R.id.tvPantallaNombre).text = title
+
+        view.findViewById<TextView>(R.id.tvNivelCabecera).text = "nivel: " //appSes.usuActual.
     }
 
 
