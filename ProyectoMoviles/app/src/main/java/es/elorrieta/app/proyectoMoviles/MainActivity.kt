@@ -82,7 +82,7 @@ class MainActivity : AppCompatActivity() {
 
     }
     private suspend fun insertarEjercicios() {
-        val lstEjercicios = listOf(
+        val lstEjercicios= listOf(
             Ejercicio(
                 name = "Jumping Jacks", desc = "Saltos abriendo y cerrando piernas y brazos.",
                 time = 30, wID = workoutIds[0].toInt()
