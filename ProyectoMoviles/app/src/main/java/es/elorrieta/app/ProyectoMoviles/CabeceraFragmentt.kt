@@ -50,14 +50,21 @@ class cabeceraFragment : Fragment() {
             val intent = Intent(requireContext(), Perfil::class.java)
             startActivity(intent)
         }
-        perbtn.setImageBitmap(BitmapFactory.decodeFile(appSes.usuActual?.img))
-
+        val bitmap = BitmapFactory.decodeFile(appSes.usuActual?.img)
+        if (bitmap != null) {
+            perbtn.setImageBitmap(bitmap)
+        } else {
+            perbtn.setImageResource(R.drawable.perfil)
+        }
         val title = when (requireActivity()) {
-            is Workouts -> "Workouts"
-            is Ejercicios -> "Ejercicios"
-            else -> "Mi aplicación"
+            is Workouts -> getString(R.string.workouts)
+            is Ejercicios -> getString(R.string.ejercicios)
+            is AnnadirWorkout -> getString(R.string.a_adir_workout)
+            else -> getString(R.string.mi_aplicaci_n)
         }
         view.findViewById<TextView>(R.id.tvPantallaNombre).text = title
+
+        view.findViewById<TextView>(R.id.tvNivelCabecera).text = "nivel: " //appSes.usuActual.
     }
 
 

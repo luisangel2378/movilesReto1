@@ -16,7 +16,6 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.Spinner
 import android.widget.Switch
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -26,7 +25,13 @@ import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import org.w3c.dom.Text
+import androidx.lifecycle.lifecycleScope
+import androidx.room.Room
+import es.elorrieta.app.ProyectoMoviles.room.dao.ClienteDao
+import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class Perfil : AppCompatActivity() {
     @SuppressLint("UseSwitchCompatOrMaterialCode", "UseKtx")
@@ -55,7 +60,12 @@ class Perfil : AppCompatActivity() {
         ape.setText(appSes.usuActual?.lastName)
         emaa.setText(appSes.usuActual?.mail)
         birthdate.setText(appSes.usuActual?.birth)
-        perbtn.setImageBitmap(BitmapFactory.decodeFile(appSes.usuActual?.img))
+        val bitmap = BitmapFactory.decodeFile(appSes.usuActual?.img)
+        if (bitmap != null) {
+            perbtn.setImageBitmap(bitmap)
+        } else {
+            perbtn.setImageResource(R.drawable.perfil)
+        }
 
         /*rellenar spinner con los idiomas*/
         val opciones = listOf(getString(R.string.castellano), getString(R.string.english), getString(R.string.euskera))
@@ -93,13 +103,14 @@ class Perfil : AppCompatActivity() {
         findViewById<Button>(R.id.btnAtrasPerf).setOnClickListener {
             finish()
         }
+        var imageBitmap: Bitmap? = null
         // Logica de la camara
         val cameraLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ){result ->
             if (result.resultCode == RESULT_OK){
                 val extras = result.data?.extras
-                val imageBitmap = extras?.get("data") as? Bitmap
+                imageBitmap = extras?.get("data") as? Bitmap
                 findViewById<ImageButton>(R.id.ivFotoPerfil).setImageBitmap(imageBitmap)
             }
         }
@@ -134,17 +145,62 @@ class Perfil : AppCompatActivity() {
             }
         }
 
-        val btn = findViewById<Button>(R.id.btnActuPerf)
-        btn.setOnClickListener {
-            if (!pass.text.equals(passcon.text)){
+        val btnActualizarPerfil = findViewById<Button>(R.id.btnActuPerf)
+        btnActualizarPerfil.setOnClickListener {
+            // Leer vistas en el hilo principal
+            val p1 = pass.text.toString()
+            val p2 = passcon.text.toString()
+            val nombre = nom.text.toString()
+            val apellido = ape.text.toString()
+            val correo = emaa.text.toString()
+            val fecha = birthdate.text.toString()
+            val tema = if (swi.isChecked) "oscuro" else "claro"
+            val idioma = codigosIdioma[spinner.selectedItemPosition]
+            val bmp = imageBitmap
+
+            if (p1 != p2) {
                 Toast.makeText(this, getString(R.string.contrasena_no_coincide), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
 
-            // En el tema falta plasmarlo a ROOM
-            if (swi.isChecked){
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-            } else {
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            val usu = appSes.usuActual ?: return@setOnClickListener
+
+            lifecycleScope.launch {
+                withContext(Dispatchers.IO) {
+                    var ruta = usu.img
+                    if (bmp != null) {
+                        val archivo = java.io.File(filesDir, "foto_${System.currentTimeMillis()}.jpg")
+                        java.io.FileOutputStream(archivo).use {
+                            bmp.compress(Bitmap.CompressFormat.JPEG, 90, it)
+                        }
+                        ruta = archivo.absolutePath
+                    }
+                    val db = Room.databaseBuilder(
+                        applicationContext,
+                        RoomDB::class.java,
+                        getString(R.string.gimnasiodb)
+                    ).build()
+
+                    db.getClienteDao().updateProfile(
+                        usu.id,
+                        nombre,
+                        apellido,
+                        fecha, p2,
+                        correo,
+                        ruta,
+                        tema,
+                        idioma)
+
+                    usu.firstName = nombre
+                    usu.lastName = apellido
+                    usu.mail = correo
+                    usu.birth = fecha
+                    usu.img = ruta
+                }
+                Toast.makeText(this@Perfil, "se ha actualizado correctamente", Toast.LENGTH_SHORT).show()
+                AppCompatDelegate.setDefaultNightMode(
+                    if (swi.isChecked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+                )
             }
         }
     }

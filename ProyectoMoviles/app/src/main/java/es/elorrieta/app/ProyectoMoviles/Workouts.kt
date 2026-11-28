@@ -2,6 +2,7 @@ package es.elorrieta.app.ProyectoMoviles
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
@@ -78,6 +79,15 @@ class Workouts : AppCompatActivity() {
                 }
             )
             recycler.adapter = adapter
+        }
+        val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
+        val appSes = application as AppSession
+        if(appSes.usuActual!!.typeUser.equals("admin")){
+            annadir.visibility = View.VISIBLE
+        }
+        annadir.setOnClickListener {
+            intent = Intent(this, AnnadirWorkout::class.java)
+            startActivity(intent)
         }
 
         btnFiltrar.setOnClickListener {
