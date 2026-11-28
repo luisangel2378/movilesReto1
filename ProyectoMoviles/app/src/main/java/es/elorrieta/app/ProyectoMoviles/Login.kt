@@ -9,6 +9,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
@@ -89,7 +90,9 @@ class Login : AppCompatActivity() {
                     val appSes = application as AppSession
                     appSes.usuActual = cliente
                     // ------------------------------------------------
-
+                    AppCompatDelegate.setDefaultNightMode(
+                        if (cliente.theme.equals("oscuro")) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+                    )
                     if (cliente.typeUser.equals("client")){
                         val intent = Intent(this@Login, Workouts::class.java).apply {
                             putExtra("Id cliente", cliente.id)
