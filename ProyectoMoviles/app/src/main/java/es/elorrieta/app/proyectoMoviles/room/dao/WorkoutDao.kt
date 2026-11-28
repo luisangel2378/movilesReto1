@@ -38,4 +38,7 @@ interface WorkoutDao {
 
     @Query("SELECT id FROM Workout ORDER BY id ASC")
     suspend fun getWorkoutID(): List<Long>
+
+    @Query("SELECT EXISTS(SELECT * FROM Workout WHERE name = :name AND level = :level)")
+    suspend fun workoutExists(name: String, level: Int): Boolean
 }

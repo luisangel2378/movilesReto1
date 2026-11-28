@@ -16,7 +16,7 @@ import es.elorrieta.app.ProyectoMoviles.room.entity.EjercicioHecho
 import es.elorrieta.app.ProyectoMoviles.room.entity.WorkoutHecho
 
 
-@Database (entities = [Client::class, Ejercicio::class, Workout::class, WorkoutHecho::class, EjercicioHecho::class], version = 3)
+@Database (entities = [Client::class, Ejercicio::class, Workout::class, WorkoutHecho::class, EjercicioHecho::class], version = 4)
 abstract class RoomDB : RoomDatabase(){
     companion object{
 

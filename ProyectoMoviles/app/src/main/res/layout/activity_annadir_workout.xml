@@ -69,7 +69,7 @@
             app:layout_constraintVertical_bias="0.275" />
 
         <EditText
-            android:id="@+id/editTextText7"
+            android:id="@+id/editTextVideo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:autofillHints=""
@@ -84,12 +84,12 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <EditText
-            android:id="@+id/editTextText6"
+            android:id="@+id/editTextNivel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:autofillHints=""
             android:ems="10"
-            android:inputType="text"
+            android:inputType="number"
             android:minHeight="48dp"
             android:text="@string/tvNivel"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -100,7 +100,7 @@
             app:layout_constraintVertical_bias="0.333" />
 
         <EditText
-            android:id="@+id/editTextText3"
+            android:id="@+id/editTextNombre"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:autofillHints=""

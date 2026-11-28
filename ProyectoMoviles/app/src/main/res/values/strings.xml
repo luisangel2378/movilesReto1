@@ -71,5 +71,8 @@
     <string name="a_adir">Añadir</string>
     <string name="editar">editar</string>
     <string name="nombre">Nombre</string>
+    <string name="nivelFueraRangos">El nivel tiene que estar entre o y 3 (incluidos)</string>
+    <string name="workoutAnadido">Workout añadido correctamente</string>
+    <string name="workoutExistente">Este workout ya ha sido registrado</string>
     <string name="no_hay_workouts_disponibles">Error: No hay workouts disponibles</string>
 </resources>
