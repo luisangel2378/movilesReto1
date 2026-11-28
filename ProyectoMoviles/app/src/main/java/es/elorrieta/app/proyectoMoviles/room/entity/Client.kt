@@ -15,7 +15,8 @@ data class Client(
     var img: String,
     var typeUser: String,
     var theme: String,
-    var idiom : String
+    var idiom : String,
+    var lvl : Int
 
 
 )

@@ -139,7 +139,8 @@ class Registro : AppCompatActivity() {
                             img = rutaImagen,
                             typeUser = typeUser,
                             theme = "claro",
-                            idiom = "es"
+                            idiom = "es",
+                            lvl = 0
                         )
                     }
                     Toast.makeText(this@Registro,
