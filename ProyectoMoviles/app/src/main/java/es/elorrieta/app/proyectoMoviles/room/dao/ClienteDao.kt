@@ -41,17 +41,19 @@ interface ClienteDao {
 
 
     @Query("UPDATE Client SET " +
-            "firstName = COALESCE(:firstName, firstName)," +
+            "firstName = COALESCE(:firstName, firstName), " +
             "lastName = COALESCE(:lastName, lastName), " +
             "birth = COALESCE(:birth, birth), " +
             "mail = COALESCE(:mail, mail), " +
             "pass = COALESCE(:pass, pass), " +
             "img = COALESCE(:img, img), " +
-            "theme = COALESCE(:theme, theme)," +
-            " idiom = COALESCE(:idiom, idiom), " +
-            "lvl = COALESCE (:lvl, lvl)" +
-                "WHERE id = :id")
-    suspend fun updateProfile(id: Int, firstName : String, lastName: String, birth: String, pass: String, mail: String, img : String, theme: String, idiom: String, lvl: Int)
+            "theme = COALESCE(:theme, theme), " +
+            "idiom = COALESCE(:idiom, idiom) " +
+            "WHERE id = :id")
+    suspend fun updateProfile(
+        id: Int, firstName: String, lastName: String, birth: String,
+        pass: String, mail: String, img: String, theme: String, idiom: String
+    )
 
 
     @Query("UPDATE Client SET lvl = :lvl WHERE id = :id")
