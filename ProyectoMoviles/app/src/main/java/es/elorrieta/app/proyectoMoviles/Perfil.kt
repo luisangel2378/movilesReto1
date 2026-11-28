@@ -196,10 +196,8 @@ class Perfil : AppCompatActivity() {
                     usu.mail = correo
                     usu.birth = fecha
                     usu.img = ruta
-
-                    Toast.makeText(this@Perfil, "se ha actualizado correctamente", Toast.LENGTH_SHORT).show()
-
                 }
+                Toast.makeText(this@Perfil, "se ha actualizado correctamente", Toast.LENGTH_SHORT).show()
                 AppCompatDelegate.setDefaultNightMode(
                     if (swi.isChecked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
                 )
