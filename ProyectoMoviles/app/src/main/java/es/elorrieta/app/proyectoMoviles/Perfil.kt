@@ -55,7 +55,12 @@ class Perfil : AppCompatActivity() {
         ape.setText(appSes.usuActual?.lastName)
         emaa.setText(appSes.usuActual?.mail)
         birthdate.setText(appSes.usuActual?.birth)
-        perbtn.setImageBitmap(BitmapFactory.decodeFile(appSes.usuActual?.img))
+        val bitmap = BitmapFactory.decodeFile(appSes.usuActual?.img)
+        if (bitmap != null) {
+            perbtn.setImageBitmap(bitmap)
+        } else {
+            perbtn.setImageResource(R.drawable.perfil)
+        }
 
         /*rellenar spinner con los idiomas*/
         val opciones = listOf(getString(R.string.castellano), getString(R.string.english), getString(R.string.euskera))

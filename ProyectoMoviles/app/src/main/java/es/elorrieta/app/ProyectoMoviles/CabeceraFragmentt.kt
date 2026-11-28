@@ -50,8 +50,12 @@ class cabeceraFragment : Fragment() {
             val intent = Intent(requireContext(), Perfil::class.java)
             startActivity(intent)
         }
-        perbtn.setImageBitmap(BitmapFactory.decodeFile(appSes.usuActual?.img))
-
+        val bitmap = BitmapFactory.decodeFile(appSes.usuActual?.img)
+        if (bitmap != null) {
+            perbtn.setImageBitmap(bitmap)
+        } else {
+            perbtn.setImageResource(R.drawable.perfil)
+        }
         val title = when (requireActivity()) {
             is Workouts -> "Workouts"
             is Ejercicios -> "Ejercicios"
