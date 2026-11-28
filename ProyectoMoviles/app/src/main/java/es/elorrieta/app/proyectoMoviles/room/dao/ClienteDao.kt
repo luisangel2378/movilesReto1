@@ -18,8 +18,8 @@ interface ClienteDao {
     @Query("select * from Client where mail = :mail")
     fun existeCliente(mail: String): Client?
 
-    @Query("insert into Client (firstName, lastName, birth, mail, pass, img, typeUser, theme, idiom) values (:firstName, :lastName, :birth, :mail, :pass, :img, :typeUser, :theme, :idiom)")
-    fun register(firstName: String, lastName: String, birth: String, mail: String, pass: String, img: String, typeUser: String, theme: String, idiom: String)
+    @Query("insert into Client (firstName, lastName, birth, mail, pass, img, typeUser, theme, idiom, lvl) values (:firstName, :lastName, :birth, :mail, :pass, :img, :typeUser, :theme, :idiom, :lvl)")
+    fun register(firstName: String, lastName: String, birth: String, mail: String, pass: String, img: String, typeUser: String, theme: String, idiom: String, lvl: Int)
 
     @Update
     fun updateCliente(cliente: Client)
@@ -48,7 +48,12 @@ interface ClienteDao {
             "pass = COALESCE(:pass, pass), " +
             "img = COALESCE(:img, img), " +
             "theme = COALESCE(:theme, theme)," +
-            " idiom = COALESCE(:idiom, idiom) " +
+            " idiom = COALESCE(:idiom, idiom), " +
+            "lvl = COALESCE (:lvl, lvl)" +
                 "WHERE id = :id")
-    suspend fun updateProfile(id: Int, firstName : String, lastName: String, birth: String, pass: String, mail: String, img : String, theme: String, idiom: String)
+    suspend fun updateProfile(id: Int, firstName : String, lastName: String, birth: String, pass: String, mail: String, img : String, theme: String, idiom: String, lvl: Int)
+
+
+    @Query("UPDATE Client SET lvl = :lvl WHERE id = :id")
+    suspend fun  updateLvl(lvl: Int, id: Int)
 }

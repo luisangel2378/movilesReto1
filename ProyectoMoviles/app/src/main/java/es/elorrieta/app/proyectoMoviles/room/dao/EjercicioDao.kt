@@ -30,4 +30,6 @@ interface EjercicioDao {
 
     @Query("SELECT * FROM Ejercicio WHERE wID = :workoutId ORDER BY id ASC")
     fun getEjerciciosPorWorkout(workoutId: Int): List<Ejercicio>
+
+    
 }

@@ -63,26 +63,26 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun insertarWorkouts() {
+    private suspend fun insertarWorkouts() {
 
         val workouts = listOf(
             Workout(name = "Full Body", level = 1, video = "video1.mp4"),
             Workout(name = "Upper Body", level = 2, video = "video2.mp4"),
             Workout(name = "Leg Day", level = 3, video = "video3.mp4"),
-            Workout(name = "Cardio", level = 1, video = "video4.mp4"),
+            Workout(name = "Cardio", level = 0, video = "video4.mp4"),
             Workout(name = "Core Training", level = 2, video = "video5.mp4"),
             Workout(name = "HIIT Training", level = 3, video = "video6.mp4"),
             Workout(name = "Fat Burning", level = 2, video = "video7.mp4"),
             Workout(name = "Strength Training", level = 3, video = "video8.mp4"),
-            Workout(name = "Beginner Fitness", level = 1, video = null),
+            Workout(name = "Beginner Fitness", level = 0, video = null),
             Workout(name = "Stretching", level = 1, video = "video10.mp4")
         )
-        lifecycleScope.launch(Dispatchers.IO) {
+
             workoutIds = db.getWorkoutDao().insertWorkouts(workouts)
-        }
+
     }
-    private fun insertarEjercicios() {
-        val lstEjercicios = listOf(
+    private suspend fun insertarEjercicios() {
+        val lstEjercicios= listOf(
             Ejercicio(
                 name = "Jumping Jacks", desc = "Saltos abriendo y cerrando piernas y brazos.",
                 time = 30, wID = workoutIds[0].toInt()
@@ -291,11 +291,10 @@ class MainActivity : AppCompatActivity() {
                 time = 45, wID = workoutIds[9].toInt()
             )
         )
-        lifecycleScope.launch(Dispatchers.IO) {
+
             db.getEjercicioDao().insertEjercicios(lstEjercicios)
-        }
     }
-    private fun insertarCliente(){
+    private suspend fun insertarCliente(){
         val lstClients = listOf(
             Client(
                 firstName = "Carlos",
@@ -306,7 +305,8 @@ class MainActivity : AppCompatActivity() {
                 img = "carlos.jpg",
                 typeUser = "admin",
                 theme = "oscuro",
-                idiom = "es"
+                idiom = "es",
+                lvl = 0
             ),
             Client(
                 firstName = "Laura",
@@ -317,7 +317,8 @@ class MainActivity : AppCompatActivity() {
                 img = "laura.jpg",
                 typeUser = "client",
                 theme = "claro",
-                idiom = "en"
+                idiom = "en",
+                lvl = 0
             ),
             Client(
                 firstName = "Daniel",
@@ -328,7 +329,8 @@ class MainActivity : AppCompatActivity() {
                 img = "daniel.jpg",
                 typeUser = "client",
                 theme = "oscuro",
-                idiom = "eu"
+                idiom = "eu",
+                lvl = 1
             ),
             Client(
                 firstName = "Sara",
@@ -339,7 +341,8 @@ class MainActivity : AppCompatActivity() {
                 img = "sara.jpg",
                 typeUser = "client",
                 theme = "claro",
-                idiom = "es"
+                idiom = "es",
+                lvl = 2
             ),
             Client(
                 firstName = "Alejandro",
@@ -350,12 +353,13 @@ class MainActivity : AppCompatActivity() {
                 img = "alejandro.jpg",
                 typeUser = "client",
                 theme = "oscuro",
-                idiom = "en"
+                idiom = "en",
+                lvl = 3
             )
         )
-        lifecycleScope.launch(Dispatchers.IO) {
+
             db.getClienteDao().insertClientes(lstClients)
-        }
+
     }
 }
 
