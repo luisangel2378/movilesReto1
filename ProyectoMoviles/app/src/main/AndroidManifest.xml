@@ -9,7 +9,7 @@
     <uses-permission android:name="android.permission.CAMERA" />
 
     <application
-        android:name = ".AppSession"
+        android:name=".AppSession"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -54,6 +54,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".AnnadirWorkout"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Ejercicios"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

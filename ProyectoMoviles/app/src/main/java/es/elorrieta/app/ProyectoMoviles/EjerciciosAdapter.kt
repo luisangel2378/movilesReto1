@@ -18,7 +18,7 @@ class EjerciciosAdapter (
     private var listaFiltrada: List<Ejercicio> = listaCompleta
 
     class EjercicioViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val tvDesc: TextView = view.findViewById<TextView>(R.id.tvDescripcionEje)
+        val tvDesc: TextView = view.findViewById(R.id.tvDescEjercicio)
         val tvTiempo: TextView = view.findViewById<TextView>(R.id.tvTiempoEjercicio)
         val cbCompletado: CheckBox = view.findViewById<CheckBox>(R.id.cbCompletado)
     }

@@ -65,7 +65,7 @@ class Workouts : AppCompatActivity() {
             adapter = WorkoutsAdapter(
                 listaCompleta = listaWorkouts,
                 onClickWorkout = {workoutSeleccionado ->
-                    val intent = Intent(this@Workouts, Ejercicio::class.java).apply {
+                    val intent = Intent(this@Workouts, Ejercicios::class.java).apply {
                         putExtra("Id workout", workoutSeleccionado.id)
                         putExtra("Id cliente", idCliente)
                     }
