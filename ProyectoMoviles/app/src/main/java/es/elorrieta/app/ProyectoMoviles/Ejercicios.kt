@@ -82,7 +82,7 @@ class Ejercicios : AppCompatActivity() {
                     idsCompletados = idsHechos,
                     onClickEjercicio = { ejercicio ->
                         // Al pulsar un ejercicio, vamos al Detalle del Ejercicio (Ejercicio.kt)
-                        val intent = Intent(this@Ejercicios, Ejercicio::class.java).apply {
+                        val intent = Intent(this@Ejercicios, es.elorrieta.app.ProyectoMoviles.Ejercicio::class.java).apply {
                             putExtra("Id ejercicio", ejercicio.id)
                             putExtra("Id workout", idWorkout)
                             putExtra("Id cliente", idCliente)
