@@ -25,6 +25,7 @@
     <string name="btnDelete">Delete</string>
     <string name="btnModify">Modify</string>
     <string name="ejercicios">Exercises</string>
+    <string name="detalle_ejercicio">Exercise</string>
     <string name="nivel_placeholder">Level: 1</string>
     <string name="filtrar_por_tipo_o_descripcion">Filter for type or description</string>
     <string name="no_hay_ejercicios_disponibles">Error: No exercises available for this workout</string>
@@ -62,6 +63,9 @@
     <string name="gimnasiodb">GimnasioDB</string>
     <string name="cliente">client</string>
     <string name="usuario_o_contrase_a_incorrectos">User or password incorrect</string>
+    <string name="eliminar">Delete</string>
+    <string name="a_adir">Add</string>
+    <string name="editar">edit</string>
     <string name="nombre">Name</string>
     <string name="no_hay_workouts_disponibles">Error: No workouts available</string>
     <string name="euskera">Basque</string>
