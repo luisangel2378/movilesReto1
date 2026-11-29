@@ -13,4 +13,7 @@ interface WorkoutHechoDao {
 
     @Query("DELETE FROM WorkoutHecho WHERE clientId = :clientId AND workoutId = :workoutId")
     fun borrar(clientId: Int, workoutId: Int)
+
+    @Query("SELECT COUNT(*) FROM WorkoutHecho WHERE clientId = :clientId")
+    fun countWorkoutsHechos(clientId: Int): Int
 }

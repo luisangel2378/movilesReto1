@@ -1,13 +1,29 @@
 package es.elorrieta.app.ProyectoMoviles
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import es.elorrieta.app.ProyectoMoviles.room.entity.EjercicioHecho
+import es.elorrieta.app.ProyectoMoviles.room.entity.WorkoutHecho
+import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class Ejercicio : AppCompatActivity() {
+
+    private lateinit var db: RoomDB
+    private var idEjercicio: Int = 0
+    private var idWorkout: Int = 0
+    private var idCliente: Int = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -17,8 +33,117 @@ class Ejercicio : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        db = RoomDB(this)
+        idEjercicio = intent.getIntExtra("Id ejercicio", 0)
+        idWorkout = intent.getIntExtra("Id workout", 0)
+        idCliente = intent.getIntExtra("Id cliente", 0)
+
+        val btnCompletar = findViewById<Button>(R.id.btnCompletarEje)
+        val btnDescompletar = findViewById<Button>(R.id.btnDescompletarEje)
+
+        cargarDetalle()
+
+        btnCompletar.setOnClickListener {
+            completarEjercicio()
+        }
+
+        btnDescompletar.setOnClickListener {
+            desmarcarEjercicio()
+        }
+
         findViewById<Button>(R.id.btnSalirEje).setOnClickListener {
             finish()
+        }
+    }
+
+    @SuppressLint("SetTextI18n")
+    private fun cargarDetalle() {
+        val tvWorkout = findViewById<TextView>(R.id.tvWorkoutEje)
+        val tvNombre = findViewById<TextView>(R.id.tvEjercicioEje)
+        val tvDesc = findViewById<TextView>(R.id.tvDescripcionEje)
+
+        lifecycleScope.launch {
+            val datos = withContext(Dispatchers.IO) {
+                val workout = db.getWorkoutDao().selectWorkout(idWorkout).firstOrNull()
+                val ejercicio = db.getEjercicioDao().getEjercicioById(idEjercicio)
+                val hecho = db.getEjercicioHechoDao().estaCompletado(idCliente, idEjercicio)
+                Triple(workout, ejercicio, hecho)
+            }
+
+            val (workout, ejercicio, estaCompletado) = datos
+            if (ejercicio == null) {
+                Toast.makeText(
+                    this@Ejercicio,
+                    getString(R.string.no_hay_ejercicios_disponibles),
+                    Toast.LENGTH_LONG
+                ).show()
+                tvNombre.text = getString(R.string.no_hay_ejercicios_disponibles)
+                return@launch
+            }
+
+            val estadoTexto = if (estaCompletado) "Completado" else "No completado"
+            tvWorkout.text = workout?.name ?: ""
+            tvNombre.text = ejercicio.name
+            tvDesc.text =
+                "${ejercicio.desc}\n\nTiempo estimado: ${ejercicio.time} seg.\nEstado: $estadoTexto"
+
+            val appSes = application as AppSession
+            findViewById<TextView>(R.id.tvNivelCabecera)?.text = "nivel: ${appSes.usuActual?.lvl}"
+        }
+    } // <-- ESTA LLAVE FALTABA PARA CERRAR cargarDetalle()
+
+    private fun completarEjercicio() {
+        lifecycleScope.launch {
+            withContext(Dispatchers.IO) {
+                val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
+                // Marcar este ejercicio y todos los anteriores del workout
+                for (ej in ejerciciosWorkout) {
+                    if (ej.id <= idEjercicio) {
+                        db.getEjercicioHechoDao().insertar(
+                            EjercicioHecho(clientId = idCliente, ejercicioID = ej.id)
+                        )
+                    }
+                }
+                // Si todos los ejercicios del workout están hechos, marcar también el WorkoutHecho
+                val idsHechos = db.getEjercicioHechoDao().getIdsEjerciciosHechos(idCliente).toSet()
+                if (ejerciciosWorkout.isNotEmpty() && ejerciciosWorkout.all { it.id in idsHechos }) {
+                    db.getWorkoutHechoDao().insertar(
+                        WorkoutHecho(clientId = idCliente, workoutId = idWorkout)
+                    )
+                }
+                actualizarNivelUsuario()
+            }
+            cargarDetalle()
+        }
+    }
+
+    private fun desmarcarEjercicio() {
+        lifecycleScope.launch {
+            withContext(Dispatchers.IO) {
+                db.getWorkoutHechoDao().borrar(idCliente, idWorkout)
+
+                // Desmarcar este ejercicio y todos los siguientes del workout
+                val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
+                for (ej in ejerciciosWorkout) {
+                    if (ej.id >= idEjercicio) {
+                        db.getEjercicioHechoDao().borrar(idCliente, ej.id)
+                    }
+                }
+                actualizarNivelUsuario()
+            }
+            cargarDetalle()
+        }
+    }
+
+    private suspend fun actualizarNivelUsuario() {
+        val appSes = application as AppSession
+        val workoutsCompletados = db.getWorkoutHechoDao().countWorkoutsHechos(idCliente)
+        val nuevoNivel = workoutsCompletados.coerceIn(0, 3)
+
+        if (appSes.usuActual?.lvl != nuevoNivel) {
+            db.getClienteDao().updateLvl(nuevoNivel, idCliente)
+            appSes.usuActual?.lvl = nuevoNivel
         }
     }
 }

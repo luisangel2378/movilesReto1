@@ -25,6 +25,7 @@
     <string name="btnDelete">Ezabatu</string>
     <string name="btnModify">Aldatu</string>
     <string name="ejercicios">Ariketak</string>
+    <string name="detalle_ejercicio">Ariketa</string>
     <string name="nivel_placeholder">Maila: 1</string>
     <string name="filtrar_por_tipo_o_descripcion">Iragazi motaren edo deskribapenaren arabera...</string>
     <string name="no_hay_ejercicios_disponibles">Errorea: Ez dago ariketarik eskuragarri workout honetarako</string>
@@ -63,6 +64,9 @@
     <string name="gimnasiodb">GimnasioDB</string>
     <string name="cliente">cliente</string>
     <string name="usuario_o_contrase_a_incorrectos">Erabiltzailea edo pasahitza okerrak dira</string>
+    <string name="eliminar">Eliminatu</string>
+    <string name="a_adir">Gehitu</string>
+    <string name="editar">editatu</string>
     <string name="nombre">Izena</string>
     <string name="no_hay_workouts_disponibles">Errorea: Ez dago entrenamendurik eskuragarri</string>
     <string name="euskera">Euskara</string>

@@ -25,6 +25,7 @@
     <string name="btnDelete">Eliminar</string>
     <string name="btnModify">Modificar</string>
     <string name="ejercicios">Ejercicios</string>
+    <string name="detalle_ejercicio">Ejercicio</string>
     <string name="nivel_placeholder">Nivel: 1</string>
     <string name="filtrar_por_tipo_o_descripcion">Filtrar por tipo o descripción...</string>
     <string name="no_hay_ejercicios_disponibles">Error: No hay ejercicios disponibles para este workout</string>
