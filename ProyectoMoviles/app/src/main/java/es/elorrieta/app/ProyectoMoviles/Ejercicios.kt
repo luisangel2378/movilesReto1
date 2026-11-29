@@ -96,10 +96,12 @@ class Ejercicios : AppCompatActivity() {
         val appSes = application as AppSession
 
         if(appSes.usuActual?.typeUser == "admin"){
+
             btnCompletar.visibility = View.INVISIBLE
             btnDesmarcar.visibility = View.INVISIBLE
             findViewById<Button>(R.id.btnEliminarWorkoutEjercicios).visibility = View.VISIBLE
             findViewById<Button>(R.id.btnAnnadirEjercicio).visibility = View.VISIBLE
+            findViewById<Button>(R.id.btnEditarWorkout).visibility = View.VISIBLE
         }
         findViewById<Button>(R.id.btnAnnadirEjercicio).setOnClickListener {
 
