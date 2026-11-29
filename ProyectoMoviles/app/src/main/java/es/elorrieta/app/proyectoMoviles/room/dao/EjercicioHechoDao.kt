@@ -16,4 +16,7 @@ interface EjercicioHechoDao {
 
     @Query("DELETE FROM EjercicioHecho WHERE clientId = :clientId AND ejercicioID = :ejercicioId")
     fun borrar(clientId: Int, ejercicioId: Int)
+
+    @Query("SELECT EXISTS(SELECT 1 FROM EjercicioHecho WHERE clientId = :clientId AND ejercicioID = :ejercicioId)")
+    fun estaCompletado(clientId: Int, ejercicioId: Int): Boolean
 }

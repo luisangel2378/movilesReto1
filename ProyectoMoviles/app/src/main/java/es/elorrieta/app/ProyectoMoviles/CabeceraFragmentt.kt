@@ -59,6 +59,7 @@ class cabeceraFragment : Fragment() {
         val title = when (requireActivity()) {
             is Workouts -> getString(R.string.workouts)
             is Ejercicios -> getString(R.string.ejercicios)
+            is Ejercicio -> getString(R.string.detalle_ejercicio)
             is AnnadirWorkout -> getString(R.string.a_adir_workout)
             else -> getString(R.string.mi_aplicaci_n)
         }

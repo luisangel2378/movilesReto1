@@ -7,6 +7,16 @@
     android:layout_height="match_parent"
     tools:context=".Ejercicio">
 
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragmentCabecera"
+        android:name="es.elorrieta.app.ProyectoMoviles.cabeceraFragment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:layout="@layout/fragment_cabecera" />
+
     <Button
         android:id="@+id/btnEliminarEjer"
         android:layout_width="150dp"
