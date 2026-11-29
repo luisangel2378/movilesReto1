@@ -73,8 +73,17 @@ class Workouts : AppCompatActivity() {
                 },
                 onClickVideo = {urlVideo ->
                     if(!urlVideo.isNullOrBlank()){
-                        val intentVideo = Intent(Intent.ACTION_VIEW, urlVideo.toUri())
-                        startActivity(intentVideo)
+                        if(urlVideo.startsWith("https://")) {
+                            val intent = Intent(Intent.ACTION_VIEW, urlVideo.toUri())
+                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            intent.setPackage("com.android.chrome")
+                            try {
+                                startActivity(intent)
+                            } catch (e: Exception) {
+                                Toast.makeText(this@Workouts,
+                                    getString(R.string.no_hay_navegador_disponible), Toast.LENGTH_SHORT).show()
+                            }
+                        }
                     }
                 }
             )
