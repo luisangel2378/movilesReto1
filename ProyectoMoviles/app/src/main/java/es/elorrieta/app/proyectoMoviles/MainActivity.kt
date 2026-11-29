@@ -66,16 +66,16 @@ class MainActivity : AppCompatActivity() {
     private suspend fun insertarWorkouts() {
 
         val workouts = listOf(
-            Workout(name = "Full Body", level = 1, video = "video1.mp4"),
-            Workout(name = "Upper Body", level = 2, video = "video2.mp4"),
-            Workout(name = "Leg Day", level = 3, video = "video3.mp4"),
-            Workout(name = "Cardio", level = 0, video = "video4.mp4"),
-            Workout(name = "Core Training", level = 2, video = "video5.mp4"),
-            Workout(name = "HIIT Training", level = 3, video = "video6.mp4"),
-            Workout(name = "Fat Burning", level = 2, video = "video7.mp4"),
-            Workout(name = "Strength Training", level = 3, video = "video8.mp4"),
+            Workout(name = "Full Body", level = 1, video = "https://www.youtube.com/watch?v=jP0by40KfjE"),
+            Workout(name = "Upper Body", level = 2, video = "https://www.youtube.com/watch?v=jP0by40KfjE"),
+            Workout(name = "Leg Day", level = 3, video = "https://www.youtube.com/watch?v=jP0by40KfjE"),
+            Workout(name = "Cardio", level = 0, video = "https://www.youtube.com/watch?v=jP0by40KfjE"),
+            Workout(name = "Core Training", level = 2, video = "https://www.youtube.com/watch?v=jP0by40KfjE"),
+            Workout(name = "HIIT Training", level = 3, video = "https://www.youtube.com/watch?v=jP0by40KfjE"),
+            Workout(name = "Fat Burning", level = 2, video = "https://www.youtube.com/watch?v=jP0by40KfjE"),
+            Workout(name = "Strength Training", level = 3, video = "https://www.youtube.com/watch?v=jP0by40KfjE"),
             Workout(name = "Beginner Fitness", level = 0, video = null),
-            Workout(name = "Stretching", level = 1, video = "video10.mp4")
+            Workout(name = "Stretching", level = 1, video = "https://www.youtube.com/watch?v=jP0by40KfjE")
         )
 
             workoutIds = db.getWorkoutDao().insertWorkouts(workouts)
@@ -292,7 +292,7 @@ class MainActivity : AppCompatActivity() {
             )
         )
 
-            db.getEjercicioDao().insertEjercicios(lstEjercicios)
+        db.getEjercicioDao().insertEjercicios(lstEjercicios)
     }
     private suspend fun insertarCliente(){
         val lstClients = listOf(
@@ -358,7 +358,7 @@ class MainActivity : AppCompatActivity() {
             )
         )
 
-            db.getClienteDao().insertClientes(lstClients)
+        db.getClienteDao().insertClientes(lstClients)
 
     }
 }
