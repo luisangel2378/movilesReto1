@@ -110,7 +110,6 @@ class Ejercicios : AppCompatActivity() {
             }
         }
 
-        // SOLUCIÓN 2: Actualizar nivel al pulsar Completar Workout
         btnCompletar.setOnClickListener {
             if (listaEjercicios.isEmpty()) return@setOnClickListener
 
@@ -130,7 +129,6 @@ class Ejercicios : AppCompatActivity() {
             }
         }
 
-        // SOLUCIÓN 2: Actualizar nivel al pulsar Desmarcar Workout
         btnDesmarcar.setOnClickListener {
             if (listaEjercicios.isEmpty()) return@setOnClickListener
 

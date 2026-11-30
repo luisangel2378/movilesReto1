@@ -86,10 +86,9 @@ class Login : AppCompatActivity() {
                         prefsRemember.edit().clear().apply()
                     }
 
-                    // Aqui esta lo que guarda el ID usuario en memoria
                     val appSes = application as AppSession
                     appSes.usuActual = cliente
-                    // ------------------------------------------------
+
                     AppCompatDelegate.setDefaultNightMode(
                         if (cliente.theme.equals("oscuro")) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
                     )

@@ -10,7 +10,7 @@
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentCabecera"
-        android:name="es.elorrieta.app.ProyectoMoviles.cabeceraFragment"
+        android:name="es.elorrieta.app.ProyectoMoviles.CabeceraFragment"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         tools:layout="@layout/fragment_cabecera" />
