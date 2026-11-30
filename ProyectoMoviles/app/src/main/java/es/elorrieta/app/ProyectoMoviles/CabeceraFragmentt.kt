@@ -1,5 +1,6 @@
 package es.elorrieta.app.ProyectoMoviles
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.os.Bundle
@@ -87,5 +88,11 @@ class cabeceraFragment : Fragment() {
                     putString(ARG_PARAM2, param2)
                 }
             }
+    }
+    @SuppressLint("SetTextI18n")
+    override fun onResume() {
+        super.onResume()
+        val appSes = requireActivity().application as AppSession
+        view?.findViewById<TextView>(R.id.tvNivelCabecera)?.text = "nivel: ${appSes.usuActual?.lvl}"
     }
 }

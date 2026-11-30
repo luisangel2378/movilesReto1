@@ -17,110 +17,106 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:layout="@layout/fragment_cabecera" />
 
-    <Button
-        android:id="@+id/btnEliminarEjer"
-        android:layout_width="150dp"
-        android:layout_height="75dp"
-        android:importantForAccessibility="no"
-        android:text="@string/eliminar"
-        android:visibility="invisible"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.134"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.846" />
-
-    <Button
-        android:id="@+id/btnEditEjerc"
-        android:layout_width="150dp"
-        android:layout_height="75dp"
-        android:text="@string/editar"
-        android:visibility="invisible"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.865"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.847" />
-
-    <Button
-        android:id="@+id/btnCompletarEje"
-        android:layout_width="150dp"
-        android:layout_height="75dp"
-        android:text="@string/completar"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.865"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.847" />
-
-    <Button
-        android:id="@+id/btnDescompletarEje"
-        android:layout_width="150dp"
-        android:layout_height="75dp"
-        android:importantForAccessibility="no"
-        android:text="@string/descompletar"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.134"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.846" />
-
     <TextView
         android:id="@+id/tvWorkoutEje"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="12dp"
         android:text="@string/placeholder"
         android:textColor="#673AB7"
         android:textSize="34sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.131" />
+        app:layout_constraintTop_toBottomOf="@id/fragmentCabecera" />
 
     <TextView
         android:id="@+id/tvEjercicioEje"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="4dp"
         android:text="@string/placeholder"
-        android:textSize="48sp"
+        android:textSize="40sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.203" />
+        app:layout_constraintTop_toBottomOf="@id/tvWorkoutEje" />
 
     <TextView
         android:id="@+id/tvDescripcionEje"
         android:layout_width="0dp"
-        android:layout_height="329dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="16dp"
         android:text="@string/placeholder"
         android:textSize="16sp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btnDescompletarEje"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.495" />
+        app:layout_constraintTop_toBottomOf="@id/tvEjercicioEje" />
+
+    <!-- Botones de Cliente -->
+    <Button
+        android:id="@+id/btnDescompletarEje"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="12dp"
+        android:importantForAccessibility="no"
+        android:text="@string/descompletar"
+        app:layout_constraintBottom_toTopOf="@id/btnSalirEje"
+        app:layout_constraintEnd_toStartOf="@id/btnCompletarEje"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnCompletarEje"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="12dp"
+        android:text="@string/completar"
+        app:layout_constraintBottom_toTopOf="@id/btnSalirEje"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btnDescompletarEje" />
+
+    <!-- Botones de Admin (en la misma posición que los anteriores) -->
+    <Button
+        android:id="@+id/btnEliminarEjer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        android:text="@string/eliminar"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="@id/btnDescompletarEje"
+        app:layout_constraintEnd_toEndOf="@id/btnDescompletarEje"
+        app:layout_constraintStart_toStartOf="@id/btnDescompletarEje"
+        app:layout_constraintTop_toTopOf="@id/btnDescompletarEje" />
+
+    <Button
+        android:id="@+id/btnEditEjerc"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:text="@string/editar"
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="@id/btnCompletarEje"
+        app:layout_constraintEnd_toEndOf="@id/btnCompletarEje"
+        app:layout_constraintStart_toStartOf="@id/btnCompletarEje"
+        app:layout_constraintTop_toTopOf="@id/btnCompletarEje" />
 
     <Button
         android:id="@+id/btnSalirEje"
-        android:layout_width="194dp"
-        android:layout_height="69dp"
+        android:layout_width="wrap_content"
+        android:layout_height="60dp"
+        android:layout_marginBottom="16dp"
+        android:paddingHorizontal="32dp"
         android:text="@string/salir_del_ejercicio"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.975" />
+        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
