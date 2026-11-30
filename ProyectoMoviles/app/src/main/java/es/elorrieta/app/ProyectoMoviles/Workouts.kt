@@ -129,6 +129,7 @@ class Workouts : AppCompatActivity() {
                             putExtra("Id cliente", idCliente)
                         }
                         startActivity(intent)
+                        finish()
                     }
                 },
                 onClickVideo = { urlVideo ->
@@ -161,10 +162,9 @@ class Workouts : AppCompatActivity() {
             intent = Intent(this, AnnadirWorkout::class.java)
             startActivity(intent)
         }
-            val filtroActual = etFiltrar.text.toString().trim()
-            if (filtroActual.isNotEmpty()) {
-                adapter.filtrarPorNivel(filtroActual)
-            }
+        val filtroActual = etFiltrar.text.toString().trim()
+        if (filtroActual.isNotEmpty()) {
+            adapter.filtrarPorNivel(filtroActual)
         }
     }
 }
