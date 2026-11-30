@@ -9,6 +9,7 @@ import android.widget.ImageButton
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
@@ -19,11 +20,15 @@ import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import androidx.core.net.toUri
-
-private lateinit var adapter: WorkoutsAdapter
 
 class Workouts : AppCompatActivity() {
+
+    private lateinit var adapter: WorkoutsAdapter
+    private lateinit var db: RoomDB
+    private lateinit var recycler: RecyclerView
+    private lateinit var etFiltrar: EditText
+    private var idCliente: Int = -1
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -34,23 +39,66 @@ class Workouts : AppCompatActivity() {
             insets
         }
 
-        val db = Room.databaseBuilder(
+        db = Room.databaseBuilder(
             applicationContext,
             RoomDB::class.java,
             "GimnasioDB"
         ).build()
 
-        val idCliente = intent.getIntExtra("Id cliente", -1)
-        val recycler = findViewById<RecyclerView>(R.id.recyclerWorkouts)
-        val etFiltrar = findViewById<EditText>(R.id.etFiltrarWorkouts)
+        idCliente = intent.getIntExtra("Id cliente", -1)
+        recycler = findViewById(R.id.recyclerWorkouts)
+        etFiltrar = findViewById(R.id.etFiltrarWorkouts)
         val btnFiltrar = findViewById<ImageButton>(R.id.btnFiltrarWorkouts)
 
         recycler.layoutManager = LinearLayoutManager(this)
 
+        val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
+        val appSes = application as AppSession
+        if (appSes.usuActual!!.typeUser.equals("admin")) {
+            annadir.visibility = View.VISIBLE
+        }
+        annadir.setOnClickListener {
+            val intent = Intent(this, AnnadirWorkout::class.java)
+            startActivity(intent)
+        }
 
+        btnFiltrar.setOnClickListener {
+            val filtro = etFiltrar.text.toString().trim()
+            if (::adapter.isInitialized) {
+                adapter.filtrarPorNivel(filtro)
+            }
+        }
+
+        findViewById<Button>(R.id.btnAtrasWorkouts).setOnClickListener {
+            val intent = Intent(this, Login::class.java)
+            startActivity(intent)
+            finish()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        cargarWorkouts()
+    }
+
+    private fun cargarWorkouts() {
         lifecycleScope.launch {
-            val listaWorkouts = withContext(Dispatchers.IO) {
-                db.getWorkoutDao().getAllOrdered()
+            val (listaWorkouts, mapaPorcentajes) = withContext(Dispatchers.IO) {
+                val workouts = db.getWorkoutDao().getAllOrdered()
+                val idsEjerciciosHechos = db.getEjercicioHechoDao()
+                    .getIdsEjerciciosHechos(idCliente)
+                    .toSet()
+
+                val porcentajes = workouts.associate { workout ->
+                    val ejerciciosDelWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(workout.id)
+                    val total = ejerciciosDelWorkout.size
+                    val hechos = ejerciciosDelWorkout.count { it.id in idsEjerciciosHechos }
+
+                    val porcentaje = if (total > 0) (hechos * 100) / total else 0
+                    workout.id to porcentaje
+                }
+
+                Pair(workouts, porcentajes)
             }
 
             if (listaWorkouts.isEmpty()) {
@@ -61,10 +109,10 @@ class Workouts : AppCompatActivity() {
                 ).show()
             }
 
-            // CORREGIDO: Creamos el adapter DENTRO del launch cuando ya tenemos listaWorkouts
             adapter = WorkoutsAdapter(
                 listaCompleta = listaWorkouts,
-                onClickWorkout = {workoutSeleccionado ->
+                porcentajesCompletados = mapaPorcentajes,
+                onClickWorkout = { workoutSeleccionado ->
                     val intent = Intent(this@Workouts, Ejercicios::class.java).apply {
                         putExtra("Id workout", workoutSeleccionado.id)
                         putExtra("Id cliente", idCliente)
@@ -72,46 +120,31 @@ class Workouts : AppCompatActivity() {
                     startActivity(intent)
                     finish()
                 },
-                onClickVideo = {urlVideo ->
-                    if(!urlVideo.isNullOrBlank()){
-                        if(urlVideo.startsWith("https://")) {
+                onClickVideo = { urlVideo ->
+                    if (!urlVideo.isNullOrBlank()) {
+                        if (urlVideo.startsWith("https://www.youtube.com")) {
                             val intent = Intent(Intent.ACTION_VIEW, urlVideo.toUri())
                             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                             intent.setPackage("com.android.chrome")
                             try {
                                 startActivity(intent)
                             } catch (e: Exception) {
-                                Toast.makeText(this@Workouts,
-                                    getString(R.string.no_hay_navegador_disponible), Toast.LENGTH_SHORT).show()
+                                Toast.makeText(
+                                    this@Workouts,
+                                    getString(R.string.no_hay_navegador_disponible),
+                                    Toast.LENGTH_SHORT
+                                ).show()
                             }
                         }
                     }
                 }
             )
             recycler.adapter = adapter
-        }
-        val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
-        val appSes = application as AppSession
-        if(appSes.usuActual!!.typeUser.equals("admin")){
-            annadir.visibility = View.VISIBLE
-        }
-        annadir.setOnClickListener {
-            intent = Intent(this, AnnadirWorkout::class.java)
-            startActivity(intent)
-        }
 
-        btnFiltrar.setOnClickListener {
-            val filtro = etFiltrar.text.toString().trim()
-            if(::adapter.isInitialized){
-                adapter.filtrarPorNivel(filtro)
+            val filtroActual = etFiltrar.text.toString().trim()
+            if (filtroActual.isNotEmpty()) {
+                adapter.filtrarPorNivel(filtroActual)
             }
         }
-
-        findViewById<Button>(R.id.btnAtrasWorkouts).setOnClickListener {
-            intent = Intent(this, Login::class.java)
-            startActivity(intent)
-            finish()
-        }
-        
     }
 }
