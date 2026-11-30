@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.room.Room
 import es.elorrieta.app.ProyectoMoviles.room.entity.EjercicioHecho
 import es.elorrieta.app.ProyectoMoviles.room.entity.WorkoutHecho
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
@@ -35,10 +36,18 @@ class Ejercicio : AppCompatActivity() {
             insets
         }
 
-        db = RoomDB(this)
+        db = Room.databaseBuilder(
+            applicationContext,
+            RoomDB::class.java,
+            "GimnasioDB"
+        ).build()
+
+        val appSes = application as AppSession
         idEjercicio = intent.getIntExtra("Id ejercicio", 0)
         idWorkout = intent.getIntExtra("Id workout", 0)
-        idCliente = intent.getIntExtra("Id cliente", 0)
+        val extraCliente = intent.getIntExtra("Id cliente", -1)
+        idCliente = if (extraCliente > 0) extraCliente else (appSes.usuActual?.id ?: 0)
+
 
         val btnCompletar = findViewById<Button>(R.id.btnCompletarEje)
         val btnDescompletar = findViewById<Button>(R.id.btnDescompletarEje)
@@ -56,7 +65,6 @@ class Ejercicio : AppCompatActivity() {
         findViewById<Button>(R.id.btnSalirEje).setOnClickListener {
             finish()
         }
-        val appSes = application as AppSession
         val user = appSes.usuActual
         if(user?.typeUser == "admin"){
             btnDescompletar.visibility = View.INVISIBLE
@@ -101,31 +109,31 @@ class Ejercicio : AppCompatActivity() {
             val appSes = application as AppSession
             findViewById<TextView>(R.id.tvNivelCabecera)?.text = "nivel: ${appSes.usuActual?.lvl}"
         }
-    } // <-- ESTA LLAVE FALTABA PARA CERRAR cargarDetalle()
+    }
 
     private fun completarEjercicio() {
-        lifecycleScope.launch {
-            withContext(Dispatchers.IO) {
-                val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
-                // Marcar este ejercicio y todos los anteriores del workout
-                for (ej in ejerciciosWorkout) {
-                    if (ej.id <= idEjercicio) {
+            lifecycleScope.launch {
+                withContext(Dispatchers.IO) {
+                    // Marcar este ejercicio como hecho (y los anteriores por orden de lista, no por ID)
+                    val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
+                    for (ej in ejerciciosWorkout) {
                         db.getEjercicioHechoDao().insertar(
                             EjercicioHecho(clientId = idCliente, ejercicioID = ej.id)
                         )
+                        if (ej.id == idEjercicio) break
                     }
+
+                    // Si todos los ejercicios del workout están hechos, marcar también el WorkoutHecho
+                    val idsHechos = db.getEjercicioHechoDao().getIdsEjerciciosHechos(idCliente).toSet()
+                    if (ejerciciosWorkout.isNotEmpty() && ejerciciosWorkout.all { it.id in idsHechos }) {
+                        db.getWorkoutHechoDao().insertar(
+                            WorkoutHecho(clientId = idCliente, workoutId = idWorkout)
+                        )
+                    }
+                    actualizarNivelUsuario()
                 }
-                // Si todos los ejercicios del workout están hechos, marcar también el WorkoutHecho
-                val idsHechos = db.getEjercicioHechoDao().getIdsEjerciciosHechos(idCliente).toSet()
-                if (ejerciciosWorkout.isNotEmpty() && ejerciciosWorkout.all { it.id in idsHechos }) {
-                    db.getWorkoutHechoDao().insertar(
-                        WorkoutHecho(clientId = idCliente, workoutId = idWorkout)
-                    )
-                }
-                actualizarNivelUsuario()
+                cargarDetalle()
             }
-            cargarDetalle()
-        }
     }
 
     private fun desmarcarEjercicio() {
@@ -133,10 +141,11 @@ class Ejercicio : AppCompatActivity() {
             withContext(Dispatchers.IO) {
                 db.getWorkoutHechoDao().borrar(idCliente, idWorkout)
 
-                // Desmarcar este ejercicio y todos los siguientes del workout
                 val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
+                var empezarABorrar = false
                 for (ej in ejerciciosWorkout) {
-                    if (ej.id >= idEjercicio) {
+                    if (ej.id == idEjercicio) empezarABorrar = true
+                    if (empezarABorrar) {
                         db.getEjercicioHechoDao().borrar(idCliente, ej.id)
                     }
                 }
@@ -148,9 +157,32 @@ class Ejercicio : AppCompatActivity() {
 
     private suspend fun actualizarNivelUsuario() {
         val appSes = application as AppSession
-        val workoutsCompletados = db.getWorkoutHechoDao().countWorkoutsHechos(idCliente)
-        val nuevoNivel = workoutsCompletados.coerceIn(0, 3)
+        val nivelActual = appSes.usuActual?.lvl ?: 0
+        val workout = db.getWorkoutDao().selectWorkout(idWorkout).firstOrNull() ?: return
 
+        val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
+        val idsHechos = db.getEjercicioHechoDao().getIdsEjerciciosHechos(idCliente).toSet()
+        val workoutCompletado = ejerciciosWorkout.isNotEmpty() && ejerciciosWorkout.all { it.id in idsHechos }
+
+        var nuevoNivel = nivelActual
+
+        if(workoutCompletado){
+           if(workout.level == nivelActual){
+                nuevoNivel = nivelActual + 1
+           }
+        }else {
+            if (nivelActual > 0 && workout.level == nivelActual - 1) {
+                val todosWorkouts = db.getWorkoutDao().getAllOrdered()
+                val workoutsDeEseNivel = todosWorkouts.filter { it.level == nivelActual - 1 }
+                val algunoSigueHecho = workoutsDeEseNivel.any() { w ->
+                    val ejs = db.getEjercicioDao().getEjerciciosPorWorkout(w.id)
+                    ejs.isNotEmpty() && ejs.all {it.id in idsHechos}
+                }
+                if (!algunoSigueHecho) {
+                    nuevoNivel = nivelActual - 1
+                }
+            }
+        }
         if (appSes.usuActual?.lvl != nuevoNivel) {
             db.getClienteDao().updateLvl(nuevoNivel, idCliente)
             appSes.usuActual?.lvl = nuevoNivel

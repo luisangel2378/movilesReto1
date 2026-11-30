@@ -45,7 +45,9 @@ class Workouts : AppCompatActivity() {
             "GimnasioDB"
         ).build()
 
-        idCliente = intent.getIntExtra("Id cliente", -1)
+        val appSes = application as AppSession
+        val extraCliente = intent.getIntExtra("Id cliente", -1)
+        idCliente = if (extraCliente > 0) extraCliente else (appSes.usuActual?.id ?: 0)
         recycler = findViewById(R.id.recyclerWorkouts)
         etFiltrar = findViewById(R.id.etFiltrarWorkouts)
         val btnFiltrar = findViewById<ImageButton>(R.id.btnFiltrarWorkouts)
@@ -53,7 +55,6 @@ class Workouts : AppCompatActivity() {
         recycler.layoutManager = LinearLayoutManager(this)
 
         val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
-        val appSes = application as AppSession
         if (appSes.usuActual!!.typeUser.equals("admin")) {
             annadir.visibility = View.VISIBLE
         }
@@ -113,12 +114,41 @@ class Workouts : AppCompatActivity() {
                 listaCompleta = listaWorkouts,
                 porcentajesCompletados = mapaPorcentajes,
                 onClickWorkout = { workoutSeleccionado ->
-                    val intent = Intent(this@Workouts, Ejercicios::class.java).apply {
-                        putExtra("Id workout", workoutSeleccionado.id)
-                        putExtra("Id cliente", idCliente)
+                    val appSes = application as AppSession
+                    val nivelUsuario = appSes.usuActual?.lvl ?: 0
+
+                    if (appSes.usuActual?.typeUser != "admin" && workoutSeleccionado.level > nivelUsuario) {
+                        Toast.makeText(
+                            this@Workouts,
+                            "Necesitas nivel ${workoutSeleccionado.level} para hacer este workout",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } else {
+                        lifecycleScope.launch {
+                            val ejerciciosDelWorkout = withContext(Dispatchers.IO) {
+                                db.getEjercicioDao().getEjerciciosPorWorkout(workoutSeleccionado.id)
+                            }
+
+                            if (appSes.usuActual?.typeUser != "admin" && ejerciciosDelWorkout.isEmpty()) {
+                                Toast.makeText(
+                                    this@Workouts,
+                                    "Este workout está vacío y no tiene ejercicios disponibles",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                val intent = Intent(this@Workouts, Ejercicios::class.java).apply {
+                                    putExtra("Id workout", workoutSeleccionado.id)
+                                    putExtra("Id cliente", idCliente)
+                                }
+                                startActivity(intent)
+                            }
+                        }
                     }
+<<<<<<< HEAD
                     startActivity(intent)
                     finish()
+=======
+>>>>>>> main
                 },
                 onClickVideo = { urlVideo ->
                     if (!urlVideo.isNullOrBlank()) {
@@ -140,11 +170,19 @@ class Workouts : AppCompatActivity() {
                 }
             )
             recycler.adapter = adapter
-
+        }
+        val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
+        val appSes = application as AppSession
+        if(appSes.usuActual!!.typeUser =="admin"){
+            annadir.visibility = View.VISIBLE
+        }
+        annadir.setOnClickListener {
+            intent = Intent(this, AnnadirWorkout::class.java)
+            startActivity(intent)
+        }
             val filtroActual = etFiltrar.text.toString().trim()
             if (filtroActual.isNotEmpty()) {
                 adapter.filtrarPorNivel(filtroActual)
             }
         }
     }
-}
