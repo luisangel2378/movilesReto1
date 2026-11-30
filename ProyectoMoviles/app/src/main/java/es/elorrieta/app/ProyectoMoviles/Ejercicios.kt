@@ -8,6 +8,7 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -103,11 +104,36 @@ class Ejercicios : AppCompatActivity() {
             findViewById<Button>(R.id.btnAnnadirEjercicio).visibility = View.VISIBLE
             findViewById<Button>(R.id.btnEditarWorkout).visibility = View.VISIBLE
         }
+
+        findViewById<Button>(R.id.btnEditarWorkout).setOnClickListener {
+            val intent = Intent(this, EditarWorkout::class.java)
+            startActivity(intent)
+            finish()
+        }
         findViewById<Button>(R.id.btnAnnadirEjercicio).setOnClickListener {
 
         }
         findViewById<Button>(R.id.btnEliminarWorkoutEjercicios).setOnClickListener {
-
+            AlertDialog.Builder(this).setTitle("Eliminar")
+                .setMessage("Estas seguro de querer eliminar el workout?")
+                .setPositiveButton("Confirmar") {_,_ ->
+                    lifecycleScope.launch {
+                        withContext(Dispatchers.IO){
+                            db.getWorkoutDao().deleteWorkoutID(idWorkout)
+                        }
+                        listaEjercicios = withContext(Dispatchers.IO){
+                            db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
+                        }
+                        if (::adapter.isInitialized){
+                            adapter.actualizarLista(listaEjercicios)
+                        }
+                    }
+                    val intent = Intent(this,Workouts::class.java)
+                    startActivity(intent)
+                    finish()
+                }
+                .setNegativeButton("Cancelar", null)
+                .show()
         }
         // Filtrar al pulsar la lupa
         btnFiltrar.setOnClickListener {
@@ -155,6 +181,8 @@ class Ejercicios : AppCompatActivity() {
 
         // Volver a Workouts
         findViewById<Button>(R.id.btnVolverEjercicios).setOnClickListener {
+            val intent = Intent(this,Workouts::class.java)
+            startActivity(intent)
             finish()
         }
     }

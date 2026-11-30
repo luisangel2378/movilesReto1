@@ -70,6 +70,7 @@ class Workouts : AppCompatActivity() {
                         putExtra("Id cliente", idCliente)
                     }
                     startActivity(intent)
+                    finish()
                 },
                 onClickVideo = {urlVideo ->
                     if(!urlVideo.isNullOrBlank()){
