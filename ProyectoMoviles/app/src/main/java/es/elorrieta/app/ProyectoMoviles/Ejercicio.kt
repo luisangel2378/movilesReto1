@@ -36,9 +36,12 @@ class Ejercicio : AppCompatActivity() {
         }
 
         db = RoomDB(this)
+        val appSes = application as AppSession
         idEjercicio = intent.getIntExtra("Id ejercicio", 0)
         idWorkout = intent.getIntExtra("Id workout", 0)
-        idCliente = intent.getIntExtra("Id cliente", 0)
+        val extraCliente = intent.getIntExtra("Id cliente", -1)
+        idCliente = if (extraCliente > 0) extraCliente else (appSes.usuActual?.id ?: 0)
+
 
         val btnCompletar = findViewById<Button>(R.id.btnCompletarEje)
         val btnDescompletar = findViewById<Button>(R.id.btnDescompletarEje)
@@ -56,7 +59,6 @@ class Ejercicio : AppCompatActivity() {
         findViewById<Button>(R.id.btnSalirEje).setOnClickListener {
             finish()
         }
-        val appSes = application as AppSession
         val user = appSes.usuActual
         if(user?.typeUser == "admin"){
             btnDescompletar.visibility = View.INVISIBLE

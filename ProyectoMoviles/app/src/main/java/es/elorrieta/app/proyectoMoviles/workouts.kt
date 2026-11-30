@@ -45,7 +45,9 @@ class Workouts : AppCompatActivity() {
             "GimnasioDB"
         ).build()
 
-        idCliente = intent.getIntExtra("Id cliente", -1)
+        val appSes = application as AppSession
+        val extraCliente = intent.getIntExtra("Id cliente", -1)
+        idCliente = if (extraCliente > 0) extraCliente else (appSes.usuActual?.id ?: 0)
         recycler = findViewById(R.id.recyclerWorkouts)
         etFiltrar = findViewById(R.id.etFiltrarWorkouts)
         val btnFiltrar = findViewById<ImageButton>(R.id.btnFiltrarWorkouts)
@@ -53,7 +55,6 @@ class Workouts : AppCompatActivity() {
         recycler.layoutManager = LinearLayoutManager(this)
 
         val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
-        val appSes = application as AppSession
         if (appSes.usuActual!!.typeUser.equals("admin")) {
             annadir.visibility = View.VISIBLE
         }
