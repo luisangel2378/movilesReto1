@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
@@ -291,7 +290,6 @@ class MainActivity : AppCompatActivity() {
                 time = 45, wID = workoutIds[9].toInt()
             )
         )
-
         db.getEjercicioDao().insertEjercicios(lstEjercicios)
     }
     private suspend fun insertarCliente(){
