@@ -91,7 +91,7 @@ class Workouts : AppCompatActivity() {
         }
         val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
         val appSes = application as AppSession
-        if(appSes.usuActual!!.typeUser.equals("admin")){
+        if(appSes.usuActual!!.typeUser =="admin"){
             annadir.visibility = View.VISIBLE
         }
         annadir.setOnClickListener {

@@ -122,6 +122,10 @@ class Registro : AppCompatActivity() {
                     getString(R.string.solo_debe_introducir_letras), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
+            if(!verif.verMail(mail)){
+                Toast.makeText(this,
+                    getString(R.string.debe_ingresar_un_mail_v_lido), Toast.LENGTH_SHORT).show()
+            }
 
             lifecycleScope.launch {
                 val existe = withContext(Dispatchers.IO) {
