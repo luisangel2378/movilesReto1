@@ -178,7 +178,7 @@ class Ejercicios : AppCompatActivity() {
 
         if (workoutCompletado) {
             if (workout.level == nivelActual) {
-                nuevoNivel = nivelActual + 1
+                nuevoNivel = nivelActual +1
             }
         } else {
             if (nivelActual > 0 && workout.level == nivelActual - 1) {
