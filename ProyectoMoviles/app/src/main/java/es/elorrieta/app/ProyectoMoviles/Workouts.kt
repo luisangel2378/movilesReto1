@@ -165,7 +165,16 @@ class Workouts : AppCompatActivity() {
                 }
             )
             recycler.adapter = adapter
-
+        }
+        val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
+        val appSes = application as AppSession
+        if(appSes.usuActual!!.typeUser =="admin"){
+            annadir.visibility = View.VISIBLE
+        }
+        annadir.setOnClickListener {
+            intent = Intent(this, AnnadirWorkout::class.java)
+            startActivity(intent)
+        }
             val filtroActual = etFiltrar.text.toString().trim()
             if (filtroActual.isNotEmpty()) {
                 adapter.filtrarPorNivel(filtroActual)
