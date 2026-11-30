@@ -27,6 +27,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.room.Room
+import es.elorrieta.app.ProyectoMoviles.room.Verificaciones
 import es.elorrieta.app.ProyectoMoviles.room.dao.ClienteDao
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
@@ -157,7 +158,19 @@ class Perfil : AppCompatActivity() {
             val tema = if (swi.isChecked) "oscuro" else "claro"
             val idioma = codigosIdioma[spinner.selectedItemPosition]
             val bmp = imageBitmap
-
+            val verif = Verificaciones()
+            if(!verif.verFecha(fecha)){
+                Toast.makeText(this, getString(R.string.el_formato_de_fecha_debe_ser_aaaa_mm_dd), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            if(!verif.verMail(correo)){
+                Toast.makeText(this, getString(R.string.debe_ingresar_un_mail_v_lido), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            if(!verif.verText(nombre) || !verif.verText(apellido)){
+                Toast.makeText(this, getString(R.string.solo_debe_introducir_letras), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
             if (p1 != p2) {
                 Toast.makeText(this, getString(R.string.contrasena_no_coincide), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
@@ -166,7 +179,7 @@ class Perfil : AppCompatActivity() {
             val usu = appSes.usuActual ?: return@setOnClickListener
 
             lifecycleScope.launch {
-                withContext(Dispatchers.IO) {
+                val ok = withContext(Dispatchers.IO) {
                     var ruta = usu.img
                     if (bmp != null) {
                         val archivo = java.io.File(filesDir, "foto_${System.currentTimeMillis()}.jpg")
@@ -181,23 +194,27 @@ class Perfil : AppCompatActivity() {
                         getString(R.string.gimnasiodb)
                     ).build()
 
-                    db.getClienteDao().updateProfile(
-                        usu.id,
-                        nombre,
-                        apellido,
-                        fecha, p2,
-                        correo,
-                        ruta,
-                        tema,
-                        idioma)
+                    val existe = db.getClienteDao().existeCliente(correo)
+                    if (existe != null && correo != usu.mail) {
+                        return@withContext false
+                    }
+
+                    db.getClienteDao().updateProfile(usu.id, nombre, apellido, fecha, p2, correo, ruta, tema, idioma)
 
                     usu.firstName = nombre
                     usu.lastName = apellido
                     usu.mail = correo
                     usu.birth = fecha
                     usu.img = ruta
+                    true
                 }
-                Toast.makeText(this@Perfil, "se ha actualizado correctamente", Toast.LENGTH_SHORT).show()
+
+                if (!ok) {
+                    Toast.makeText(this@Perfil, getString(R.string.el_correo_ya_est_registrado), Toast.LENGTH_SHORT).show()
+                    return@launch
+                }
+
+                Toast.makeText(this@Perfil, getString(R.string.se_ha_actualizado_correctamente), Toast.LENGTH_SHORT).show()
                 AppCompatDelegate.setDefaultNightMode(
                     if (swi.isChecked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
                 )

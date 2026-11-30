@@ -1,5 +1,7 @@
 package es.elorrieta.app.ProyectoMoviles.room
 
+import android.util.Patterns
+
 class Verificaciones {
 
     fun verText(cadena: String):Boolean{
@@ -10,7 +12,13 @@ class Verificaciones {
         return valid
     }
 
-    fun verFecha(){
+    fun verFecha(date: String):Boolean{
+        val regex = Regex("""^\d{4}/(0[1-9]|1[0-2])/(0[1-9]|[12]\d|3[01])$""")
+        return regex.matches(date)
+    }
+
+    fun verMail(mail:String):Boolean{
+        return mail.isNotEmpty() && Patterns.EMAIL_ADDRESS.matcher(mail).matches()
 
     }
 }

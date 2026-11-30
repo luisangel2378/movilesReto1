@@ -117,18 +117,32 @@ class Workouts : AppCompatActivity() {
                     val appSes = application as AppSession
                     val nivelUsuario = appSes.usuActual?.lvl ?: 0
 
-                    if (workoutSeleccionado.level > nivelUsuario) {
+                    if (appSes.usuActual?.typeUser != "admin" && workoutSeleccionado.level > nivelUsuario) {
                         Toast.makeText(
                             this@Workouts,
                             "Necesitas nivel ${workoutSeleccionado.level} para hacer este workout",
                             Toast.LENGTH_SHORT
                         ).show()
                     } else {
-                        val intent = Intent(this@Workouts, Ejercicios::class.java).apply {
-                            putExtra("Id workout", workoutSeleccionado.id)
-                            putExtra("Id cliente", idCliente)
+                        lifecycleScope.launch {
+                            val ejerciciosDelWorkout = withContext(Dispatchers.IO) {
+                                db.getEjercicioDao().getEjerciciosPorWorkout(workoutSeleccionado.id)
+                            }
+
+                            if (appSes.usuActual?.typeUser != "admin" && ejerciciosDelWorkout.isEmpty()) {
+                                Toast.makeText(
+                                    this@Workouts,
+                                    "Este workout está vacío y no tiene ejercicios disponibles",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                val intent = Intent(this@Workouts, Ejercicios::class.java).apply {
+                                    putExtra("Id workout", workoutSeleccionado.id)
+                                    putExtra("Id cliente", idCliente)
+                                }
+                                startActivity(intent)
+                            }
                         }
-                        startActivity(intent)
                     }
                 },
                 onClickVideo = { urlVideo ->
@@ -151,7 +165,16 @@ class Workouts : AppCompatActivity() {
                 }
             )
             recycler.adapter = adapter
-
+        }
+        val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
+        val appSes = application as AppSession
+        if(appSes.usuActual!!.typeUser =="admin"){
+            annadir.visibility = View.VISIBLE
+        }
+        annadir.setOnClickListener {
+            intent = Intent(this, AnnadirWorkout::class.java)
+            startActivity(intent)
+        }
             val filtroActual = etFiltrar.text.toString().trim()
             if (filtroActual.isNotEmpty()) {
                 adapter.filtrarPorNivel(filtroActual)

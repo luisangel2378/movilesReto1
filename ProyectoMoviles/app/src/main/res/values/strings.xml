@@ -80,4 +80,9 @@
     <string name="workouts">Workouts</string>
     <string name="mi_aplicaci_n">Mi aplicación</string>
     <string name="no_hay_navegador_disponible">No hay navegador disponible</string>
+    <string name="el_formato_de_fecha_debe_ser_aaaa_mm_dd">El formato de fecha debe ser AAAA/MM/DD</string>
+    <string name="solo_debe_introducir_letras">Solo debe introducir letras en nombre y apelldios</string>
+    <string name="debe_ingresar_un_mail_v_lido">debe ingresar un mail válido</string>
+    <string name="el_correo_ya_est_registrado">el correo ya está registrado</string>
+    <string name="se_ha_actualizado_correctamente">se ha actualizado correctamente</string>
 </resources>
