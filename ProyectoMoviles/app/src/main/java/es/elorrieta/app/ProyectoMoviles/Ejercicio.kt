@@ -101,7 +101,7 @@ class Ejercicio : AppCompatActivity() {
             val appSes = application as AppSession
             findViewById<TextView>(R.id.tvNivelCabecera)?.text = "nivel: ${appSes.usuActual?.lvl}"
         }
-    } // <-- ESTA LLAVE FALTABA PARA CERRAR cargarDetalle()
+    }
 
     private fun completarEjercicio() {
         lifecycleScope.launch {
@@ -148,9 +148,32 @@ class Ejercicio : AppCompatActivity() {
 
     private suspend fun actualizarNivelUsuario() {
         val appSes = application as AppSession
-        val workoutsCompletados = db.getWorkoutHechoDao().countWorkoutsHechos(idCliente)
-        val nuevoNivel = workoutsCompletados.coerceIn(0, 3)
+        val nivelActual = appSes.usuActual?.lvl ?: 0
+        val workout = db.getWorkoutDao().selectWorkout(idWorkout).firstOrNull() ?: return
 
+        val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
+        val idsHechos = db.getEjercicioHechoDao().getIdsEjerciciosHechos(idCliente).toSet()
+        val workoutCompletado = ejerciciosWorkout.isNotEmpty() && ejerciciosWorkout.all { it.id in idsHechos }
+
+        var nuevoNivel = nivelActual
+
+        if(workoutCompletado){
+           if(workout.level == nivelActual){
+                nuevoNivel = nivelActual + 1
+           }
+        }else {
+            if (nivelActual > 0 && workout.level == nivelActual - 1) {
+                val todosWorkouts = db.getWorkoutDao().getAllOrdered()
+                val workoutsDeEseNivel = todosWorkouts.filter { it.level == nivelActual - 1 }
+                val algunoSigueHecho = workoutsDeEseNivel.any() { w ->
+                    val ejs = db.getEjercicioDao().getEjerciciosPorWorkout(w.id)
+                    ejs.isNotEmpty() && ejs.all {it.id in idsHechos}
+                }
+                if (!algunoSigueHecho) {
+                    nuevoNivel = nivelActual - 1
+                }
+            }
+        }
         if (appSes.usuActual?.lvl != nuevoNivel) {
             db.getClienteDao().updateLvl(nuevoNivel, idCliente)
             appSes.usuActual?.lvl = nuevoNivel

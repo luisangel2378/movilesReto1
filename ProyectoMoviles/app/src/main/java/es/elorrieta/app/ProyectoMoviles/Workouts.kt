@@ -113,11 +113,22 @@ class Workouts : AppCompatActivity() {
                 listaCompleta = listaWorkouts,
                 porcentajesCompletados = mapaPorcentajes,
                 onClickWorkout = { workoutSeleccionado ->
-                    val intent = Intent(this@Workouts, Ejercicios::class.java).apply {
-                        putExtra("Id workout", workoutSeleccionado.id)
-                        putExtra("Id cliente", idCliente)
+                    val appSes = application as AppSession
+                    val nivelUsuario = appSes.usuActual?.lvl ?: 0
+
+                    if (workoutSeleccionado.level > nivelUsuario) {
+                        Toast.makeText(
+                            this@Workouts,
+                            "Necesitas nivel ${workoutSeleccionado.level} para hacer este workout",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } else {
+                        val intent = Intent(this@Workouts, Ejercicios::class.java).apply {
+                            putExtra("Id workout", workoutSeleccionado.id)
+                            putExtra("Id cliente", idCliente)
+                        }
+                        startActivity(intent)
                     }
-                    startActivity(intent)
                 },
                 onClickVideo = { urlVideo ->
                     if (!urlVideo.isNullOrBlank()) {
