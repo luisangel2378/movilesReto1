@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.room.Room
 import es.elorrieta.app.ProyectoMoviles.room.entity.EjercicioHecho
 import es.elorrieta.app.ProyectoMoviles.room.entity.WorkoutHecho
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
@@ -35,7 +36,12 @@ class Ejercicio : AppCompatActivity() {
             insets
         }
 
-        db = RoomDB(this)
+        db = Room.databaseBuilder(
+            applicationContext,
+            RoomDB::class.java,
+            "GimnasioDB"
+        ).build()
+
         val appSes = application as AppSession
         idEjercicio = intent.getIntExtra("Id ejercicio", 0)
         idWorkout = intent.getIntExtra("Id workout", 0)
@@ -106,28 +112,28 @@ class Ejercicio : AppCompatActivity() {
     }
 
     private fun completarEjercicio() {
-        lifecycleScope.launch {
-            withContext(Dispatchers.IO) {
-                val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
-                // Marcar este ejercicio y todos los anteriores del workout
-                for (ej in ejerciciosWorkout) {
-                    if (ej.id <= idEjercicio) {
+            lifecycleScope.launch {
+                withContext(Dispatchers.IO) {
+                    // Marcar este ejercicio como hecho (y los anteriores por orden de lista, no por ID)
+                    val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
+                    for (ej in ejerciciosWorkout) {
                         db.getEjercicioHechoDao().insertar(
                             EjercicioHecho(clientId = idCliente, ejercicioID = ej.id)
                         )
+                        if (ej.id == idEjercicio) break
                     }
+
+                    // Si todos los ejercicios del workout están hechos, marcar también el WorkoutHecho
+                    val idsHechos = db.getEjercicioHechoDao().getIdsEjerciciosHechos(idCliente).toSet()
+                    if (ejerciciosWorkout.isNotEmpty() && ejerciciosWorkout.all { it.id in idsHechos }) {
+                        db.getWorkoutHechoDao().insertar(
+                            WorkoutHecho(clientId = idCliente, workoutId = idWorkout)
+                        )
+                    }
+                    actualizarNivelUsuario()
                 }
-                // Si todos los ejercicios del workout están hechos, marcar también el WorkoutHecho
-                val idsHechos = db.getEjercicioHechoDao().getIdsEjerciciosHechos(idCliente).toSet()
-                if (ejerciciosWorkout.isNotEmpty() && ejerciciosWorkout.all { it.id in idsHechos }) {
-                    db.getWorkoutHechoDao().insertar(
-                        WorkoutHecho(clientId = idCliente, workoutId = idWorkout)
-                    )
-                }
-                actualizarNivelUsuario()
+                cargarDetalle()
             }
-            cargarDetalle()
-        }
     }
 
     private fun desmarcarEjercicio() {
@@ -135,10 +141,11 @@ class Ejercicio : AppCompatActivity() {
             withContext(Dispatchers.IO) {
                 db.getWorkoutHechoDao().borrar(idCliente, idWorkout)
 
-                // Desmarcar este ejercicio y todos los siguientes del workout
                 val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
+                var empezarABorrar = false
                 for (ej in ejerciciosWorkout) {
-                    if (ej.id >= idEjercicio) {
+                    if (ej.id == idEjercicio) empezarABorrar = true
+                    if (empezarABorrar) {
                         db.getEjercicioHechoDao().borrar(idCliente, ej.id)
                     }
                 }
