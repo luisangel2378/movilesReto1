@@ -117,19 +117,37 @@ class Workouts : AppCompatActivity() {
                     val appSes = application as AppSession
                     val nivelUsuario = appSes.usuActual?.lvl ?: 0
 
-                    if (workoutSeleccionado.level > nivelUsuario) {
+                    if (appSes.usuActual?.typeUser != "admin" && workoutSeleccionado.level > nivelUsuario) {
                         Toast.makeText(
                             this@Workouts,
                             "Necesitas nivel ${workoutSeleccionado.level} para hacer este workout",
                             Toast.LENGTH_SHORT
                         ).show()
                     } else {
-                        val intent = Intent(this@Workouts, Ejercicios::class.java).apply {
-                            putExtra("Id workout", workoutSeleccionado.id)
-                            putExtra("Id cliente", idCliente)
+                        lifecycleScope.launch {
+                            val ejerciciosDelWorkout = withContext(Dispatchers.IO) {
+                                db.getEjercicioDao().getEjerciciosPorWorkout(workoutSeleccionado.id)
+                            }
+
+                            if (appSes.usuActual?.typeUser != "admin" && ejerciciosDelWorkout.isEmpty()) {
+                                Toast.makeText(
+                                    this@Workouts,
+                                    "Este workout está vacío y no tiene ejercicios disponibles",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                val intent = Intent(this@Workouts, Ejercicios::class.java).apply {
+                                    putExtra("Id workout", workoutSeleccionado.id)
+                                    putExtra("Id cliente", idCliente)
+                                }
+                                startActivity(intent)
+                            }
                         }
+<<<<<<< HEAD
                         startActivity(intent)
                         finish()
+=======
+>>>>>>> 6e57779958dbb2456d54864595d8770599b56ce9
                     }
                 },
                 onClickVideo = { urlVideo ->
@@ -167,4 +185,7 @@ class Workouts : AppCompatActivity() {
             adapter.filtrarPorNivel(filtroActual)
         }
     }
+<<<<<<< HEAD
 }
+=======
+>>>>>>> 6e57779958dbb2456d54864595d8770599b56ce9
