@@ -18,6 +18,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.room.Room
+import es.elorrieta.app.ProyectoMoviles.room.Verificaciones
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -108,6 +109,17 @@ class Registro : AppCompatActivity() {
             if (firstName.isEmpty() || lastName.isEmpty() || birth.isEmpty() || mail.isEmpty() || pass.isEmpty()) {
                 Toast.makeText(this,
                     getString(R.string.rellena_todos_los_campos), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            val verif = Verificaciones()
+            if(!verif.verFecha(birth)){
+                Toast.makeText(this,
+                    getString(R.string.el_formato_de_fecha_debe_ser_aaaa_mm_dd), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            if(!verif.verText(firstName)|| !verif.verText(lastName)){
+                Toast.makeText(this,
+                    getString(R.string.solo_debe_introducir_letras), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
