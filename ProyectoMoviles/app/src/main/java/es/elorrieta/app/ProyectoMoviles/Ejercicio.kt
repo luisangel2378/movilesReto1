@@ -2,6 +2,7 @@ package es.elorrieta.app.ProyectoMoviles
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
@@ -55,6 +56,15 @@ class Ejercicio : AppCompatActivity() {
         findViewById<Button>(R.id.btnSalirEje).setOnClickListener {
             finish()
         }
+        val appSes = application as AppSession
+        val user = appSes.usuActual
+        if(user?.typeUser == "admin"){
+            btnDescompletar.visibility = View.INVISIBLE
+            btnCompletar.visibility = View.INVISIBLE
+            findViewById<Button>(R.id.btnEditEjerc).visibility = View.VISIBLE
+            findViewById<Button>(R.id.btnEliminarEjer).visibility = View.VISIBLE
+        }
+
     }
 
     @SuppressLint("SetTextI18n")
