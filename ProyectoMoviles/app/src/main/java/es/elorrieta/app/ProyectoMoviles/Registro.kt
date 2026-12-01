@@ -74,7 +74,7 @@ class Registro : AppCompatActivity() {
                 val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
                 try {
                     cameraLauncher.launch(intent)
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
                 }
             } else {
@@ -90,7 +90,7 @@ class Registro : AppCompatActivity() {
                 val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
                 try {
                     cameraLauncher.launch(intent)
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
                 }
             } else {
@@ -140,7 +140,7 @@ class Registro : AppCompatActivity() {
                     withContext(Dispatchers.IO) {
                         var rutaImagen = ""
                         if (fotoBitmap != null) {
-                            val archivo = java.io.File(filesDir, "foto_${System.currentTimeMillis()}.jpg")
+                            val archivo = java.io.File(filesDir, getString(R.string.foto_jpg, System.currentTimeMillis()))
                             java.io.FileOutputStream(archivo).use {
                                 fotoBitmap!!.compress(Bitmap.CompressFormat.JPEG, 90, it)
                             }
@@ -166,9 +166,4 @@ class Registro : AppCompatActivity() {
             }
         }
     }
-    private fun existeCamara(): Boolean {
-        return packageManager
-            .hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
-    }
-
 }
