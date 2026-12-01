@@ -20,11 +20,7 @@ class EditarWorkout : AppCompatActivity() {
             insets
         }
     }
-    val nombre = findViewById<EditText>(R.id.editTextNombre)
-    val nivel = findViewById<EditText>(R.id.editTextNivel)
-    val video = findViewById<EditText>(R.id.editTextVideo)
-
-
-
-
+    val nombre = findViewById<EditText>(R.id.editTextNombre)!!
+    val nivel = findViewById<EditText>(R.id.editTextNivel)!!
+    val video = findViewById<EditText>(R.id.editTextVideo)!!
 }

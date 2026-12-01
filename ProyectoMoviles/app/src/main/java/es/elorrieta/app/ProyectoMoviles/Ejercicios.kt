@@ -112,9 +112,9 @@ class Ejercicios : AppCompatActivity() {
 
         }
         findViewById<Button>(R.id.btnEliminarWorkoutEjercicios).setOnClickListener {
-            AlertDialog.Builder(this).setTitle("Eliminar")
-                .setMessage("Estas seguro de querer eliminar el workout?")
-                .setPositiveButton("Confirmar") {_,_ ->
+            AlertDialog.Builder(this).setTitle(getString(R.string.eliminar))
+                .setMessage(getString(R.string.estas_seguro_de_querer_eliminar_el_workout))
+                .setPositiveButton(getString(R.string.confirmar)) { _, _ ->
                     lifecycleScope.launch {
                         withContext(Dispatchers.IO){
                             db.getWorkoutDao().deleteWorkoutID(idWorkout)
@@ -130,10 +130,9 @@ class Ejercicios : AppCompatActivity() {
                     startActivity(intent)
                     finish()
                 }
-                .setNegativeButton("Cancelar", null)
+                .setNegativeButton(getString(R.string.cancelar), null)
                 .show()
         }
-        // Filtrar al pulsar la lupa
         btnFiltrar.setOnClickListener {
             val texto = etFiltro.text.toString().trim()
             if (::adapter.isInitialized) {
@@ -141,15 +140,14 @@ class Ejercicios : AppCompatActivity() {
             }
         }
 
-        // SOLUCIÓN 2: Actualizar nivel al pulsar Completar Workout
         btnCompletar.setOnClickListener {
             if (listaEjercicios.isEmpty()) return@setOnClickListener
 
             lifecycleScope.launch {
                 withContext(Dispatchers.IO) {
                     db.getWorkoutHechoDao().insertar(WorkoutHecho(clientId = idCliente, workoutId = idWorkout))
-                    for (ej in listaEjercicios) {
-                        db.getEjercicioHechoDao().insertar(EjercicioHecho(clientId = idCliente, ejercicioID = ej.id))
+                    for ((id) in listaEjercicios) {
+                        db.getEjercicioHechoDao().insertar(EjercicioHecho(clientId = idCliente, ejercicioID = id))
                     }
                     actualizarNivelUsuario(appSes)
                 }
@@ -161,15 +159,14 @@ class Ejercicios : AppCompatActivity() {
             }
         }
 
-        // SOLUCIÓN 2: Actualizar nivel al pulsar Desmarcar Workout
         btnDesmarcar.setOnClickListener {
             if (listaEjercicios.isEmpty()) return@setOnClickListener
 
             lifecycleScope.launch {
                 withContext(Dispatchers.IO) {
                     db.getWorkoutHechoDao().borrar(idCliente, idWorkout)
-                    for (ej in listaEjercicios) {
-                        db.getEjercicioHechoDao().borrar(idCliente, ej.id)
+                    for ((id) in listaEjercicios) {
+                        db.getEjercicioHechoDao().borrar(idCliente, id)
                     }
                     actualizarNivelUsuario(appSes)
                 }

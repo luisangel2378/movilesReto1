@@ -28,7 +28,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.room.Room
 import es.elorrieta.app.ProyectoMoviles.room.Verificaciones
-import es.elorrieta.app.ProyectoMoviles.room.dao.ClienteDao
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -67,8 +66,6 @@ class Perfil : AppCompatActivity() {
         } else {
             perbtn.setImageResource(R.drawable.perfil)
         }
-
-        /*rellenar spinner con los idiomas*/
         val opciones = listOf(getString(R.string.castellano), getString(R.string.english), getString(R.string.euskera))
         val codigosIdioma = listOf("es","en","eu")
 
@@ -81,12 +78,10 @@ class Perfil : AppCompatActivity() {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinner.adapter = adapter
 
-        // Selecciona en el Spinner el idioma activo actualmente
         val idiomaActual = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2).ifEmpty { "es" }
         val posicionInicial = codigosIdioma.indexOf(idiomaActual).takeIf { it >= 0 } ?: 0
         spinner.setSelection(posicionInicial, false)
 
-        // Aplica el idioma nuevo al elegir otra opción
         spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 val codigoElegido = codigosIdioma[position]
@@ -100,12 +95,10 @@ class Perfil : AppCompatActivity() {
 
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
-        // Salir
         findViewById<Button>(R.id.btnAtrasPerf).setOnClickListener {
             finish()
         }
         var imageBitmap: Bitmap? = null
-        // Logica de la camara
         val cameraLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ){result ->
@@ -122,7 +115,7 @@ class Perfil : AppCompatActivity() {
                 val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
                 try {
                     cameraLauncher.launch(intent)
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
                 }
             } else {
@@ -130,7 +123,6 @@ class Perfil : AppCompatActivity() {
                     getString(R.string.no_tienes_permisos_de_camara), Toast.LENGTH_SHORT).show()
             }
         }
-        // Boton de la camara
         findViewById<ImageButton>(R.id.ivFotoPerfil).setOnClickListener {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
                 == PackageManager.PERMISSION_GRANTED) {
@@ -138,7 +130,7 @@ class Perfil : AppCompatActivity() {
                 val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
                 try {
                     cameraLauncher.launch(intent)
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
                 }
             } else {
@@ -148,7 +140,7 @@ class Perfil : AppCompatActivity() {
 
         val btnActualizarPerfil = findViewById<Button>(R.id.btnActuPerf)
         btnActualizarPerfil.setOnClickListener {
-            // Leer vistas en el hilo principal
+
             val p1 = pass.text.toString()
             val p2 = passcon.text.toString()
             val nombre = nom.text.toString()

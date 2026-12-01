@@ -1,43 +1,90 @@
 <component name="ProjectDictionaryState">
   <dictionary name="project">
     <words>
+      <w>Activo</w>
       <w>Apellidos</w>
+      <w>Borrar</w>
       <w>Buscado</w>
       <w>Cliente</w>
       <w>Completa</w>
       <w>Completado</w>
       <w>Completados</w>
+      <w>Completar</w>
+      <w>Descompletar</w>
+      <w>Detalle</w>
+      <w>Editar</w>
+      <w>Ejercicio</w>
       <w>Ejercicios</w>
+      <w>Elegido</w>
       <w>Fecha</w>
       <w>Filtrada</w>
       <w>Filtrar</w>
       <w>GimnasioDB</w>
+      <w>Guardado</w>
       <w>Hechos</w>
+      <w>Idioma</w>
+      <w>Inicial</w>
+      <w>Marcar</w>
       <w>Moviles</w>
       <w>Nombre</w>
+      <w>Perfil</w>
       <w>Porcentajes</w>
       <w>Proyecto</w>
+      <w>Recordar</w>
+      <w>Regist</w>
       <w>Registro</w>
       <w>Seleccionado</w>
+      <w>Sigue</w>
       <w>Texto</w>
+      <w>Tiempo</w>
       <w>Usuario</w>
+      <w>actualizar</w>
+      <w>alguno</w>
       <w>annadir</w>
+      <w>anteriores</w>
+      <w>apellido</w>
       <w>archivo</w>
       <w>cabecera</w>
       <w>cargar</w>
       <w>cliente</w>
+      <w>codigo</w>
+      <w>codigos</w>
+      <w>como</w>
+      <w>completar</w>
+      <w>comprobar</w>
+      <w>correo</w>
+      <w>datos</w>
+      <w>desmarcar</w>
+      <w>ejercicio</w>
       <w>ejercicios</w>
       <w>elorrieta</w>
+      <w>emaa</w>
+      <w>empezar</w>
+      <w>este</w>
+      <w>están</w>
       <w>existe</w>
+      <w>fecha</w>
       <w>filtrar</w>
       <w>filtro</w>
       <w>foto</w>
+      <w>hecho</w>
       <w>hechos</w>
+      <w>idioma</w>
+      <w>importantes</w>
+      <w>insertar</w>
       <w>lista</w>
       <w>mapa</w>
       <w>nivel</w>
+      <w>nombre</w>
+      <w>nueva</w>
+      <w>opciones</w>
+      <w>passcon</w>
+      <w>perbtn</w>
       <w>porcentaje</w>
       <w>porcentajes</w>
+      <w>posicion</w>
+      <w>recordar</w>
+      <w>texto</w>
       <w>verif</w>
     </words>
   </dictionary>

@@ -73,7 +73,7 @@ class Login : AppCompatActivity() {
                 }
 
                 if (cliente != null) {
-                    val prefs = getSharedPreferences("SesionUsuario", MODE_PRIVATE)
+                    val prefs = getSharedPreferences("SessionUsuario", MODE_PRIVATE)
                     prefs.edit().putString("email", email).apply()
 
                     if (cbRecordar.isChecked) {
@@ -86,10 +86,9 @@ class Login : AppCompatActivity() {
                         prefsRemember.edit().clear().apply()
                     }
 
-                    // Aqui esta lo que guarda el ID usuario en memoria
                     val appSes = application as AppSession
                     appSes.usuActual = cliente
-                    // ------------------------------------------------
+
                     AppCompatDelegate.setDefaultNightMode(
                         if (cliente.theme == "oscuro" ) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
                     )

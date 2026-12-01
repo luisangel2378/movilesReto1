@@ -120,16 +120,15 @@ class Ejercicio : AppCompatActivity() {
     private fun completarEjercicio() {
             lifecycleScope.launch {
                 withContext(Dispatchers.IO) {
-                    // Marcar este ejercicio como hecho (y los anteriores por orden de lista, no por ID)
+
                     val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
-                    for (ej in ejerciciosWorkout) {
+                    for ((id) in ejerciciosWorkout) {
                         db.getEjercicioHechoDao().insertar(
-                            EjercicioHecho(clientId = idCliente, ejercicioID = ej.id)
+                            EjercicioHecho(clientId = idCliente, ejercicioID = id)
                         )
-                        if (ej.id == idEjercicio) break
+                        if (id == idEjercicio) break
                     }
 
-                    // Si todos los ejercicios del workout están hechos, marcar también el WorkoutHecho
                     val idsHechos = db.getEjercicioHechoDao().getIdsEjerciciosHechos(idCliente).toSet()
                     if (ejerciciosWorkout.isNotEmpty() && ejerciciosWorkout.all { it.id in idsHechos }) {
                         db.getWorkoutHechoDao().insertar(
@@ -149,10 +148,10 @@ class Ejercicio : AppCompatActivity() {
 
                 val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
                 var empezarABorrar = false
-                for (ej in ejerciciosWorkout) {
-                    if (ej.id == idEjercicio) empezarABorrar = true
+                for ((id) in ejerciciosWorkout) {
+                    if (id == idEjercicio) empezarABorrar = true
                     if (empezarABorrar) {
-                        db.getEjercicioHechoDao().borrar(idCliente, ej.id)
+                        db.getEjercicioHechoDao().borrar(idCliente, id)
                     }
                 }
                 actualizarNivelUsuario()
@@ -180,7 +179,7 @@ class Ejercicio : AppCompatActivity() {
             if (nivelActual > 0 && workout.level == nivelActual - 1) {
                 val todosWorkouts = db.getWorkoutDao().getAllOrdered()
                 val workoutsDeEseNivel = todosWorkouts.filter { it.level == nivelActual - 1 }
-                val algunoSigueHecho = workoutsDeEseNivel.any() { w ->
+                val algunoSigueHecho = workoutsDeEseNivel.any { w ->
                     val ejs = db.getEjercicioDao().getEjerciciosPorWorkout(w.id)
                     ejs.isNotEmpty() && ejs.all {it.id in idsHechos}
                 }
