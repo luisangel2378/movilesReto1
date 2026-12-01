@@ -4,5 +4,6 @@
         <item name="colorPrimary">@color/primario_oscuro</item>
         <item name="android:windowBackground">@color/fondo_oscuro</item>
         <item name="android:textColor">@color/texto_oscuro</item>
+        <item name="android:soundEffectsEnabled">true</item>
     </style>
 </resources>
