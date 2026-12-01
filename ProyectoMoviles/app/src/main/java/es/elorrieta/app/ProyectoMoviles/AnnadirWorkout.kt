@@ -25,11 +25,8 @@ class AnnadirWorkout : AppCompatActivity() {
         }
         findViewById<Button>(R.id.btnAtrasAnnadirWorkouts).setOnClickListener {
             finish()
-            val db = Room.databaseBuilder(
-                applicationContext,
-                RoomDB::class.java,
-                getString(R.string.gimnasiodb)
-            ).build()
+            val appSes = application as AppSession
+            val db = appSes.db
 
             findViewById<Button>(R.id.btnAnnadirWorkout).setOnClickListener {
                 val name = findViewById<EditText>(R.id.editTextNombre).text.toString().trim()

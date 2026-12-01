@@ -26,11 +26,8 @@ class Login : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        val db = Room.databaseBuilder(
-            applicationContext,
-            RoomDB::class.java,
-            "GimnasioDB"
-        ).build()
+        val appSes = application as AppSession
+        val db = appSes.db
 
         setContentView(R.layout.activity_login)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->

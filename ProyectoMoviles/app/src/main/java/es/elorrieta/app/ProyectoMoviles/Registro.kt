@@ -37,12 +37,8 @@ class Registro : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-        val db = Room.databaseBuilder(
-            applicationContext,
-            RoomDB::class.java,
-            getString(R.string.gimnasiodb)
-        ).build()
+        val appSes = application as AppSession
+        val db = appSes.db
 
         val etNombre = findViewById<EditText>(R.id.etNom)
         val etApellidos = findViewById<EditText>(R.id.etApe)
