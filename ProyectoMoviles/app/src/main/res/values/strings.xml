@@ -82,7 +82,7 @@
     <string name="no_hay_navegador_disponible">No hay navegador disponible</string>
 
     <string name="modificar">Modificar</string>
-
+    <string name="buscar">Buscar</string>
     <string name="el_formato_de_fecha_debe_ser_aaaa_mm_dd">El formato de fecha debe ser AAAA/MM/DD</string>
     <string name="solo_debe_introducir_letras">Solo debe introducir letras en nombre y apelldios</string>
     <string name="debe_ingresar_un_mail_v_lido">debe ingresar un mail válido</string>
@@ -90,7 +90,9 @@
     <string name="se_ha_actualizado_correctamente">se ha actualizado correctamente</string>
 
 
-
+    <string name="foto_perfil">Cambiar foto de perfil</string>
+    <string name="cambiar_tema">Cambiar tema claro u oscuro</string>
+    <string name="idioma_app">Idioma de la aplicación</string>
     <string name="completado">Completado</string>
     <string name="no_completado">No completado</string>
     <string name="tiempo_estimado_seg_estado">%1$s\n\nTiempo estimado: %2$d seg.\nEstado: %3$s</string>

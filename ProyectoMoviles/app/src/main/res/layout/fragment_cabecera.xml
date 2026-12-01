@@ -1,47 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/fragmentCabecera"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/fragmentCabecera"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/colorPrimary"
+    android:elevation="4dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="8dp"
     tools:context=".cabeceraFragment">
 
     <ImageView
         android:id="@+id/logo"
-        android:layout_width="0dp"
-        android:layout_height="66dp"
-        android:layout_weight="1"
-        android:contentDescription="@string/todo"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="@string/app_name"
+        android:scaleType="fitCenter"
         android:src="@drawable/logo"
         tools:ignore="ImageContrastCheck" />
 
     <TextView
         android:id="@+id/tvPantallaNombre"
-        android:layout_width="178dp"
-        android:layout_height="66dp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
         android:layout_weight="1"
+        android:ellipsize="end"
         android:fontFamily="@font/biz_udpgothic_bold"
-        android:text="PANTALLA ACTUAL"
+        android:maxLines="1"
         android:textAlignment="center"
-        android:textSize="24sp"
+        android:textColor="?attr/colorOnPrimary"
+        android:textSize="20sp"
         android:textStyle="bold"
-        android:typeface="normal"
-        tools:ignore="HardcodedText,TextSizeCheck,VisualLintSystemUi" />
+        tools:ignore="TextContrastCheck"
+        tools:text="Pantalla actual" />
 
-    <TextView
-        android:id="@+id/tvNivelCabecera"
-        android:layout_width="49dp"
-        android:layout_height="56dp"
-        android:layout_weight="1" />
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        app:cardBackgroundColor="?attr/colorOnPrimary"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp">
 
-    <ImageButton
-        android:id="@+id/btnPerfil"
-        android:layout_width="3dp"
-        android:layout_height="66dp"
-        android:layout_weight="1"
-        android:contentDescription="@android:string/yes"
-        android:src="@drawable/perfil"
-        tools:ignore="ImageContrastCheck" />
+        <TextView
+            android:id="@+id/tvNivelCabecera"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="48dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:textAlignment="center"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            tools:ignore="TextContrastCheck"
+            tools:text="nivel: 1" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        app:cardBackgroundColor="?attr/colorOnPrimary"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="0dp">
+
+        <ImageButton
+            android:id="@+id/btnPerfil"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/foto_perfil"
+            android:scaleType="centerCrop"
+            android:src="@drawable/perfil"
+            tools:ignore="ImageContrastCheck" />
+    </com.google.android.material.card.MaterialCardView>
 
 </LinearLayout>
