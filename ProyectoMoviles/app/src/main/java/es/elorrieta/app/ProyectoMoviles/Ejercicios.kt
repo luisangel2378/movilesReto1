@@ -45,7 +45,7 @@ class Ejercicios : AppCompatActivity() {
         db = Room.databaseBuilder(
             applicationContext,
             RoomDB::class.java,
-            "GimnasioDB"
+            "Gimnasiofinish()DB"
         ).build()
 
         val appSes = application as AppSession

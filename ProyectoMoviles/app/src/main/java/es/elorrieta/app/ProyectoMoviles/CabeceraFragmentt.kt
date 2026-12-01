@@ -94,5 +94,12 @@ class cabeceraFragment : Fragment() {
         super.onResume()
         val appSes = requireActivity().application as AppSession
         view?.findViewById<TextView>(R.id.tvNivelCabecera)?.text = "nivel: ${appSes.usuActual?.lvl}"
+        val perbtn = view?.findViewById<ImageButton>(R.id.btnPerfil)
+        val bitmap = BitmapFactory.decodeFile(appSes.usuActual?.img)
+        if (bitmap != null) {
+            perbtn?.setImageBitmap(bitmap)
+        } else {
+            perbtn?.setImageResource(R.drawable.perfil)
+        }
     }
 }
