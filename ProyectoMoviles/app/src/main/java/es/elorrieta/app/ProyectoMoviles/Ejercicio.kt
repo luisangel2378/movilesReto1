@@ -20,8 +20,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class Ejercicio : AppCompatActivity() {
-
-    private lateinit var db: RoomDB
     private var idEjercicio: Int = 0
     private var idWorkout: Int = 0
     private var idCliente: Int = 0
@@ -35,14 +33,8 @@ class Ejercicio : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-        db = Room.databaseBuilder(
-            applicationContext,
-            RoomDB::class.java,
-            "GimnasioDB"
-        ).build()
-
         val appSes = application as AppSession
+        val db = appSes.db
         idEjercicio = intent.getIntExtra("Id ejercicio", 0)
         idWorkout = intent.getIntExtra("Id workout", 0)
         val extraCliente = intent.getIntExtra("Id cliente", -1)
