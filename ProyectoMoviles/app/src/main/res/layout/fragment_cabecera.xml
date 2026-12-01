@@ -21,10 +21,11 @@
         android:layout_width="178dp"
         android:layout_height="66dp"
         android:layout_weight="1"
-        android:fontFamily="sans-serif"
+        android:fontFamily="@font/biz_udpgothic_bold"
         android:text="PANTALLA ACTUAL"
         android:textAlignment="center"
         android:textSize="24sp"
+        android:textStyle="bold"
         android:typeface="normal"
         tools:ignore="HardcodedText,TextSizeCheck,VisualLintSystemUi" />
 

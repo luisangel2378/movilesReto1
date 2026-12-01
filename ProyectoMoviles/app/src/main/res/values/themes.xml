@@ -4,6 +4,7 @@
         <item name="colorPrimary">@color/primario_claro</item>
         <item name="android:windowBackground">@color/fondo_claro</item>
         <item name="android:textColor">@color/texto_claro</item>
+        <item name="android:soundEffectsEnabled">true</item>
     </style>
 
     <style name="Theme.Idiomas" parent="Base.Theme.Idiomas" />

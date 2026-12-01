@@ -28,7 +28,6 @@ import kotlinx.coroutines.withContext
 class Ejercicios : AppCompatActivity() {
 
     private lateinit var adapter: EjerciciosAdapter
-    private lateinit var db: RoomDB
     private var listaEjercicios: List<Ejercicio> = emptyList()
     private var idWorkout: Int = 0
     private var idCliente: Int = 0
@@ -43,14 +42,8 @@ class Ejercicios : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-        db = Room.databaseBuilder(
-            applicationContext,
-            RoomDB::class.java,
-            "GimnasioDB"
-        ).build()
-
         val appSes = application as AppSession
+        val db = appSes.db
         idWorkout = intent.getIntExtra("Id workout", 0)
         val extraCliente = intent.getIntExtra("Id cliente", -1)
         idCliente = if (extraCliente > 0) extraCliente else (appSes.usuActual?.id ?: 0)
@@ -186,7 +179,7 @@ class Ejercicios : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (::db.isInitialized && ::adapter.isInitialized) {
+        if (::adapter.isInitialized) {
             lifecycleScope.launch {
                 val idsHechos = withContext(Dispatchers.IO) {
                     db.getEjercicioHechoDao().getIdsEjerciciosHechos(idCliente).toSet()

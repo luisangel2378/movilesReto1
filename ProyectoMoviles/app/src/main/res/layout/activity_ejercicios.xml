@@ -120,8 +120,8 @@
 
         <EditText
             android:id="@+id/etFiltroEjercicios"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_width="361dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:autofillHints=""
             android:hint="@string/filtrar_por_tipo_o_descripcion"

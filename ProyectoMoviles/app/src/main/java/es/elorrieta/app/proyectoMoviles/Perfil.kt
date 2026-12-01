@@ -185,11 +185,7 @@ class Perfil : AppCompatActivity() {
                         }
                         ruta = archivo.absolutePath
                     }
-                    val db = Room.databaseBuilder(
-                        applicationContext,
-                        RoomDB::class.java,
-                        getString(R.string.gimnasiodb)
-                    ).build()
+                    val db = appSes.db
 
                     val existe = db.getClienteDao().existeCliente(correo)
                     if (existe != null && correo != usu.mail) {
