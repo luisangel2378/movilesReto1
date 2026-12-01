@@ -88,8 +88,8 @@
     <string name="debe_ingresar_un_mail_v_lido">debe ingresar un mail válido</string>
     <string name="el_correo_ya_est_registrado">el correo ya está registrado</string>
     <string name="se_ha_actualizado_correctamente">se ha actualizado correctamente</string>
-
-
+    <string name="video">Vídeo</string>
+    <string name="crear_cuenta">Crear cuenta</string>
     <string name="foto_perfil">Cambiar foto de perfil</string>
     <string name="cambiar_tema">Cambiar tema claro u oscuro</string>
     <string name="idioma_app">Idioma de la aplicación</string>
