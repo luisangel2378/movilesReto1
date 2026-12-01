@@ -100,14 +100,20 @@ class Ejercicio : AppCompatActivity() {
                 return@launch
             }
 
-            val estadoTexto = if (estaCompletado) "Completado" else "No completado"
+            val estadoTexto = if (estaCompletado) getString(R.string.completado) else getString(R.string.no_completado)
             tvWorkout.text = workout?.name ?: ""
             tvNombre.text = ejercicio.name
             tvDesc.text =
-                "${ejercicio.desc}\n\nTiempo estimado: ${ejercicio.time} seg.\nEstado: $estadoTexto"
+                getString(
+                    R.string.tiempo_estimado_seg_estado,
+                    ejercicio.desc,
+                    ejercicio.time,
+                    estadoTexto
+                )
 
             val appSes = application as AppSession
-            findViewById<TextView>(R.id.tvNivelCabecera)?.text = "nivel: ${appSes.usuActual?.lvl}"
+            findViewById<TextView>(R.id.tvNivelCabecera)?.text =
+                getString(R.string.nivel, appSes.usuActual?.lvl)
         }
     }
 

@@ -55,7 +55,7 @@ class Workouts : AppCompatActivity() {
         recycler.layoutManager = LinearLayoutManager(this)
 
         val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
-        if (appSes.usuActual!!.typeUser.equals("admin")) {
+        if (appSes.usuActual!!.typeUser == "admin") {
             annadir.visibility = View.VISIBLE
         }
         annadir.setOnClickListener {
@@ -120,7 +120,10 @@ class Workouts : AppCompatActivity() {
                     if (appSes.usuActual?.typeUser != "admin" && workoutSeleccionado.level > nivelUsuario) {
                         Toast.makeText(
                             this@Workouts,
-                            "Necesitas nivel ${workoutSeleccionado.level} para hacer este workout",
+                            getString(
+                                R.string.necesitas_nivel_para_hacer_este_workout,
+                                workoutSeleccionado.level
+                            ),
                             Toast.LENGTH_SHORT
                         ).show()
                     } else {
@@ -132,7 +135,7 @@ class Workouts : AppCompatActivity() {
                             if (appSes.usuActual?.typeUser != "admin" && ejerciciosDelWorkout.isEmpty()) {
                                 Toast.makeText(
                                     this@Workouts,
-                                    "Este workout está vacío y no tiene ejercicios disponibles",
+                                    getString(R.string.este_workout_est_vac_o_y_no_tiene_ejercicios_disponibles),
                                     Toast.LENGTH_SHORT
                                 ).show()
                             } else {
@@ -141,6 +144,7 @@ class Workouts : AppCompatActivity() {
                                     putExtra("Id cliente", idCliente)
                                 }
                                 startActivity(intent)
+                                finish()
                             }
                         }
                     }
@@ -158,7 +162,7 @@ class Workouts : AppCompatActivity() {
                             intent.setPackage("com.android.chrome")
                             try {
                                 startActivity(intent)
-                            } catch (e: Exception) {
+                            } catch (_: Exception) {
                                 Toast.makeText(
                                     this@Workouts,
                                     getString(R.string.no_hay_navegador_disponible),
@@ -180,9 +184,11 @@ class Workouts : AppCompatActivity() {
             intent = Intent(this, AnnadirWorkout::class.java)
             startActivity(intent)
         }
-            val filtroActual = etFiltrar.text.toString().trim()
-            if (filtroActual.isNotEmpty()) {
-                adapter.filtrarPorNivel(filtroActual)
-            }
+        val filtroActual = etFiltrar.text.toString().trim()
+        if (filtroActual.isNotEmpty()) {
+            adapter.filtrarPorNivel(filtroActual)
         }
     }
+
+}
+

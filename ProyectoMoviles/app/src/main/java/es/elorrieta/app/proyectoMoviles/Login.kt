@@ -91,16 +91,16 @@ class Login : AppCompatActivity() {
                     appSes.usuActual = cliente
                     // ------------------------------------------------
                     AppCompatDelegate.setDefaultNightMode(
-                        if (cliente.theme.equals("oscuro")) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+                        if (cliente.theme == "oscuro" ) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
                     )
-                    if (cliente.typeUser.equals("client")){
+                    if (cliente.typeUser == "client"){
                         val intent = Intent(this@Login, Workouts::class.java).apply {
                             putExtra("Id cliente", cliente.id)
                         }
                         startActivity(intent)
                         finish()
 
-                    }else if (cliente.typeUser.equals("admin")){
+                    }else if (cliente.typeUser == "admin"){
                         val intent = Intent(this@Login, Workouts::class.java).apply {
                             putExtra("Id cliente", cliente.id)
                         }
