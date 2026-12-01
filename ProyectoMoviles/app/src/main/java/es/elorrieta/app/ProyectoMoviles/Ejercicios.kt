@@ -1,6 +1,5 @@
 package es.elorrieta.app.ProyectoMoviles
 
-import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -32,7 +31,7 @@ class Ejercicios : AppCompatActivity() {
     private var idWorkout: Int = 0
     private var idCliente: Int = 0
 
-    @SuppressLint("SetTextI18n")
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -126,7 +125,7 @@ class Ejercicios : AppCompatActivity() {
                 if (::adapter.isInitialized) {
                     adapter.actualizarCompletados(todosLosIds)
                 }
-                findViewById<TextView>(R.id.tvNivelCabecera)?.text = "nivel: ${appSes.usuActual?.lvl}"
+                findViewById<TextView>(R.id.tvNivelCabecera)?.text = getString(R.string.nivel, appSes.usuActual?.lvl)
             }
         }
 
@@ -145,11 +144,13 @@ class Ejercicios : AppCompatActivity() {
                 if (::adapter.isInitialized) {
                     adapter.actualizarCompletados(emptySet())
                 }
-                findViewById<TextView>(R.id.tvNivelCabecera)?.text = "nivel: ${appSes.usuActual?.lvl}"
+                findViewById<TextView>(R.id.tvNivelCabecera)?.text = getString(R.string.nivel, appSes.usuActual?.lvl)
             }
         }
 
         findViewById<Button>(R.id.btnVolverEjercicios).setOnClickListener {
+            val intent = Intent(this, Workouts::class.java)
+            startActivity(intent)
             finish()
         }
     }
