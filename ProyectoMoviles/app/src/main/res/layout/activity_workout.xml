@@ -10,14 +10,9 @@
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentCabecera"
-<<<<<<< HEAD
         android:name="es.elorrieta.app.ProyectoMoviles.CabeceraFragment"
-=======
-        android:name="es.elorrieta.app.ProyectoMoviles.cabeceraFragment"
->>>>>>> parent of ca65708 (Merge pull request #55 from luisangel2378/Luis)
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        tools:layout="@layout/fragment_cabecera" />
+        android:layout_height="wrap_content" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
