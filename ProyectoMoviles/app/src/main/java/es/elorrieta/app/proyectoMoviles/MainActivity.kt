@@ -74,7 +74,8 @@ class MainActivity : AppCompatActivity() {
             Workout(name = "Fat Burning", level = 2, video = "https://www.youtube.com/watch?v=jP0by40KfjE"),
             Workout(name = "Strength Training", level = 3, video = "https://www.youtube.com/watch?v=jP0by40KfjE"),
             Workout(name = "Beginner Fitness", level = 0, video = null),
-            Workout(name = "Stretching", level = 1, video = "https://www.youtube.com/watch?v=jP0by40KfjE")
+            Workout(name = "Stretching", level = 1, video = "https://www.youtube.com/watch?v=jP0by40KfjE"),
+            Workout(name = "emptyTest", level = 0)
         )
 
             workoutIds = db.getWorkoutDao().insertWorkouts(workouts)
