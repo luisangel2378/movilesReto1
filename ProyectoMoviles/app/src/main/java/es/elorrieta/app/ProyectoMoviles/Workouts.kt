@@ -148,11 +148,10 @@ class Workouts : AppCompatActivity() {
                             }
                         }
                     }
-<<<<<<< HEAD
+
                     startActivity(intent)
                     finish()
-=======
->>>>>>> main
+
                 },
                 onClickVideo = { urlVideo ->
                     if (!urlVideo.isNullOrBlank()) {
