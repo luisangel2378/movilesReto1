@@ -9,7 +9,6 @@ import androidx.core.view.WindowInsetsCompat
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 
 class EditarWorkout : AppCompatActivity() {
-    private lateinit var db: RoomDB
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

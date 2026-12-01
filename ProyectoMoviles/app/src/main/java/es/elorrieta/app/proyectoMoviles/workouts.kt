@@ -24,7 +24,6 @@ import kotlinx.coroutines.withContext
 class Workouts : AppCompatActivity() {
 
     private lateinit var adapter: WorkoutsAdapter
-    private lateinit var db: RoomDB
     private lateinit var recycler: RecyclerView
     private lateinit var etFiltrar: EditText
     private var idCliente: Int = -1
@@ -38,14 +37,8 @@ class Workouts : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-
-        db = Room.databaseBuilder(
-            applicationContext,
-            RoomDB::class.java,
-            "GimnasioDB"
-        ).build()
-
         val appSes = application as AppSession
+        val db = appSes.db
         val extraCliente = intent.getIntExtra("Id cliente", -1)
         idCliente = if (extraCliente > 0) extraCliente else (appSes.usuActual?.id ?: 0)
         recycler = findViewById(R.id.recyclerWorkouts)
