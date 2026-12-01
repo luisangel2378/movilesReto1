@@ -149,9 +149,9 @@ class Ejercicios : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btnVolverEjercicios).setOnClickListener {
-            finish()
             val intent = Intent(this, Workouts::class.java)
             startActivity(intent)
+            finish()
         }
     }
 

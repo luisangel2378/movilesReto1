@@ -141,13 +141,9 @@ class Workouts : AppCompatActivity() {
                                     putExtra("Id cliente", idCliente)
                                 }
                                 startActivity(intent)
+                                finish()
                             }
                         }
-<<<<<<< HEAD
-                        startActivity(intent)
-                        finish()
-=======
->>>>>>> 6e57779958dbb2456d54864595d8770599b56ce9
                     }
                 },
                 onClickVideo = { urlVideo ->
@@ -185,7 +181,6 @@ class Workouts : AppCompatActivity() {
             adapter.filtrarPorNivel(filtroActual)
         }
     }
-<<<<<<< HEAD
+
 }
-=======
->>>>>>> 6e57779958dbb2456d54864595d8770599b56ce9
+
