@@ -80,11 +80,17 @@
     <string name="workouts">Workouts</string>
     <string name="mi_aplicaci_n">Mi aplicación</string>
     <string name="no_hay_navegador_disponible">No hay navegador disponible</string>
+
+    <string name="modificar">Modificar</string>
+
     <string name="el_formato_de_fecha_debe_ser_aaaa_mm_dd">El formato de fecha debe ser AAAA/MM/DD</string>
     <string name="solo_debe_introducir_letras">Solo debe introducir letras en nombre y apelldios</string>
     <string name="debe_ingresar_un_mail_v_lido">debe ingresar un mail válido</string>
     <string name="el_correo_ya_est_registrado">el correo ya está registrado</string>
     <string name="se_ha_actualizado_correctamente">se ha actualizado correctamente</string>
+
+
+
     <string name="completado">Completado</string>
     <string name="no_completado">No completado</string>
     <string name="tiempo_estimado_seg_estado">%1$s\n\nTiempo estimado: %2$d seg.\nEstado: %3$s</string>
@@ -92,4 +98,5 @@
     <string name="foto_jpg">foto_%1$d.jpg</string>
     <string name="este_workout_est_vac_o_y_no_tiene_ejercicios_disponibles">Este workout está vacío y no tiene ejercicios disponibles</string>
     <string name="necesitas_nivel_para_hacer_este_workout">Necesitas nivel %1$d para hacer este workout</string>
+
 </resources>
