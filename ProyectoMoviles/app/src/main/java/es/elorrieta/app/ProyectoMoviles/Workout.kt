@@ -23,5 +23,10 @@ class Workout : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+<<<<<<< HEAD
+=======
+
+        
+>>>>>>> parent of ca65708 (Merge pull request #55 from luisangel2378/Luis)
     }
 }
