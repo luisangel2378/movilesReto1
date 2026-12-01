@@ -182,7 +182,8 @@ class Perfil : AppCompatActivity() {
                 val ok = withContext(Dispatchers.IO) {
                     var ruta = usu.img
                     if (bmp != null) {
-                        val archivo = java.io.File(filesDir, "foto_${System.currentTimeMillis()}.jpg")
+                        val archivo = java.io.File(filesDir,
+                            getString(R.string.foto_jpg, System.currentTimeMillis()))
                         java.io.FileOutputStream(archivo).use {
                             bmp.compress(Bitmap.CompressFormat.JPEG, 90, it)
                         }
