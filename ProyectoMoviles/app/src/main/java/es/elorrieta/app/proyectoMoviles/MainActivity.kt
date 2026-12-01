@@ -291,7 +291,6 @@ class MainActivity : AppCompatActivity() {
                 time = 45, wID = workoutIds[9].toInt()
             )
         )
-
         db.getEjercicioDao().insertEjercicios(lstEjercicios)
     }
     private suspend fun insertarCliente(){

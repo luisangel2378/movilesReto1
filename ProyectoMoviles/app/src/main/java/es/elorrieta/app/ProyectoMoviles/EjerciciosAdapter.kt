@@ -63,4 +63,10 @@ class EjerciciosAdapter (
         idsCompletados = nuevosIds
         notifyDataSetChanged()
     }
+    @SuppressLint("NotifyDataSetChanged")
+    fun actualizarLista(nuevaLista: List<Ejercicio>){
+        listaCompleta = nuevaLista
+        listaFiltrada = nuevaLista
+        notifyDataSetChanged()
+    }
 }
