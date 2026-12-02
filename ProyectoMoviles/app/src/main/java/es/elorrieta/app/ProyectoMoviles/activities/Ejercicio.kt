@@ -111,27 +111,27 @@ class Ejercicio : AppCompatActivity() {
     }
 
     private fun completarEjercicio() {
-            lifecycleScope.launch {
-                withContext(Dispatchers.IO) {
+        lifecycleScope.launch {
+            withContext(Dispatchers.IO) {
 
-                    val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
-                    for ((id) in ejerciciosWorkout) {
-                        db.getEjercicioHechoDao().insertar(
-                            EjercicioHecho(clientId = idCliente, ejercicioID = id)
-                        )
-                        if (id == idEjercicio) break
-                    }
-
-                    val idsHechos = db.getEjercicioHechoDao().getIdsEjerciciosHechos(idCliente).toSet()
-                    if (ejerciciosWorkout.isNotEmpty() && ejerciciosWorkout.all { it.id in idsHechos }) {
-                        db.getWorkoutHechoDao().insertar(
-                            WorkoutHecho(clientId = idCliente, workoutId = idWorkout)
-                        )
-                    }
-                    actualizarNivelUsuario()
+                val ejerciciosWorkout = db.getEjercicioDao().getEjerciciosPorWorkout(idWorkout)
+                for ((id) in ejerciciosWorkout) {
+                    db.getEjercicioHechoDao().insertar(
+                        EjercicioHecho(clientId = idCliente, ejercicioID = id)
+                    )
+                    if (id == idEjercicio) break
                 }
-                cargarDetalle()
+
+                val idsHechos = db.getEjercicioHechoDao().getIdsEjerciciosHechos(idCliente).toSet()
+                if (ejerciciosWorkout.isNotEmpty() && ejerciciosWorkout.all { it.id in idsHechos }) {
+                    db.getWorkoutHechoDao().insertar(
+                        WorkoutHecho(clientId = idCliente, workoutId = idWorkout)
+                    )
+                }
+                actualizarNivelUsuario()
             }
+            cargarDetalle()
+        }
     }
 
     private fun desmarcarEjercicio() {
@@ -165,9 +165,9 @@ class Ejercicio : AppCompatActivity() {
         var nuevoNivel = nivelActual
 
         if(workoutCompletado){
-           if(workout.level == nivelActual){
+            if(workout.level == nivelActual){
                 nuevoNivel = nivelActual + 1
-           }
+            }
         }else {
             if (nivelActual > 0 && workout.level == nivelActual - 1) {
                 val todosWorkouts = db.getWorkoutDao().getAllOrdered()

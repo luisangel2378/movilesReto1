@@ -46,7 +46,7 @@ class Perfil : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        // Variables importantes
+
         val nom = findViewById<EditText>(R.id.etNomPerf)
         val ape = findViewById<EditText>(R.id.etApePerf)
         val emaa = findViewById<EditText>(R.id.etEmailPerf)
@@ -55,7 +55,6 @@ class Perfil : AppCompatActivity() {
         val birthdate = findViewById<EditText>(R.id.etdPerf)
         val swi = findViewById<Switch>(R.id.switch1)
         val perbtn = findViewById<ImageButton>(R.id.ivFotoPerfil)
-        // Fin de las variables importantes
 
         val appSes = application as AppSession
         nom.setText(appSes.usuActual?.firstName)
