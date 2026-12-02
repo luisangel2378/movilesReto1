@@ -33,18 +33,26 @@ class WorkoutsAdapter(
     override fun getItemCount(): Int = listaFiltrada.size
 
     @SuppressLint("NotifyDataSetChanged")
-    fun filtrarPorNivel(nivelTexto: String) {
-        listaFiltrada = if (nivelTexto.isBlank()) {
-            listaCompleta
-        } else {
-            val nivelBuscado = nivelTexto.toIntOrNull()
-            if (nivelBuscado != null) {
-                listaCompleta.filter { it.level == nivelBuscado }
-            } else {
-                emptyList()
-            }
+    fun filtrarPorNivel(nivelTexto: String) : Boolean{
+        if (nivelTexto.isBlank()) {
+            listaFiltrada = listaCompleta
+            notifyDataSetChanged()
+            return true
         }
-        notifyDataSetChanged()
+
+        val nivelBuscado = nivelTexto.toIntOrNull()
+        val resultados = if (nivelBuscado != null) {
+            listaCompleta.filter { it.level == nivelBuscado }
+        } else {
+            emptyList()
+        }
+        if (resultados.isEmpty()) {
+            return false
+        } else {
+            listaFiltrada = resultados
+            notifyDataSetChanged()
+            return true
+        }
     }
 
     class WorkoutViewHolder(view: View) : RecyclerView.ViewHolder(view) {

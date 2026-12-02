@@ -57,7 +57,14 @@ class Workouts : AppCompatActivity() {
         btnFiltrar.setOnClickListener {
             val filtro = etFiltrar.text.toString().trim()
             if (::adapter.isInitialized) {
-                adapter.filtrarPorNivel(filtro)
+                val hayResultados = adapter.filtrarPorNivel(filtro)
+                if(!hayResultados && filtro.isNotEmpty()){
+                    Toast.makeText(
+                        this@Workouts,
+                        getString(R.string.no_hay_workouts_disponibles),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
         }
 
