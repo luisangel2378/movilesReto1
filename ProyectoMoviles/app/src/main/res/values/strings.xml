@@ -29,7 +29,6 @@
     <string name="nivel_placeholder">Nivel: 1</string>
     <string name="filtrar_por_tipo_o_descripcion">Filtrar por tipo o descripción...</string>
     <string name="no_hay_ejercicios_disponibles">Error: No hay ejercicios disponibles para este workout</string>
-    <string name="completar_workout">Completar Workout</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hola fragmento negro</string>
     <string name="registrate">Registrate</string>
@@ -72,6 +71,8 @@
     <string name="a_adir">Añadir</string>
     <string name="editar">editar</string>
     <string name="nombre">Nombre</string>
+    <string name="simbolo_completado" translatable="false">✔</string>
+    <string name="simbolo_no_completado" translatable="false">✘</string>
     <string name="nivelFueraRangos">El nivel tiene que estar entre o y 3 (incluidos)</string>
     <string name="workoutAnadido">Workout añadido correctamente</string>
     <string name="workoutExistente">Este workout ya ha sido registrado</string>
