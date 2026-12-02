@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles
+package es.elorrieta.app.ProyectoMoviles.fragments
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -10,6 +10,13 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
+import es.elorrieta.app.ProyectoMoviles.activities.AnnadirWorkout
+import es.elorrieta.app.ProyectoMoviles.utilities.AppSession
+import es.elorrieta.app.ProyectoMoviles.activities.Ejercicio
+import es.elorrieta.app.ProyectoMoviles.activities.Ejercicios
+import es.elorrieta.app.ProyectoMoviles.activities.Perfil
+import es.elorrieta.app.ProyectoMoviles.R
+import es.elorrieta.app.ProyectoMoviles.activities.Workouts
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
