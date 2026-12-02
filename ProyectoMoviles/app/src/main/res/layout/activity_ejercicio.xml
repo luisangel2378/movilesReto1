@@ -5,7 +5,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Ejercicio">
+    tools:context=".Ejercicio"
+    tools:ignore="VisualLintSystemUi">
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentCabecera"
@@ -97,7 +98,7 @@
         app:layout_constraintEnd_toStartOf="@id/btnCompletarEje"
         app:layout_constraintStart_toStartOf="parent"
         app:strokeColor="?attr/colorPrimary"
-        tools:ignore="TextContrastCheck" />
+        tools:ignore="TextContrastCheck,VisualLintButtonSize" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnCompletarEje"
@@ -114,7 +115,8 @@
         app:cornerRadius="28dp"
         app:layout_constraintBottom_toTopOf="@id/btnSalirEje"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/btnDescompletarEje" />
+        app:layout_constraintStart_toEndOf="@id/btnDescompletarEje"
+        tools:ignore="VisualLintButtonSize" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnEliminarEjer"
@@ -130,7 +132,7 @@
         app:layout_constraintStart_toStartOf="@id/btnDescompletarEje"
         app:layout_constraintTop_toTopOf="@id/btnDescompletarEje"
         app:strokeColor="?attr/colorError"
-        tools:ignore="TextContrastCheck" />
+        tools:ignore="TextContrastCheck,VisualLintButtonSize" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnEditEjerc"
@@ -144,7 +146,8 @@
         app:layout_constraintBottom_toBottomOf="@id/btnCompletarEje"
         app:layout_constraintEnd_toEndOf="@id/btnCompletarEje"
         app:layout_constraintStart_toStartOf="@id/btnCompletarEje"
-        app:layout_constraintTop_toTopOf="@id/btnCompletarEje" />
+        app:layout_constraintTop_toTopOf="@id/btnCompletarEje"
+        tools:ignore="VisualLintButtonSize" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSalirEje"

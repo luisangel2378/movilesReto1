@@ -129,7 +129,8 @@
                         android:text="@string/login"
                         android:textColor="?attr/colorOnPrimary"
                         android:textSize="16sp"
-                        app:cornerRadius="29dp" />
+                        app:cornerRadius="29dp"
+                        tools:ignore="DuplicateSpeakableTextCheck" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

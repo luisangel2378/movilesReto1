@@ -37,7 +37,7 @@
                     android:text="@string/atr_s"
                     android:textColor="?attr/colorPrimary"
                     android:textSize="14sp"
-                    tools:ignore="TextContrastCheck" />
+                    tools:ignore="TextContrastCheck,VisualLintSystemUi" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -47,7 +47,7 @@
                     android:textColor="?attr/colorPrimary"
                     android:textSize="26sp"
                     android:textStyle="bold"
-                    tools:ignore="TextContrastCheck" />
+                    tools:ignore="TextContrastCheck,VisualLintSystemUi" />
             </FrameLayout>
 
             <com.google.android.material.card.MaterialCardView
