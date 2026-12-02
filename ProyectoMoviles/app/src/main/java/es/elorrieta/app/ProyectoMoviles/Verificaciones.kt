@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles.room
+package es.elorrieta.app.ProyectoMoviles
 
 import android.util.Patterns
 
