@@ -55,13 +55,12 @@ class EjerciciosAdapter (
             return true
         }
 
-        val resultados = listaCompleta.filter { ejercicio ->
-            ejercicio.type.contains(texto, ignoreCase = true) ||
-                    ejercicio.desc.contains(texto, ignoreCase = true)
+        val resultados = listaCompleta.filter {
+            it.name.contains(texto, ignoreCase = true) ||
+                    it.desc.contains(texto, ignoreCase = true)
         }
 
         return if (resultados.isEmpty()) {
-            // No vaciamos la lista para evitar mostrar la pantalla en blanco
             false
         } else {
             listaFiltrada = resultados

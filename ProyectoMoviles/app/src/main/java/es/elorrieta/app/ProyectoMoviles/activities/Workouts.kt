@@ -50,7 +50,7 @@ class Workouts : AppCompatActivity() {
         recycler.layoutManager = LinearLayoutManager(this)
 
         val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
-        if (appSes.usuActual!!.typeUser.equals("admin")) {
+        if (appSes.usuActual?.typeUser == "admin") {
             annadir.visibility = View.VISIBLE
         }
         annadir.setOnClickListener {
@@ -146,10 +146,6 @@ class Workouts : AppCompatActivity() {
                             }
                         }
                     }
-
-                    startActivity(intent)
-                    finish()
-
                 },
                 onClickVideo = { urlVideo ->
                     if (!urlVideo.isNullOrBlank()) {
@@ -171,19 +167,20 @@ class Workouts : AppCompatActivity() {
                 }
             )
             recycler.adapter = adapter
-        }
-        val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
-        val appSes = application as AppSession
-        if(appSes.usuActual!!.typeUser =="admin"){
-            annadir.visibility = View.VISIBLE
-        }
-        annadir.setOnClickListener {
-            intent = Intent(this, AnnadirWorkout::class.java)
-            startActivity(intent)
-        }
+
             val filtroActual = etFiltrar.text.toString().trim()
             if (filtroActual.isNotEmpty()) {
                 adapter.filtrarPorNivel(filtroActual)
             }
         }
+        val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
+        val appSes = application as AppSession
+        if (appSes.usuActual?.typeUser == "admin") {
+            annadir.visibility = View.VISIBLE
+        }
+        annadir.setOnClickListener {
+            val intent = Intent(this, AnnadirWorkout::class.java)
+            startActivity(intent)
+        }
     }
+}
