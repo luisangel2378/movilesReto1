@@ -7,11 +7,11 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "Ejercicio",
         foreignKeys = [
             ForeignKey(
-                entity = Workout::class,       // ← entidad padre
-                parentColumns = ["id"],        // ← PK del Workout
-                childColumns = ["wID"],        // ← FK en Ejercicio
+                entity = Workout::class,
+                parentColumns = ["id"],
+                childColumns = ["wID"],
                 onDelete = ForeignKey.CASCADE,
-                onUpdate = ForeignKey.CASCADE  // ← qué hacer si borras el Workout
+                onUpdate = ForeignKey.CASCADE
             )
         ]
     )

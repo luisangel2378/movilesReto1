@@ -15,11 +15,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.room.Room
 import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
 import es.elorrieta.app.ProyectoMoviles.room.entity.EjercicioHecho
 import es.elorrieta.app.ProyectoMoviles.room.entity.WorkoutHecho
-import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

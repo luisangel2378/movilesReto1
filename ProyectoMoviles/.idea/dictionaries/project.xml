@@ -8,6 +8,7 @@
       <w>Borrar</w>
       <w>Buscado</w>
       <w>Cliente</w>
+      <w>Clientes</w>
       <w>Completa</w>
       <w>Completado</w>
       <w>Completados</w>
@@ -41,6 +42,7 @@
       <w>Recordar</w>
       <w>Regist</w>
       <w>Registro</w>
+      <w>Relacion</w>
       <w>Salir</w>
       <w>Seleccionado</w>
       <w>Sigue</w>
@@ -48,6 +50,7 @@
       <w>Tiempo</w>
       <w>Titulo</w>
       <w>Usuario</w>
+      <w>Verificaciones</w>
       <w>Volver</w>
       <w>actualizar</w>
       <w>alguno</w>
@@ -57,8 +60,10 @@
       <w>apellidos</w>
       <w>archivo</w>
       <w>atras</w>
+      <w>borrar</w>
       <w>buscar</w>
       <w>cabecera</w>
+      <w>cadena</w>
       <w>cambiar</w>
       <w>cargar</w>
       <w>cliente</w>
