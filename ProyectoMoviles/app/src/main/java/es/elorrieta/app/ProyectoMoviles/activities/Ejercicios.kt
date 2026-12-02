@@ -103,9 +103,28 @@ class Ejercicios : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btnEditarWorkout).setOnClickListener {
-            val intent = Intent(this, EditarWorkout::class.java)
-            startActivity(intent)
-            finish()
+
+            lifecycleScope.launch {
+
+                val resultado = withContext(Dispatchers.IO) {
+                    db.getWorkoutDao().editarWorkout(idWorkout)
+                }
+                if (resultado != null) {
+                    val intent = Intent(this@Ejercicios, AnnadirWorkout::class.java)
+                    intent.putExtra("name", resultado.name)
+                    intent.putExtra("level", resultado.level)
+                    intent.putExtra("video", resultado.video)
+
+                    intent.putExtra("id", idWorkout)
+                    intent.putExtra("accion", "update")
+
+                    startActivity(intent)
+                    finish()
+                }
+
+            }
+
+
         }
         findViewById<Button>(R.id.btnAnnadirEjercicio).setOnClickListener {
 

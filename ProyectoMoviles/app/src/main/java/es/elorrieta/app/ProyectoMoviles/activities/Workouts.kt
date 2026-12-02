@@ -40,6 +40,7 @@ class Workouts : AppCompatActivity() {
             insets
         }
         val appSes = application as AppSession
+        val db = appSes.db
         val extraCliente = intent.getIntExtra("Id cliente", -1)
         idCliente = if (extraCliente > 0) extraCliente else (appSes.usuActual?.id ?: 0)
         recycler = findViewById(R.id.recyclerWorkouts)
@@ -49,25 +50,19 @@ class Workouts : AppCompatActivity() {
         recycler.layoutManager = LinearLayoutManager(this)
 
         val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
-        if (appSes.usuActual?.typeUser == "admin") {
+        if (appSes.usuActual!!.typeUser == "admin") {
             annadir.visibility = View.VISIBLE
         }
         annadir.setOnClickListener {
             val intent = Intent(this, AnnadirWorkout::class.java)
+            intent.putExtra("accion", "insert")
             startActivity(intent)
         }
 
         btnFiltrar.setOnClickListener {
             val filtro = etFiltrar.text.toString().trim()
             if (::adapter.isInitialized) {
-                val hayResultados = adapter.filtrarPorNivel(filtro)
-                if (!hayResultados && filtro.isNotEmpty()) {
-                    Toast.makeText(
-                        this@Workouts,
-                        getString(R.string.no_hay_workouts_disponibles),
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
+                adapter.filtrarPorNivel(filtro)
             }
         }
 
@@ -119,7 +114,6 @@ class Workouts : AppCompatActivity() {
                     val nivelUsuario = appSes.usuActual?.lvl ?: 0
 
                     if (appSes.usuActual?.typeUser != "admin" && workoutSeleccionado.level > nivelUsuario) {
-                        // Solo muestra el error y no recarga ni abre nada
                         Toast.makeText(
                             this@Workouts,
                             getString(
@@ -146,9 +140,14 @@ class Workouts : AppCompatActivity() {
                                     putExtra("Id cliente", idCliente)
                                 }
                                 startActivity(intent)
+                                finish()
                             }
                         }
                     }
+
+                    startActivity(intent)
+                    finish()
+
                 },
                 onClickVideo = { urlVideo ->
                     if (!urlVideo.isNullOrBlank()) {
@@ -170,11 +169,22 @@ class Workouts : AppCompatActivity() {
                 }
             )
             recycler.adapter = adapter
-
-            val filtroActual = etFiltrar.text.toString().trim()
-            if (filtroActual.isNotEmpty()) {
-                adapter.filtrarPorNivel(filtroActual)
-            }
+        }
+        val annadir = findViewById<Button>(R.id.btnAnnadirWorkouts)
+        val appSes = application as AppSession
+        if(appSes.usuActual!!.typeUser =="admin"){
+            annadir.visibility = View.VISIBLE
+        }
+        annadir.setOnClickListener {
+            intent = Intent(this, AnnadirWorkout::class.java)
+            intent.putExtra("accion", "insert")
+            startActivity(intent)
+        }
+        val filtroActual = etFiltrar.text.toString().trim()
+        if (filtroActual.isNotEmpty()) {
+            adapter.filtrarPorNivel(filtroActual)
         }
     }
+
 }
+
