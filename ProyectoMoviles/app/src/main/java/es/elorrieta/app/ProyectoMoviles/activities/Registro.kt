@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles
+package es.elorrieta.app.ProyectoMoviles.activities
 
 import android.Manifest
 import android.content.Intent
@@ -17,9 +17,14 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import es.elorrieta.app.ProyectoMoviles.R
+import es.elorrieta.app.ProyectoMoviles.utilities.AppSession
+import es.elorrieta.app.ProyectoMoviles.utilities.Verificaciones
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
 
 class Registro : AppCompatActivity() {
 
@@ -133,8 +138,8 @@ class Registro : AppCompatActivity() {
                     withContext(Dispatchers.IO) {
                         var rutaImagen = ""
                         if (fotoBitmap != null) {
-                            val archivo = java.io.File(filesDir, getString(R.string.foto_jpg, System.currentTimeMillis()))
-                            java.io.FileOutputStream(archivo).use {
+                            val archivo = File(filesDir, getString(R.string.foto_jpg, System.currentTimeMillis()))
+                            FileOutputStream(archivo).use {
                                 fotoBitmap!!.compress(Bitmap.CompressFormat.JPEG, 90, it)
                             }
                             rutaImagen = archivo.absolutePath

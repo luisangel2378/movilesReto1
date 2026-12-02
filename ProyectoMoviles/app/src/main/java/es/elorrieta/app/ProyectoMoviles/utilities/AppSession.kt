@@ -1,7 +1,8 @@
-package es.elorrieta.app.ProyectoMoviles
+package es.elorrieta.app.ProyectoMoviles.utilities
 
 import android.app.Application
 import androidx.room.Room
+import es.elorrieta.app.ProyectoMoviles.R
 import es.elorrieta.app.ProyectoMoviles.room.entity.Client
 import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 
