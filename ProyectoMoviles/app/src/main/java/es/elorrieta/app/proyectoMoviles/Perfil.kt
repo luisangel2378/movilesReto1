@@ -26,10 +26,7 @@ import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import androidx.room.Room
 import es.elorrieta.app.ProyectoMoviles.room.Verificaciones
-import es.elorrieta.app.ProyectoMoviles.room.dao.ClienteDao
-import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -67,7 +64,6 @@ class Perfil : AppCompatActivity() {
         } else {
             perbtn.setImageResource(R.drawable.perfil)
         }
-
         val opciones = listOf(getString(R.string.castellano), getString(R.string.english), getString(R.string.euskera))
         val codigosIdioma = listOf("es","en","eu")
 
@@ -97,12 +93,10 @@ class Perfil : AppCompatActivity() {
 
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
-
         findViewById<Button>(R.id.btnAtrasPerf).setOnClickListener {
             finish()
         }
         var imageBitmap: Bitmap? = null
-
         val cameraLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ){result ->
@@ -119,7 +113,7 @@ class Perfil : AppCompatActivity() {
                 val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
                 try {
                     cameraLauncher.launch(intent)
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
                 }
             } else {
@@ -127,7 +121,6 @@ class Perfil : AppCompatActivity() {
                     getString(R.string.no_tienes_permisos_de_camara), Toast.LENGTH_SHORT).show()
             }
         }
-
         findViewById<ImageButton>(R.id.ivFotoPerfil).setOnClickListener {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
                 == PackageManager.PERMISSION_GRANTED) {
@@ -135,7 +128,7 @@ class Perfil : AppCompatActivity() {
                 val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
                 try {
                     cameraLauncher.launch(intent)
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
                 }
             } else {

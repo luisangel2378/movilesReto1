@@ -2,11 +2,8 @@ package es.elorrieta.app.ProyectoMoviles.room.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import androidx.room.Update
 import es.elorrieta.app.ProyectoMoviles.room.entity.Client
-import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
 
 @Dao
 interface ClienteDao {
@@ -21,20 +18,11 @@ interface ClienteDao {
     @Query("insert into Client (firstName, lastName, birth, mail, pass, img, typeUser, theme, idiom, lvl) values (:firstName, :lastName, :birth, :mail, :pass, :img, :typeUser, :theme, :idiom, :lvl)")
     fun register(firstName: String, lastName: String, birth: String, mail: String, pass: String, img: String, typeUser: String, theme: String, idiom: String, lvl: Int)
 
-    @Update
-    fun updateCliente(cliente: Client)
-
     @Insert
     suspend fun insertClientes(lstCliente: List<Client>)
 
     @Query("SELECT COUNT(*) FROM Client")
     suspend fun getClientCount(): Int
-
-    @Query("UPDATE Client SET theme = :theme, idiom = :idiom WHERE id = :id")
-    suspend fun updateThemeIdiom(id: Int, theme: String, idiom: String)
-
-    @Query("UPDATE Client SET theme = :theme WHERE id = :id")
-    suspend fun updateTheme(id: Int, theme: String)
 
     @Query("UPDATE Client SET idiom = :idiom WHERE id = :id")
     suspend fun updateIdiom(id: Int, idiom: String)

@@ -13,9 +13,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import androidx.room.Room
 import es.elorrieta.app.ProyectoMoviles.room.entity.Client
-import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -70,7 +68,7 @@ class Login : AppCompatActivity() {
                 }
 
                 if (cliente != null) {
-                    val prefs = getSharedPreferences("SesionUsuario", MODE_PRIVATE)
+                    val prefs = getSharedPreferences("SessionUsuario", MODE_PRIVATE)
                     prefs.edit().putString("email", email).apply()
 
                     if (cbRecordar.isChecked) {
