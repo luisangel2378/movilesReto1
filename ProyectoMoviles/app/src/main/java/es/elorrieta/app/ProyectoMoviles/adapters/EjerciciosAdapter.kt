@@ -48,17 +48,25 @@ class EjerciciosAdapter (
     override fun getItemCount(): Int = listaFiltrada.size
 
     @SuppressLint("NotifyDataSetChanged")
-    fun filtrar(texto: String){
-        listaFiltrada = if (texto.isBlank()){
-            listaCompleta
-        }else{
-            listaCompleta.filter {
-                it.desc.contains(texto, ignoreCase = true) ||
-                        it.name.contains(texto, ignoreCase = true)
-            }
+    fun filtrar(texto: String): Boolean {
+        if (texto.isBlank()) {
+            listaFiltrada = listaCompleta
+            notifyDataSetChanged()
+            return true
         }
 
-        notifyDataSetChanged()
+        val resultados = listaCompleta.filter {
+            it.name.contains(texto, ignoreCase = true) ||
+                    it.desc.contains(texto, ignoreCase = true)
+        }
+
+        return if (resultados.isEmpty()) {
+            false
+        } else {
+            listaFiltrada = resultados
+            notifyDataSetChanged()
+            true
+        }
     }
 
     @SuppressLint("NotifyDataSetChanged")

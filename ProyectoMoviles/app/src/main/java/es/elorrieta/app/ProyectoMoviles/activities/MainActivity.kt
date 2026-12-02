@@ -79,7 +79,7 @@ class MainActivity : AppCompatActivity() {
             Workout(name = "emptyTest", level = 0)
         )
 
-            workoutIds = db.getWorkoutDao().insertWorkouts(workouts)
+        workoutIds = db.getWorkoutDao().insertWorkouts(workouts)
 
     }
     private suspend fun insertarEjercicios() {
@@ -362,5 +362,3 @@ class MainActivity : AppCompatActivity() {
 
     }
 }
-
-
