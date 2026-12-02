@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
@@ -80,7 +79,7 @@ class MainActivity : AppCompatActivity() {
             Workout(name = "emptyTest", level = 0)
         )
 
-            workoutIds = db.getWorkoutDao().insertWorkouts(workouts)
+        workoutIds = db.getWorkoutDao().insertWorkouts(workouts)
 
     }
     private suspend fun insertarEjercicios() {
@@ -363,5 +362,3 @@ class MainActivity : AppCompatActivity() {
 
     }
 }
-
-

@@ -56,7 +56,6 @@ class Perfil : AppCompatActivity() {
         val swi = findViewById<Switch>(R.id.switch1)
         val perbtn = findViewById<ImageButton>(R.id.ivFotoPerfil)
 
-
         val appSes = application as AppSession
         nom.setText(appSes.usuActual?.firstName)
         ape.setText(appSes.usuActual?.lastName)

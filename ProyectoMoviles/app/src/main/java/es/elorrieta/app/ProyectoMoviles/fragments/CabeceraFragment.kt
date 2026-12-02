@@ -18,11 +18,11 @@ import es.elorrieta.app.ProyectoMoviles.activities.Perfil
 import es.elorrieta.app.ProyectoMoviles.R
 import es.elorrieta.app.ProyectoMoviles.activities.Workouts
 
+
 private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
 
 class CabeceraFragment : Fragment() {
-    // TODO: Rename and change types of parameters
     private var param1: String? = null
     private var param2: String? = null
 
@@ -84,5 +84,12 @@ class CabeceraFragment : Fragment() {
         super.onResume()
         val appSes = requireActivity().application as AppSession
         view?.findViewById<TextView>(R.id.tvNivelCabecera)?.text = "nivel: ${appSes.usuActual?.lvl}"
+        val perbtn = view?.findViewById<ImageButton>(R.id.btnPerfil)
+        val bitmap = BitmapFactory.decodeFile(appSes.usuActual?.img)
+        if (bitmap != null) {
+            perbtn?.setImageBitmap(bitmap)
+        } else {
+            perbtn?.setImageResource(R.drawable.perfil)
+        }
     }
 }

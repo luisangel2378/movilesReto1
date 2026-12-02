@@ -72,7 +72,7 @@ class Registro : AppCompatActivity() {
                 val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
                 try {
                     cameraLauncher.launch(intent)
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
                 }
             } else {
@@ -88,7 +88,7 @@ class Registro : AppCompatActivity() {
                 val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
                 try {
                     cameraLauncher.launch(intent)
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     Toast.makeText(this, getString(R.string.no_tienes_c_mara), Toast.LENGTH_SHORT).show()
                 }
             } else {
@@ -164,9 +164,4 @@ class Registro : AppCompatActivity() {
             }
         }
     }
-    private fun existeCamara(): Boolean {
-        return packageManager
-            .hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
-    }
-
 }
