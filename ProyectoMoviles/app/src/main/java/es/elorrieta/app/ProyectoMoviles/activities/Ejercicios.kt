@@ -162,7 +162,7 @@ class Ejercicios : AppCompatActivity() {
                 if (::adapter.isInitialized) {
                     adapter.actualizarCompletados(todosLosIds)
                 }
-                findViewById<TextView>(R.id.tvNivelCabecera)?.text = "nivel: ${appSes.usuActual?.lvl}"
+                findViewById<TextView>(R.id.tvNivelCabecera)?.text = getString(R.string.nivel, appSes.usuActual?.lvl)
             }
         }
 
@@ -180,7 +180,7 @@ class Ejercicios : AppCompatActivity() {
                 if (::adapter.isInitialized) {
                     adapter.actualizarCompletados(emptySet())
                 }
-                findViewById<TextView>(R.id.tvNivelCabecera)?.text = "nivel: ${appSes.usuActual?.lvl}"
+                findViewById<TextView>(R.id.tvNivelCabecera)?.text = getString(R.string.nivel, appSes.usuActual?.lvl)
             }
         }
 
