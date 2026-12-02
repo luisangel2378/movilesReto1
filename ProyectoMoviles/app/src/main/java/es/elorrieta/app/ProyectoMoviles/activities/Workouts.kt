@@ -55,6 +55,7 @@ class Workouts : AppCompatActivity() {
         }
         annadir.setOnClickListener {
             val intent = Intent(this, AnnadirWorkout::class.java)
+            intent.putExtra("accion", "insert")
             startActivity(intent)
         }
 
@@ -176,6 +177,7 @@ class Workouts : AppCompatActivity() {
         }
         annadir.setOnClickListener {
             intent = Intent(this, AnnadirWorkout::class.java)
+            intent.putExtra("accion", "insert")
             startActivity(intent)
         }
         val filtroActual = etFiltrar.text.toString().trim()
