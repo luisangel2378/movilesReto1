@@ -3,8 +3,7 @@
     <color name="fondo_claro">#F5F5F5</color>
     <color name="texto_claro">#121212</color>
     <color name="primario_claro">#6200EE</color>
-    <color name="tarjeta_claro">#FFFFFF</color>
-
+    <color name="tarjeta_claro">#F8F3FD</color>
     <color name="fondo_oscuro">#121212</color>
     <color name="texto_oscuro">#E0E0E0</color>
     <color name="primario_oscuro">#BB86FC</color>
