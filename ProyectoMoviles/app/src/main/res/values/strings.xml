@@ -103,5 +103,6 @@
     <string name="estas_seguro_de_querer_eliminar_el_workout">Estas seguro de querer eliminar el workout?</string>
     <string name="confirmar">Confirmar</string>
     <string name="cancelar">Cancelar</string>
+    <string name="guardar">Guardar</string>
 
 </resources>

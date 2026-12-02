@@ -14,7 +14,8 @@ interface WorkoutDao {
     @Query("select * from Workout order by level")
     fun getAllOrdered () : List<Workout>
 
-
+    @Query("SELECT name, level, video FROM Workout where id = :id")
+    fun editarWorkout(id: Int): Triple<String, Int, String>
     @Query("select * from Workout where id= :id ")
     fun selectWorkout (id: Int) : List<Workout>
 
