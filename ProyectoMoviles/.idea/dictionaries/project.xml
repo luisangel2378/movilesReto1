@@ -29,10 +29,12 @@
       <w>Guardado</w>
       <w>Hechos</w>
       <w>Idioma</w>
+      <w>Idiomas</w>
       <w>Inicial</w>
       <w>Marcar</w>
       <w>Moviles</w>
       <w>Nombre</w>
+      <w>Pantalla</w>
       <w>Perfil</w>
       <w>Porcentajes</w>
       <w>Proyecto</w>
@@ -46,6 +48,7 @@
       <w>Tiempo</w>
       <w>Titulo</w>
       <w>Usuario</w>
+      <w>Volver</w>
       <w>actualizar</w>
       <w>alguno</w>
       <w>annadir</w>
@@ -53,6 +56,8 @@
       <w>apellido</w>
       <w>apellidos</w>
       <w>archivo</w>
+      <w>atras</w>
+      <w>buscar</w>
       <w>cabecera</w>
       <w>cambiar</w>
       <w>cargar</w>
@@ -70,7 +75,9 @@
       <w>cuenta</w>
       <w>datos</w>
       <w>descompletar</w>
+      <w>descripcion</w>
       <w>desmarcar</w>
+      <w>disponibles</w>
       <w>editar</w>
       <w>ejercicio</w>
       <w>ejercicios</w>
@@ -111,6 +118,8 @@
       <w>simbolo</w>
       <w>tarjeta</w>
       <w>texto</w>
+      <w>tipo</w>
+      <w>udpgothic</w>
       <w>usuario</w>
       <w>verif</w>
     </words>

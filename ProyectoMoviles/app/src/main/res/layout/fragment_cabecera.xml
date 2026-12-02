@@ -35,7 +35,7 @@
         android:textColor="?attr/colorOnPrimary"
         android:textSize="20sp"
         android:textStyle="bold"
-        tools:ignore="TextContrastCheck"
+        tools:ignore="TextContrastCheck,VisualLintSystemUi"
         tools:text="Pantalla actual" />
 
     <com.google.android.material.card.MaterialCardView
@@ -57,7 +57,7 @@
             android:textColor="?attr/colorPrimary"
             android:textSize="14sp"
             android:textStyle="bold"
-            tools:ignore="TextContrastCheck"
+            tools:ignore="TextContrastCheck,VisualLintSystemUi"
             tools:text="nivel: 1" />
     </com.google.android.material.card.MaterialCardView>
 
