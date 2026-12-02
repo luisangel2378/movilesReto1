@@ -6,11 +6,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".Ejercicios">
+    tools:context=".activities.Ejercicios">
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentCabecera"
-        android:name="es.elorrieta.app.ProyectoMoviles.cabeceraFragment"
+        android:name="es.elorrieta.app.ProyectoMoviles.fragments.cabeceraFragment"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         tools:layout="@layout/fragment_cabecera" />
