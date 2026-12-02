@@ -29,7 +29,6 @@
     <string name="nivel_placeholder">Nivel: 1</string>
     <string name="filtrar_por_tipo_o_descripcion">Filtrar por tipo o descripción...</string>
     <string name="no_hay_ejercicios_disponibles">Error: No hay ejercicios disponibles para este workout</string>
-    <string name="completar_workout">Completar Workout</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hola fragmento negro</string>
     <string name="registrate">Registrate</string>
@@ -72,6 +71,8 @@
     <string name="a_adir">Añadir</string>
     <string name="editar">editar</string>
     <string name="nombre">Nombre</string>
+    <string name="simbolo_completado" translatable="false">✔</string>
+    <string name="simbolo_no_completado" translatable="false">✘</string>
     <string name="nivelFueraRangos">El nivel tiene que estar entre o y 3 (incluidos)</string>
     <string name="workoutAnadido">Workout añadido correctamente</string>
     <string name="workoutExistente">Este workout ya ha sido registrado</string>
@@ -80,17 +81,18 @@
     <string name="workouts">Workouts</string>
     <string name="mi_aplicaci_n">Mi aplicación</string>
     <string name="no_hay_navegador_disponible">No hay navegador disponible</string>
-
     <string name="modificar">Modificar</string>
-
+    <string name="buscar">Buscar</string>
     <string name="el_formato_de_fecha_debe_ser_aaaa_mm_dd">El formato de fecha debe ser AAAA/MM/DD</string>
     <string name="solo_debe_introducir_letras">Solo debe introducir letras en nombre y apelldios</string>
     <string name="debe_ingresar_un_mail_v_lido">debe ingresar un mail válido</string>
     <string name="el_correo_ya_est_registrado">el correo ya está registrado</string>
     <string name="se_ha_actualizado_correctamente">se ha actualizado correctamente</string>
-
-
-
+    <string name="video">Vídeo</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+    <string name="foto_perfil">Cambiar foto de perfil</string>
+    <string name="cambiar_tema">Cambiar tema claro u oscuro</string>
+    <string name="idioma_app">Idioma de la aplicación</string>
     <string name="completado">Completado</string>
     <string name="no_completado">No completado</string>
     <string name="tiempo_estimado_seg_estado">%1$s\n\nTiempo estimado: %2$d seg.\nEstado: %3$s</string>
@@ -98,5 +100,8 @@
     <string name="foto_jpg">foto_%1$d.jpg</string>
     <string name="este_workout_est_vac_o_y_no_tiene_ejercicios_disponibles">Este workout está vacío y no tiene ejercicios disponibles</string>
     <string name="necesitas_nivel_para_hacer_este_workout">Necesitas nivel %1$d para hacer este workout</string>
+    <string name="estas_seguro_de_querer_eliminar_el_workout">Estas seguro de querer eliminar el workout?</string>
+    <string name="confirmar">Confirmar</string>
+    <string name="cancelar">Cancelar</string>
 
 </resources>

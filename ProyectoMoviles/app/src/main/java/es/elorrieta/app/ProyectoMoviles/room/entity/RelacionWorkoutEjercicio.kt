@@ -3,7 +3,7 @@ package es.elorrieta.app.ProyectoMoviles.room.entity
 import androidx.room.Embedded
 import androidx.room.Relation
 
-data class relacionWorkoutEjercicio(
+data class RelacionWorkoutEjercicio(
 
     @Embedded
     val workout: Workout,

@@ -64,11 +64,9 @@ class WorkoutsAdapter(
             txtNombre.text = workout.name
             txtNivel.text = workout.level.toString()
 
-            // Porcentaje y estado de completado
             txtPorcentaje.text = "$porcentaje%"
-            txtCompletado.text = if (porcentaje == 100) "✔" else "✘"
+            txtCompletado.text = if (porcentaje == 100) itemView.context.getString(R.string.simbolo_completado) else itemView.context.getString(R.string.simbolo_no_completado)
 
-            // Si tiene vídeo asociado mostramos el botón; si no, lo ocultamos
             if (!workout.video.isNullOrBlank()) {
                 btnVideo.visibility = View.VISIBLE
                 btnVideo.setOnClickListener {
@@ -78,7 +76,6 @@ class WorkoutsAdapter(
                 btnVideo.visibility = View.INVISIBLE
             }
 
-            // Al pulsar la fila entramos a los ejercicios del workout
             itemView.setOnClickListener {
                 onClickWorkout(workout)
             }
