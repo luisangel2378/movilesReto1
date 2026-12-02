@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles
+package es.elorrieta.app.ProyectoMoviles.activities
 
 import android.os.Bundle
 import android.widget.EditText
@@ -6,7 +6,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
+import es.elorrieta.app.ProyectoMoviles.R
 
 class EditarWorkout : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

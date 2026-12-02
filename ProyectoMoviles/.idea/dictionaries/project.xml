@@ -3,8 +3,10 @@
     <words>
       <w>Activo</w>
       <w>Actu</w>
+      <w>Anadido</w>
       <w>Apellidos</w>
       <w>Atras</w>
+      <w>Añadir</w>
       <w>Borrar</w>
       <w>Buscado</w>
       <w>Cliente</w>
@@ -23,15 +25,20 @@
       <w>Ejercicios</w>
       <w>Elegido</w>
       <w>Eliminar</w>
+      <w>Existente</w>
       <w>Fecha</w>
       <w>Filtrada</w>
       <w>Filtrar</w>
+      <w>Fuera</w>
       <w>GimnasioDB</w>
       <w>Guardado</w>
       <w>Hechos</w>
+      <w>Histórico</w>
       <w>Idioma</w>
       <w>Idiomas</w>
+      <w>Ingles</w>
       <w>Inicial</w>
+      <w>Iniciar</w>
       <w>Marcar</w>
       <w>Moviles</w>
       <w>Nombre</w>
@@ -39,6 +46,7 @@
       <w>Perfil</w>
       <w>Porcentajes</w>
       <w>Proyecto</w>
+      <w>Rangos</w>
       <w>Recordar</w>
       <w>Regist</w>
       <w>Registro</w>
@@ -52,19 +60,25 @@
       <w>Usuario</w>
       <w>Verificaciones</w>
       <w>Volver</w>
+      <w>actualizado</w>
       <w>actualizar</w>
       <w>alguno</w>
       <w>annadir</w>
       <w>anteriores</w>
+      <w>apelldios</w>
       <w>apellido</w>
       <w>apellidos</w>
+      <w>aplicaci</w>
+      <w>aplicación</w>
       <w>archivo</w>
       <w>atras</w>
+      <w>añadido</w>
       <w>borrar</w>
       <w>buscar</w>
       <w>cabecera</w>
       <w>cadena</w>
       <w>cambiar</w>
+      <w>cancelar</w>
       <w>cargar</w>
       <w>cliente</w>
       <w>codigo</w>
@@ -75,6 +89,8 @@
       <w>comprobar</w>
       <w>confirmar</w>
       <w>contrase</w>
+      <w>contrasena</w>
+      <w>correctamente</w>
       <w>correo</w>
       <w>crear</w>
       <w>cuenta</w>
@@ -82,7 +98,10 @@
       <w>descompletar</w>
       <w>descripcion</w>
       <w>desmarcar</w>
+      <w>detalle</w>
+      <w>disponible</w>
       <w>disponibles</w>
+      <w>dont</w>
       <w>editar</w>
       <w>ejercicio</w>
       <w>ejercicios</w>
@@ -90,43 +109,74 @@
       <w>elorrieta</w>
       <w>emaa</w>
       <w>empezar</w>
+      <w>estar</w>
+      <w>estas</w>
       <w>este</w>
+      <w>estimado</w>
       <w>están</w>
+      <w>euskera</w>
       <w>existe</w>
       <w>fecha</w>
       <w>filtrar</w>
       <w>filtro</w>
       <w>fondo</w>
+      <w>formato</w>
       <w>foto</w>
+      <w>fragmento</w>
+      <w>gimnasiodb</w>
       <w>hecho</w>
       <w>hechos</w>
       <w>idioma</w>
       <w>importantes</w>
+      <w>incluidos</w>
+      <w>incorrectos</w>
+      <w>ingresar</w>
       <w>insertar</w>
+      <w>introducir</w>
+      <w>letras</w>
       <w>lista</w>
       <w>mapa</w>
+      <w>marcador</w>
+      <w>modificar</w>
+      <w>navegador</w>
+      <w>necesitas</w>
       <w>nivel</w>
       <w>nombre</w>
       <w>nueva</w>
+      <w>opcional</w>
       <w>opciones</w>
       <w>passcon</w>
       <w>perbtn</w>
       <w>perfil</w>
+      <w>permisos</w>
       <w>porcentaje</w>
       <w>porcentajes</w>
       <w>posicion</w>
       <w>primario</w>
+      <w>querer</w>
       <w>recordar</w>
+      <w>registrado</w>
       <w>registrarse</w>
       <w>registrate</w>
+      <w>registro</w>
+      <w>rellena</w>
       <w>salir</w>
+      <w>segs</w>
+      <w>seguro</w>
+      <w>sesión</w>
+      <w>sido</w>
       <w>simbolo</w>
       <w>tarjeta</w>
       <w>texto</w>
+      <w>tiempo</w>
+      <w>tiene</w>
+      <w>tienes</w>
       <w>tipo</w>
       <w>udpgothic</w>
       <w>usuario</w>
+      <w>vacío</w>
       <w>verif</w>
+      <w>válido</w>
     </words>
   </dictionary>
 </component>

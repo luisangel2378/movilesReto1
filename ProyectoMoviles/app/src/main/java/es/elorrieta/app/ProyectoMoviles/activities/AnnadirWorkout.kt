@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles
+package es.elorrieta.app.ProyectoMoviles.activities
 
 import android.os.Bundle
 import android.widget.Button
@@ -9,6 +9,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import es.elorrieta.app.ProyectoMoviles.R
+import es.elorrieta.app.ProyectoMoviles.utilities.AppSession
 import kotlinx.coroutines.launch
 
 class AnnadirWorkout : AppCompatActivity() {

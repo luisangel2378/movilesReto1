@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles
+package es.elorrieta.app.ProyectoMoviles.activities
 
 import android.Manifest
 import android.graphics.Bitmap
@@ -26,10 +26,14 @@ import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import es.elorrieta.app.ProyectoMoviles.room.Verificaciones
+import es.elorrieta.app.ProyectoMoviles.R
+import es.elorrieta.app.ProyectoMoviles.utilities.AppSession
+import es.elorrieta.app.ProyectoMoviles.utilities.Verificaciones
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
 
 class Perfil : AppCompatActivity() {
     @SuppressLint("UseSwitchCompatOrMaterialCode", "UseKtx")
@@ -64,7 +68,8 @@ class Perfil : AppCompatActivity() {
         } else {
             perbtn.setImageResource(R.drawable.perfil)
         }
-        val opciones = listOf(getString(R.string.castellano), getString(R.string.english), getString(R.string.euskera))
+        val opciones = listOf(getString(R.string.castellano), getString(R.string.english), getString(
+            R.string.euskera))
         val codigosIdioma = listOf("es","en","eu")
 
         val adapter = ArrayAdapter(
@@ -172,8 +177,9 @@ class Perfil : AppCompatActivity() {
                 val ok = withContext(Dispatchers.IO) {
                     var ruta = usu.img
                     if (bmp != null) {
-                        val archivo = java.io.File(filesDir, "foto_${System.currentTimeMillis()}.jpg")
-                        java.io.FileOutputStream(archivo).use {
+                        val archivo = File(filesDir,
+                            getString(R.string.foto_jpg, System.currentTimeMillis()))
+                        FileOutputStream(archivo).use {
                             bmp.compress(Bitmap.CompressFormat.JPEG, 90, it)
                         }
                         ruta = archivo.absolutePath

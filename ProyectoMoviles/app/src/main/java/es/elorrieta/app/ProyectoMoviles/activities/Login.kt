@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles
+package es.elorrieta.app.ProyectoMoviles.activities
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -13,7 +13,9 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import es.elorrieta.app.ProyectoMoviles.R
 import es.elorrieta.app.ProyectoMoviles.room.entity.Client
+import es.elorrieta.app.ProyectoMoviles.utilities.AppSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

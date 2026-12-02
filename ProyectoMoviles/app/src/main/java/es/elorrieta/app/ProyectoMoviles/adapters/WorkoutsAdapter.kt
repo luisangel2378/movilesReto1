@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles
+package es.elorrieta.app.ProyectoMoviles.adapters
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import es.elorrieta.app.ProyectoMoviles.R
 import es.elorrieta.app.ProyectoMoviles.room.entity.Workout
 
 class WorkoutsAdapter(
@@ -73,7 +74,8 @@ class WorkoutsAdapter(
             txtNivel.text = workout.level.toString()
 
             txtPorcentaje.text = "$porcentaje%"
-            txtCompletado.text = if (porcentaje == 100) itemView.context.getString(R.string.simbolo_completado) else itemView.context.getString(R.string.simbolo_no_completado)
+            txtCompletado.text = if (porcentaje == 100) itemView.context.getString(R.string.simbolo_completado) else itemView.context.getString(
+                R.string.simbolo_no_completado)
 
             if (!workout.video.isNullOrBlank()) {
                 btnVideo.visibility = View.VISIBLE
