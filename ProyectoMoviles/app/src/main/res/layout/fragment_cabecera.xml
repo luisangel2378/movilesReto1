@@ -11,7 +11,7 @@
     android:orientation="horizontal"
     android:paddingHorizontal="12dp"
     android:paddingVertical="8dp"
-    tools:context=".fragments.cabeceraFragment">
+    tools:context=".fragments.CabeceraFragment">
 
     <ImageView
         android:id="@+id/logo"

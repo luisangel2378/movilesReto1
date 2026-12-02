@@ -7,6 +7,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -134,7 +135,14 @@ class Ejercicios : AppCompatActivity() {
         btnFiltrar.setOnClickListener {
             val texto = etFiltro.text.toString().trim()
             if (::adapter.isInitialized) {
-                adapter.filtrar(texto)
+                val hayResultados = adapter.filtrar(texto)
+                if (!hayResultados) {
+                    Toast.makeText(
+                        this@Ejercicios,
+                        getString(R.string.no_hay_ejercicios_disponibles),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
         }
 
