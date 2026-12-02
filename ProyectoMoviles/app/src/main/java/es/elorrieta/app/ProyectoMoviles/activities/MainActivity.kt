@@ -48,10 +48,10 @@ class MainActivity : AppCompatActivity() {
             .setMaxStreams(1)
             .setAudioAttributes(audioAttributes)
             .build()
-        val soundID = soundPool.load(, R.raw.appintro, 1)
+        val soundID = soundPool.load(applicationContext, R.raw.appintro, 1)
         soundPool.setOnLoadCompleteListener { pool, sampleId, status ->
             if (status == 0 && sampleId == soundID) {
-                pool.play(soundID,)
+                pool.play(soundID, 1f, 1f, 1, 0, 1f)
             }
         }
 
