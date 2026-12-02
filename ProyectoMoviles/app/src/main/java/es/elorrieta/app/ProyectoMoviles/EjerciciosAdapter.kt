@@ -34,7 +34,10 @@ class EjerciciosAdapter (
 
         holder.tvDesc.text = ejercicio.desc
         holder.tvTiempo.text = "${ejercicio.time} s"
-        holder.tvCompletado.text = if (idsCompletados.contains(ejercicio.id)) "✔" else "✘"
+        holder.tvCompletado.text = holder.itemView.context.getString(
+            if (idsCompletados.contains(ejercicio.id)) R.string.simbolo_completado
+            else R.string.simbolo_no_completado
+        )
 
         holder.itemView.setOnClickListener {
             onClickEjercicio(ejercicio)

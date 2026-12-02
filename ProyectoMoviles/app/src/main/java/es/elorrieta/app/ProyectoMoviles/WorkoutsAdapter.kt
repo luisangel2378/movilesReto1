@@ -65,7 +65,7 @@ class WorkoutsAdapter(
             txtNivel.text = workout.level.toString()
 
             txtPorcentaje.text = "$porcentaje%"
-            txtCompletado.text = if (porcentaje == 100) "✔" else "✘"
+            txtCompletado.text = if (porcentaje == 100) itemView.context.getString(R.string.simbolo_completado) else itemView.context.getString(R.string.simbolo_no_completado)
 
             if (!workout.video.isNullOrBlank()) {
                 btnVideo.visibility = View.VISIBLE
