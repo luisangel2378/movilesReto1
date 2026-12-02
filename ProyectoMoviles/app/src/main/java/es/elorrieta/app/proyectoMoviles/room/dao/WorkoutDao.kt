@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import es.elorrieta.app.ProyectoMoviles.room.entity.Workout
+import es.elorrieta.app.ProyectoMoviles.room.entity.WorkoutData
 
 @Dao
 interface WorkoutDao {
@@ -14,7 +15,8 @@ interface WorkoutDao {
     @Query("select * from Workout order by level")
     fun getAllOrdered () : List<Workout>
 
-
+    @Query("SELECT name, level, video FROM Workout where id = :id")
+    suspend fun editarWorkout(id: Int): WorkoutData?
     @Query("select * from Workout where id= :id ")
     fun selectWorkout (id: Int) : List<Workout>
 
