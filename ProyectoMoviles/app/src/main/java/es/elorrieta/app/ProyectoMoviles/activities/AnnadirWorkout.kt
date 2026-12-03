@@ -50,12 +50,12 @@ class AnnadirWorkout : AppCompatActivity() {
         findViewById<Button>(R.id.btnAtrasAnnadirWorkouts).setOnClickListener {
             if (accion == "insert"){
                 val intent = Intent(this, Workouts::class.java)
-                intent.putExtra("Id Workout", intent.getIntExtra("id", 0))
+                intent.putExtra("Id workout", intent.getIntExtra("id", 0))
                 startActivity(intent)
 
             }else if (accion == "update"){
                 val intent = Intent(this, Ejercicios::class.java)
-                intent.putExtra("Id Workout", intent.getIntExtra("id", 0))
+                intent.putExtra("Id workout", intent.getIntExtra("id", 0))
                 startActivity(intent)
             }
             finish()
