@@ -16,6 +16,7 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.Spinner
 import android.widget.Switch
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -55,12 +56,13 @@ class Perfil : AppCompatActivity() {
         val birthdate = findViewById<EditText>(R.id.etdPerf)
         val swi = findViewById<Switch>(R.id.switch1)
         val perbtn = findViewById<ImageButton>(R.id.ivFotoPerfil)
-
+        val lvl = findViewById<TextView>(R.id.levelUserProfile)
         val appSes = application as AppSession
         nom.setText(appSes.usuActual?.firstName)
         ape.setText(appSes.usuActual?.lastName)
         emaa.setText(appSes.usuActual?.mail)
         birthdate.setText(appSes.usuActual?.birth)
+        lvl.text = getString(R.string.nivel, appSes.usuActual?.lvl)
         val bitmap = BitmapFactory.decodeFile(appSes.usuActual?.img)
         if (bitmap != null) {
             perbtn.setImageBitmap(bitmap)
@@ -90,8 +92,7 @@ class Perfil : AppCompatActivity() {
                 val idiomaGuardado = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2).ifEmpty { "es" }
 
                 if (codigoElegido != idiomaGuardado) {
-                    val appLocale = LocaleListCompat.forLanguageTags(codigoElegido)
-                    AppCompatDelegate.setApplicationLocales(appLocale)
+                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(codigoElegido))
                 }
             }
 
@@ -143,8 +144,8 @@ class Perfil : AppCompatActivity() {
         val btnActualizarPerfil = findViewById<Button>(R.id.btnActuPerf)
         btnActualizarPerfil.setOnClickListener {
 
-            val p1 = pass.text.toString()
-            val p2 = passcon.text.toString()
+            val pass1 = pass.text.toString()
+            val pass2 = passcon.text.toString()
             val nombre = nom.text.toString()
             val apellido = ape.text.toString()
             val correo = emaa.text.toString()
@@ -165,7 +166,7 @@ class Perfil : AppCompatActivity() {
                 Toast.makeText(this, getString(R.string.solo_debe_introducir_letras), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            if (p1 != p2) {
+            if (pass1 != pass2) {
                 Toast.makeText(this, getString(R.string.contrasena_no_coincide), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
@@ -190,13 +191,14 @@ class Perfil : AppCompatActivity() {
                         return@withContext false
                     }
 
-                    db.getClienteDao().updateProfile(usu.id, nombre, apellido, fecha, p2, correo, ruta, tema, idioma)
+                    db.getClienteDao().updateProfile(usu.id, nombre, apellido, fecha, pass2, correo, ruta, tema, idioma)
 
                     usu.firstName = nombre
                     usu.lastName = apellido
                     usu.mail = correo
                     usu.birth = fecha
                     usu.img = ruta
+                    usu.idiom = idioma
                     true
                 }
 
