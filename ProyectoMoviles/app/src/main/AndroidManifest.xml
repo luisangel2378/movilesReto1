@@ -18,7 +18,8 @@
         android:localeConfig="@xml/idiomas_config"
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Idiomas">
+        android:theme="@style/Theme.Idiomas"
+        tools:targetApi="33">
 
         <activity
             android:name=".activities.MainActivity"
