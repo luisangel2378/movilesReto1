@@ -62,7 +62,7 @@ class Workouts : AppCompatActivity() {
             annadir.visibility = View.VISIBLE
         }
         annadir.setOnClickListener {
-            val intent = Intent(this, AnnadirWorkout::class.java)
+            val intent = Intent(this, CRUDWorkout::class.java)
             intent.putExtra("accion", "insert")
             startActivity(intent)
         }
@@ -184,7 +184,7 @@ class Workouts : AppCompatActivity() {
             annadir.visibility = View.VISIBLE
         }
         annadir.setOnClickListener {
-            intent = Intent(this, AnnadirWorkout::class.java)
+            intent = Intent(this, CRUDWorkout::class.java)
             intent.putExtra("accion", "insert")
 
             startActivity(intent)

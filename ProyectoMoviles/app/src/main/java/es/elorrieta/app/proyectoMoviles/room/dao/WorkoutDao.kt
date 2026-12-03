@@ -21,7 +21,7 @@ interface WorkoutDao {
     fun selectWorkout (id: Int) : List<Workout>
 
     @Query("insert into Workout (name, level, video ) values (:name, :level, :video)")
-    fun insertWorkout (name: String, level: Int, video:String): Long
+    suspend fun insertWorkout (name: String, level: Int, video:String): Long
 
     @Insert
     suspend fun insertWorkouts(workout: List<Workout>):List<Long>

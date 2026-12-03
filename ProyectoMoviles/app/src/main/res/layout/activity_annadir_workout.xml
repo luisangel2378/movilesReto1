@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".activities.AnnadirWorkout">
+    tools:context=".activities.CRUDWorkout">
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentCabecera"

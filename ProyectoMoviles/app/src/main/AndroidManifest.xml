@@ -51,7 +51,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activities.AnnadirWorkout"
+            android:name=".activities.CRUDWorkout"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -63,6 +63,11 @@
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
 
+        <activity
+            android:name=".activities.CRUDEjercicios"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+            
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
             android:enabled="false"

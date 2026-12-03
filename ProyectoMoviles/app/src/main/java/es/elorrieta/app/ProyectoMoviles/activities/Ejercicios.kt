@@ -110,7 +110,7 @@ class Ejercicios : AppCompatActivity() {
                     db.getWorkoutDao().editarWorkout(idWorkout)
                 }
                 if (resultado != null) {
-                    val intent = Intent(this@Ejercicios, AnnadirWorkout::class.java)
+                    val intent = Intent(this@Ejercicios, CRUDWorkout::class.java)
                     intent.putExtra("name", resultado.name)
                     intent.putExtra("level", resultado.level)
                     intent.putExtra("video", resultado.video)
@@ -127,7 +127,9 @@ class Ejercicios : AppCompatActivity() {
 
         }
         findViewById<Button>(R.id.btnAnnadirEjercicio).setOnClickListener {
-
+            val intent = Intent(this, CRUDEjercicios::class.java)
+            intent.putExtra("idWorkout",idWorkout)
+            intent.putExtra("accion", "insert")
         }
         findViewById<Button>(R.id.btnEliminarWorkoutEjercicios).setOnClickListener {
             AlertDialog.Builder(this).setTitle(getString(R.string.eliminar))
