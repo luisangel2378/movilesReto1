@@ -20,7 +20,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Idiomas"
         tools:targetApi="33">
-
         <activity
             android:name=".activities.MainActivity"
             android:exported="true"
@@ -73,6 +72,10 @@
                 android:value="true" />
         </service>
 
+        <activity
+            android:name=".activities.BORRAR"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
