@@ -1,5 +1,6 @@
 package es.elorrieta.app.ProyectoMoviles.activities
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -75,27 +76,32 @@ class CRUDEjercicios : AppCompatActivity() {
 
             }
             lifecycleScope.launch {
+                var error : String? = null
                 withContext(Dispatchers.IO) {
                     try {
                         db.getEjercicioDao().updateEjercicio(nombre, desc, time, idEjercicio)
-                        Toast.makeText(
-                            this@CRUDEjercicios,
-                            "Se ha modificado correctamente",
-                            Toast.LENGTH_LONG
-                        ).show()
-                        finish()
+
+
                     }catch (e : Exception){
-                        Toast.makeText(
-                            this@CRUDEjercicios,
-                            "Error al actualizar: ${e.message}",
-                            Toast.LENGTH_LONG
-                        ).show()
+                        error = e.message
 
                     }
 
                 }
-
-
+                if (error == null){
+                    Toast.makeText(
+                        this@CRUDEjercicios,
+                        "Se ha modificado correctamente",
+                        Toast.LENGTH_LONG
+                    ).show()
+                    finish()
+                }else{
+                    Toast.makeText(
+                        this@CRUDEjercicios,
+                        "Error al actualizar: ${error}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
             }
         }
 
@@ -142,6 +148,10 @@ class CRUDEjercicios : AppCompatActivity() {
 
         }
         findViewById<Button>(R.id.btnAtrasCRUDEjer).setOnClickListener {
+            val intent = Intent(this@CRUDEjercicios, Ejercicio::class.java)
+            intent.putExtra("Id workout", idWorkout)
+            intent.putExtra("Id ejercicio", idEjercicio)
+            startActivity(intent)
             finish()
         }
     }

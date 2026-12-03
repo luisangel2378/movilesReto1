@@ -74,7 +74,7 @@ class Ejercicio : AppCompatActivity() {
             intent.putExtra("idEjercicio", idEjercicio)
             intent.putExtra("idWorkout", idWorkout)
             startActivity(intent)
-
+            finish()
         }
         findViewById<Button>(R.id.btnEliminarEjer).setOnClickListener {
             AlertDialog.Builder(this).setTitle(getString(R.string.eliminar))
