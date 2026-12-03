@@ -43,7 +43,6 @@ class Workouts : AppCompatActivity() {
             insets
         }
         val appSes = application as AppSession
-        val db = appSes.db
         val idiomaUsuario = appSes.usuActual?.idiom ?: "es"
         val idiomaActual = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2).ifEmpty { "es" }
         if (idiomaActual != idiomaUsuario) {

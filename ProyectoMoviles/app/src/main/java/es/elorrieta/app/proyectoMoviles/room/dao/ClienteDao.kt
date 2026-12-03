@@ -24,10 +24,6 @@ interface ClienteDao {
     @Query("SELECT COUNT(*) FROM Client")
     suspend fun getClientCount(): Int
 
-    @Query("UPDATE Client SET idiom = :idiom WHERE id = :id")
-    suspend fun updateIdiom(id: Int, idiom: String)
-
-
     @Query("UPDATE Client SET " +
             "firstName = COALESCE(:firstName, firstName), " +
             "lastName = COALESCE(:lastName, lastName), " +
