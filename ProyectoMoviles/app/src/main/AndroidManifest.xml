@@ -20,7 +20,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Idiomas"
         tools:targetApi="33">
-
         <activity
             android:name=".activities.MainActivity"
             android:exported="true"
@@ -52,7 +51,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activities.AnnadirWorkout"
+            android:name=".activities.CRUDWorkout"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -64,6 +63,11 @@
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
 
+        <activity
+            android:name=".activities.CRUDEjercicios"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+            
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
             android:enabled="false"
@@ -73,6 +77,10 @@
                 android:value="true" />
         </service>
 
+        <activity
+            android:name=".activities.BORRAR"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

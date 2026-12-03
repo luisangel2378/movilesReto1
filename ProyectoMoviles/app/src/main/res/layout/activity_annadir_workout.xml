@@ -6,8 +6,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+<<<<<<< HEAD
     tools:context=".activities.AnnadirWorkout"
     tools:ignore="VisualLintSystemUi">
+=======
+    tools:context=".activities.CRUDWorkout">
+>>>>>>> main
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentCabecera"

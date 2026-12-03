@@ -1,6 +1,8 @@
 package es.elorrieta.app.ProyectoMoviles.activities
 
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.SoundPool
 import android.os.Bundle
 import android.widget.ImageView
 import androidx.activity.enableEdgeToEdge
@@ -34,6 +36,21 @@ class MainActivity : AppCompatActivity() {
         }
 
         val bg = findViewById<ImageView>(R.id.ivBackgroundLogo)
+
+        val audioAttributes = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+        val soundPool = SoundPool.Builder()
+            .setMaxStreams(1)
+            .setAudioAttributes(audioAttributes)
+            .build()
+        val soundID = soundPool.load(applicationContext, R.raw.appintro, 1)
+        soundPool.setOnLoadCompleteListener { pool, sampleId, status ->
+            if (status == 0 && sampleId == soundID) {
+                pool.play(soundID, 1f, 1f, 1, 0, 1f)
+            }
+        }
 
         bg.animate()
             .scaleX(.3f)
@@ -297,9 +314,21 @@ class MainActivity : AppCompatActivity() {
     private suspend fun insertarCliente(){
         val lstClients = listOf(
             Client(
+                firstName = "null",
+                lastName = "null",
+                birth = "1970/01/01",
+                mail = "admin",
+                pass = "admin",
+                img = "",
+                typeUser = "admin",
+                theme = "claro",
+                idiom = "es",
+                lvl = 0
+            ),
+            Client(
                 firstName = "Carlos",
                 lastName = "Garcia",
-                birth = "1998-05-12",
+                birth = "1998/05/12",
                 mail = "carlos@gmail.com",
                 pass = "1234",
                 img = "carlos.jpg",
@@ -311,7 +340,7 @@ class MainActivity : AppCompatActivity() {
             Client(
                 firstName = "Laura",
                 lastName = "Martinez",
-                birth = "2000-08-23",
+                birth = "2000/08/23",
                 mail = "laura@gmail.com",
                 pass = "1234",
                 img = "laura.jpg",
@@ -323,7 +352,7 @@ class MainActivity : AppCompatActivity() {
             Client(
                 firstName = "Daniel",
                 lastName = "Lopez",
-                birth = "1995-02-17",
+                birth = "1995/02/17",
                 mail = "daniel@gmail.com",
                 pass = "1234",
                 img = "daniel.jpg",
@@ -335,7 +364,7 @@ class MainActivity : AppCompatActivity() {
             Client(
                 firstName = "Sara",
                 lastName = "Fernandez",
-                birth = "2002-11-04",
+                birth = "2002/11/04",
                 mail = "sara@gmail.com",
                 pass = "1234",
                 img = "sara.jpg",
@@ -347,7 +376,7 @@ class MainActivity : AppCompatActivity() {
             Client(
                 firstName = "Alejandro",
                 lastName = "Sanchez",
-                birth = "1999-07-30",
+                birth = "1999/07/30",
                 mail = "alejandro@gmail.com",
                 pass = "1234",
                 img = "alejandro.jpg",

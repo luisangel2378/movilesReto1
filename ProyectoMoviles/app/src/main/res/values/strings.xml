@@ -73,9 +73,10 @@
     <string name="nombre">Nombre</string>
     <string name="simbolo_completado" translatable="false">✔</string>
     <string name="simbolo_no_completado" translatable="false">✘</string>
-    <string name="nivelFueraRangos" >El nivel tiene que estar entre o y 3 (incluidos)</string>
+    <string name="nivelFueraRangos">El nivel tiene que estar entre o y 3 (incluidos)</string>
     <string name="workoutAnadido">Workout añadido correctamente</string>
-    <string name="workoutExistente">Este workout ya ha sido registrado</string>
+    <string name="workoutExistente">Este workout ya ha sido registrado anteriormente</string>
+    <string name="ejercicioExistente">Este ejercicio ya ha sido registrado anteriormente</string>
     <string name="no_hay_workouts_disponibles">Error: No hay workouts disponibles</string>
     <string name="a_adir_workout">Añadir Workout</string>
     <string name="workouts">Workouts</string>
@@ -103,6 +104,13 @@
     <string name="estas_seguro_de_querer_eliminar_el_workout">Estas seguro de querer eliminar el workout?</string>
     <string name="estas_seguro_de_querer_eliminar_el_ejercicio">Estas seguro de querer eliminar el ejercicio?</string>
     <string name="ejerEliminado">Ejercicio eliminado correctamente</string>
+    <string name="tiempo">Tiempo:</string>
+    <string name="idWorkout">Id Workout:</string>
+    <string name="tiempoIncorrecto">El tiempo debe ser superior a 0</string>
+    <string name="ejercicioAnadido">Ejercicio añadido con exito</string>
+
+
+
     <string name="confirmar">Confirmar</string>
     <string name="cancelar">Cancelar</string>
     <string name="guardar">Guardar</string>
