@@ -7,6 +7,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -102,9 +103,28 @@ class Ejercicios : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btnEditarWorkout).setOnClickListener {
-            val intent = Intent(this, EditarWorkout::class.java)
-            startActivity(intent)
-            finish()
+
+            lifecycleScope.launch {
+
+                val resultado = withContext(Dispatchers.IO) {
+                    db.getWorkoutDao().editarWorkout(idWorkout)
+                }
+                if (resultado != null) {
+                    val intent = Intent(this@Ejercicios, AnnadirWorkout::class.java)
+                    intent.putExtra("name", resultado.name)
+                    intent.putExtra("level", resultado.level)
+                    intent.putExtra("video", resultado.video)
+
+                    intent.putExtra("id", idWorkout)
+                    intent.putExtra("accion", "update")
+
+                    startActivity(intent)
+                    finish()
+                }
+
+            }
+
+
         }
         findViewById<Button>(R.id.btnAnnadirEjercicio).setOnClickListener {
 
@@ -134,7 +154,14 @@ class Ejercicios : AppCompatActivity() {
         btnFiltrar.setOnClickListener {
             val texto = etFiltro.text.toString().trim()
             if (::adapter.isInitialized) {
-                adapter.filtrar(texto)
+                val hayResultados = adapter.filtrar(texto)
+                if (!hayResultados) {
+                    Toast.makeText(
+                        this@Ejercicios,
+                        getString(R.string.no_hay_ejercicios_disponibles),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
         }
 
