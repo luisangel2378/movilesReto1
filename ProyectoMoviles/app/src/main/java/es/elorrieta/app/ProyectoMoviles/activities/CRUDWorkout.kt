@@ -17,7 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class AnnadirWorkout : AppCompatActivity() {
+class CRUDWorkout : AppCompatActivity() {
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -89,14 +89,14 @@ class AnnadirWorkout : AppCompatActivity() {
                         db.getWorkoutDao().updateWorkout(nombre, level, video, idWorkout)
                     }
                     Toast.makeText(
-                        this@AnnadirWorkout,
+                        this@CRUDWorkout,
                         "Se ha modificado correctamente",
                         Toast.LENGTH_LONG
                     ).show()
 
                 }catch (e : Exception){
                     Toast.makeText(
-                        this@AnnadirWorkout,
+                        this@CRUDWorkout,
                         "Error al actualizar: ${e.message}",
                         Toast.LENGTH_LONG
                     ).show()
@@ -135,21 +135,20 @@ class AnnadirWorkout : AppCompatActivity() {
                 val existe = db.getWorkoutDao().workoutExists(nombre, level)
 
                 if (existe) {
-
-                    db.getWorkoutDao().insertWorkout(nombre, level, video)
                     Toast.makeText(
-                        this@AnnadirWorkout,
+                        this@CRUDWorkout,
                         getString(R.string.workoutExistente), Toast.LENGTH_SHORT
                     ).show()
                     return@launch
                 }
                 db.getWorkoutDao().insertWorkout(nombre, level, video)
                 Toast.makeText(
-                    this@AnnadirWorkout,
+                    this@CRUDWorkout,
                     getString(R.string.workoutAnadido), Toast.LENGTH_SHORT
                 ).show()
                 return@launch
             }
+
         }
 
     }

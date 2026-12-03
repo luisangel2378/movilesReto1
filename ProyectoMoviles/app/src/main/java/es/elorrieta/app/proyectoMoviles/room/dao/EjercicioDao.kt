@@ -4,6 +4,9 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
+import es.elorrieta.app.ProyectoMoviles.room.entity.EjercicioData
+import es.elorrieta.app.ProyectoMoviles.room.entity.WorkoutData
+
 @Dao
 interface EjercicioDao {
 
@@ -31,7 +34,12 @@ interface EjercicioDao {
     @Query("SELECT * FROM Ejercicio WHERE wID = :workoutId ORDER BY id ASC")
     fun getEjerciciosPorWorkout(workoutId: Int): List<Ejercicio>
 
-    @Query("SELECT * FROM Ejercicio WHERE id = :id")
-    fun getEjercicioById(id: Int): Ejercicio?
-    
+    @Query("SELECT name,`desc`, time FROM Ejercicio WHERE id = :id")
+    suspend fun getEjercicioById(id: Int): EjercicioData?
+
+    @Query("select * from Ejercicio WHERE id = :id")
+    fun ejerExists(id: Int): Boolean
+
+
+
 }

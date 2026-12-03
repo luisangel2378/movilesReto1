@@ -10,7 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
-import es.elorrieta.app.ProyectoMoviles.activities.AnnadirWorkout
+import es.elorrieta.app.ProyectoMoviles.activities.CRUDWorkout
 import es.elorrieta.app.ProyectoMoviles.utilities.AppSession
 import es.elorrieta.app.ProyectoMoviles.activities.Ejercicio
 import es.elorrieta.app.ProyectoMoviles.activities.Ejercicios
@@ -60,7 +60,7 @@ class CabeceraFragment : Fragment() {
             is Workouts -> getString(R.string.workouts)
             is Ejercicios -> getString(R.string.ejercicios)
             is Ejercicio -> getString(R.string.detalle_ejercicio)
-            is AnnadirWorkout -> getString(R.string.a_adir_workout)
+            is CRUDWorkout -> getString(R.string.a_adir_workout)
             else -> getString(R.string.mi_aplicaci_n)
         }
         view.findViewById<TextView>(R.id.tvPantallaNombre).text = title
