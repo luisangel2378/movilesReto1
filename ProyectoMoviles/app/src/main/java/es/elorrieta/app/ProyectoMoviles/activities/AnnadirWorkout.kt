@@ -19,7 +19,7 @@ import kotlinx.coroutines.withContext
 
 class AnnadirWorkout : AppCompatActivity() {
 
-
+    private var idWorkout: Int = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -29,8 +29,10 @@ class AnnadirWorkout : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        idWorkout = intent.getIntExtra("Id workout", 0)
         val accion =  intent.getStringExtra("accion")
         if (accion == "update"){
+            idWorkout = intent.getIntExtra("id", 0)
             findViewById<Button>(R.id.btnModificar).visibility = View.VISIBLE
             findViewById<Button>(R.id.btnGuardar).visibility = View.GONE
             val nombre = intent.getStringExtra("name")
@@ -41,6 +43,7 @@ class AnnadirWorkout : AppCompatActivity() {
             findViewById<EditText>(R.id.editTextVideo).setText(video)
 
         }else if ( accion == "insert"){
+            idWorkout = intent.getIntExtra("Id workout", 0)
             findViewById<Button>(R.id.btnGuardar).visibility = View.VISIBLE
             findViewById<Button>(R.id.btnModificar).visibility = View.GONE
         }
@@ -50,12 +53,12 @@ class AnnadirWorkout : AppCompatActivity() {
         findViewById<Button>(R.id.btnAtrasAnnadirWorkouts).setOnClickListener {
             if (accion == "insert"){
                 val intent = Intent(this, Workouts::class.java)
-                intent.putExtra("Id workout", intent.getIntExtra("id", 0))
+                intent.putExtra("Id workout", idWorkout)
                 startActivity(intent)
 
             }else if (accion == "update"){
                 val intent = Intent(this, Ejercicios::class.java)
-                intent.putExtra("Id workout", intent.getIntExtra("id", 0))
+                intent.putExtra("Id workout", idWorkout)
                 startActivity(intent)
             }
             finish()
