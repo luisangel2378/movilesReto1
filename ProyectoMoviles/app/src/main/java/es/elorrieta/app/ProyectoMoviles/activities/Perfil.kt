@@ -91,8 +91,7 @@ class Perfil : AppCompatActivity() {
                 val idiomaGuardado = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2).ifEmpty { "es" }
 
                 if (codigoElegido != idiomaGuardado) {
-                    val appLocale = LocaleListCompat.forLanguageTags(codigoElegido)
-                    AppCompatDelegate.setApplicationLocales(appLocale)
+                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(codigoElegido))
                 }
             }
 
@@ -198,6 +197,7 @@ class Perfil : AppCompatActivity() {
                     usu.mail = correo
                     usu.birth = fecha
                     usu.img = ruta
+                    usu.idiom = idioma
                     true
                 }
 

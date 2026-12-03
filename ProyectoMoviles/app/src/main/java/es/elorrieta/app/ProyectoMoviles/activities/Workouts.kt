@@ -9,7 +9,9 @@ import android.widget.ImageButton
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.net.toUri
+import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
@@ -22,6 +24,7 @@ import es.elorrieta.app.ProyectoMoviles.utilities.db
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
 
 class Workouts : AppCompatActivity() {
 
@@ -41,6 +44,11 @@ class Workouts : AppCompatActivity() {
         }
         val appSes = application as AppSession
         val db = appSes.db
+        val idiomaUsuario = appSes.usuActual?.idiom ?: "es"
+        val idiomaActual = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2).ifEmpty { "es" }
+        if (idiomaActual != idiomaUsuario) {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(idiomaUsuario))
+        }
         val extraCliente = intent.getIntExtra("Id cliente", -1)
         idCliente = if (extraCliente > 0) extraCliente else (appSes.usuActual?.id ?: 0)
         recycler = findViewById(R.id.recyclerWorkouts)
