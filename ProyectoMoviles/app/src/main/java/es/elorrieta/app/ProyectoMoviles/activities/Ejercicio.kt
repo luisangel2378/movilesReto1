@@ -7,6 +7,7 @@ import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -65,8 +66,28 @@ class Ejercicio : AppCompatActivity() {
             findViewById<Button>(R.id.btnEditEjerc).visibility = View.VISIBLE
             findViewById<Button>(R.id.btnEliminarEjer).visibility = View.VISIBLE
         }
+        findViewById<Button>(R.id.btnEliminarEjer).setOnClickListener {
+            AlertDialog.Builder(this).setTitle(getString(R.string.eliminar))
+                .setMessage(getString(R.string.estas_seguro_de_querer_eliminar_el_ejercicio))
+                .setPositiveButton(getString(R.string.confirmar)) { _, _ ->
+                lifecycleScope.launch {
+                    withContext(Dispatchers.IO) {
+                        db.getEjercicioDao().deleteEjercicioID(idEjercicio)
+                    }
+                    Toast.makeText(
+                        this@Ejercicio,
+                        R.string.ejerEliminado,
+                        Toast.LENGTH_SHORT
+                    ).show()
 
+                    finish()
+                }
+            }.setNegativeButton(getString(R.string.cancelar), null)
+                .show()
+        }
     }
+
+
 
     @SuppressLint("SetTextI18n")
     private fun cargarDetalle() {
