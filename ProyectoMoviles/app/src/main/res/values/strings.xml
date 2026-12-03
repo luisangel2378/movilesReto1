@@ -101,6 +101,8 @@
     <string name="este_workout_est_vac_o_y_no_tiene_ejercicios_disponibles">Este workout está vacío y no tiene ejercicios disponibles</string>
     <string name="necesitas_nivel_para_hacer_este_workout">Necesitas nivel %1$d para hacer este workout</string>
     <string name="estas_seguro_de_querer_eliminar_el_workout">Estas seguro de querer eliminar el workout?</string>
+    <string name="estas_seguro_de_querer_eliminar_el_ejercicio">Estas seguro de querer eliminar el ejercicio?</string>
+    <string name="ejerEliminado">Ejercicio eliminado correctamente</string>
     <string name="confirmar">Confirmar</string>
     <string name="cancelar">Cancelar</string>
     <string name="guardar">Guardar</string>
