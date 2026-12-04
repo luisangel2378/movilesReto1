@@ -15,8 +15,12 @@ también reutilizamos los layouts del apartado cliente de modo que el entrenador
 aunque hemos nombrado identificadores y variables en castellano, hemos añadido esas palabras al diccionario del proyecto para evitar
 los warnings, sin embargo, reconocemos que lo mejor es hacer el código en inglés.
 
+En la parte de Registro tenemos comprobaciones de formato de correo electrónico y de nombre y apellido(solo letras). Debido a que se 
+llegó a un acuerdo en clase de que el entrenador no podía registrarse no incluimos al entrenador en el registro
+
 En el apartado de idioma hemos decidido incluir un tercer idioma, de modo que puedes cambiar entre:
-**Euskera**, **Inglés** y **Castellano**
+**Euskera**, **Inglés** y **Castellano** debido al tiempo limitado no hemos podido comprobar que todas las traducciones 
+sean completamente correctas.
 
 Para iniciar sesión en modo cliente puedes usar las credenciales:
 
