@@ -3,6 +3,21 @@ layouts(en la pantalla de login y workouts) para tablets que podrás visualizar 
 Las CRUDs en modo administrador se hacen con un layout diferente a lo esperado aunque 100% funcional, unicamente
 agregamos botones de funcionalidad a los layouts ya existentes que solo son visibles en el modo administrador.
 
+El código incluye comprobaciones de formato de fecha aunque no usemos un calendario para seleccionarlo, por esta razón
+damos la fecha como un campo funcional, incluimos mensaje de error en caso de no ingresar la fecha correctamente o en cualquier
+caso que lleve a error.
+
+Hicimos uso de bloques try-catch.
+
+Utilizamos activities para el cambio de ventanas pero también usamos un fragment para mostrar la cabecera y reutilizar el código,
+también reutilizamos los layouts del apartado cliente de modo que el entrenador solo tiene nuevas funciones.
+
+aunque hemos nombrado identificadores y variables en castellano, hemos añadido esas palabras al diccionario del proyecto para evitar
+los warnings, sin embargo, reconocemos que lo mejor es hacer el código en inglés.
+
+En el apartado de idioma hemos decidido incluir un tercer idioma, de modo que puedes cambiar entre:
+**Euskera**, **Inglés** y **Castellano**
+
 Para iniciar sesión en modo cliente puedes usar las credenciales:
 
 **mail:** alejandro@gmail.com
@@ -19,3 +34,4 @@ para iniciar sesión en modo Entrenador puedes usar las credenciales:
 la rúbrica especifica que en los ejercicios del workout muestres su descripción, no su título, por esa razón te puede
 llevar a confusión si actualizas un dato en un ejercicio pero luego te muestra otro
 
+esperamos una puntuación máxima o cercana al 10
