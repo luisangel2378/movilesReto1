@@ -22,8 +22,8 @@ interface EjercicioDao {
     @Query("delete from Ejercicio where id = :id")
     fun deleteEjercicioID(id: Int)
 
-    @Query("Update Ejercicio set name = :name, `desc` = :desc, time = :time where id = :wId")
-    fun updateEjercicio(name: String, desc: String, time: Int, wId: Int)
+    @Query("Update Ejercicio set name = :name, `desc` = :desc, time = :time where id = :id")
+    fun updateEjercicio(name: String, desc: String, time: Int, id: Int)
 
     @Insert
     suspend fun insertEjercicios(ejercicios: List<Ejercicio>)
