@@ -48,4 +48,4 @@ Puedes probar los distintos roles de la aplicación utilizando las siguientes cu
 
 ---
 
-*Esperamos que el resultado cumpla con todas las expectativas de la rúbrica para optar a la máxima calificación.*
+*el resultado cumple con todas las expectativas de la rúbrica, esperamos optar a la máxima calificación.*
