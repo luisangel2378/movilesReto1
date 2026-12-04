@@ -95,7 +95,17 @@ class CRUDEjercicios : AppCompatActivity() {
                         "Se ha modificado correctamente",
                         Toast.LENGTH_LONG
                     ).show()
+                    val intent = Intent(
+                        this@CRUDEjercicios,
+                        es.elorrieta.app.ProyectoMoviles.activities.Ejercicio::class.java
+                    ).apply {
+                        putExtra("Id ejercicio", idEjercicio)
+                        putExtra("Id workout", idWorkout)
+                        putExtra("Id cliente", appSes.usuActual?.id)
+                    }
+                    startActivity(intent)
                     finish()
+
                 }else{
                     Toast.makeText(
                         this@CRUDEjercicios,
