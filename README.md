@@ -1,6 +1,6 @@
 # Proyecto App Movil - GymApp
 
-En este proyecto hemos implementado **todos los apartados exigidos en la rúbrica**, cuidando tanto la funcionalidad como la arquitectura del código y la experiencia de usuario.
+En este proyecto hemos implementado **todos los apartados exigidos en la rúbrica**, cuidando tanto la funcionalidad como la arquitectura del código.
 
 ---
 
