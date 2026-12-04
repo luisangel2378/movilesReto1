@@ -1,45 +1,51 @@
-En este proyecto hicimos **todos** los apartados que pide la rúbrica incluyendo sonidos al iniciar la app y al pulsar botones,
-layouts(en la pantalla de login y workouts) para tablets que podrás visualizar si poner el móvil en modo horizontal.
-Las CRUDs en modo administrador se hacen con un layout diferente a lo esperado aunque 100% funcional, unicamente
-agregamos botones de funcionalidad a los layouts ya existentes que solo son visibles en el modo administrador.
+# Proyecto App Android - Gestión de Workouts
 
-El código incluye comprobaciones de formato de fecha aunque no usemos un calendario para seleccionarlo, por esta razón
-damos la fecha como un campo funcional, incluimos mensaje de error en caso de no ingresar la fecha correctamente o en cualquier
-caso que lleve a error.
+En este proyecto hemos implementado **todos los apartados exigidos en la rúbrica**, cuidando tanto la funcionalidad como la arquitectura del código y la experiencia de usuario.
 
-Hicimos uso de bloques try-catch.
+---
 
-Utilizamos activities para el cambio de ventanas pero también usamos un fragment para mostrar la cabecera y reutilizar el código,
-también reutilizamos los layouts del apartado cliente de modo que el entrenador solo tiene nuevas funciones.
+## Características Principales
 
-aunque hemos nombrado identificadores y variables en castellano, hemos añadido esas palabras al diccionario del proyecto para evitar
-los warnings, sin embargo, reconocemos que lo mejor es hacer el código en inglés.
+* **Efectos de sonido:** Feedback auditivo al iniciar la aplicación y al interactuar con los botones.
+* **Diseño Responsive (Tablets):** Layouts adaptados para pantallas grandes en las vistas de *Login* y *Workouts* (visualizables colocando el dispositivo móvil en modo horizontal).
+* **Soporte Multi-idioma:** Cambio dinámico entre **Castellano**, **Euskera** e **Inglés**. *(Nota: Debido a limitaciones de tiempo, es posible que alguna traducción requiera revisión).*
+* **Modo Claro / Oscuro:** Personalización visual persistente en la aplicación.
+* **Lógica de Progreso en Ejercicios:** Siguiendo las indicaciones de clase, no es posible completar un ejercicio sin haber terminado los anteriores. Por ello, al marcar un ejercicio como completado (ej. el ejercicio 4), se marcan automáticamente como completados todos los previos (1, 2 y 3).
 
-En la parte de Registro tenemos comprobaciones de formato de correo electrónico y de nombre y apellido(solo letras). Debido a que se 
-llegó a un acuerdo en clase de que el entrenador no podía registrarse no incluimos al entrenador en el registro
+---
 
-En el apartado de idioma hemos decidido incluir un tercer idioma, de modo que puedes cambiar entre:
-**Euskera**, **Inglés** y **Castellano** debido al tiempo limitado no hemos podido comprobar que todas las traducciones 
-sean completamente correctas.
+## Credenciales de Prueba
 
-Para iniciar sesión en modo cliente puedes usar las credenciales:
+Puedes probar los distintos roles de la aplicación utilizando las siguientes cuentas:
 
-**mail:** alejandro@gmail.com
-**password:** 1234
+| Rol | Correo Electrónico | Contraseña |
+| :--- | :--- | :--- |
+| **Cliente** | `alejandro@gmail.com` | `1234` |
+| **Entrenador (Admin)** | `carlos@gmail.com` | `1234` |
 
-Al marcar los ejercicios como completado seguimos la explicación dada en clase sobre la rúbrica que al no ser posible completar el ejercicio 4 si no tienes completado el 1, 2 y 3 marcamos como completado todos los anteriores al ejercicio que estamos marcando como completado en ese momento
+---
 
-para que el modo claro/oscuro pueda visualizarse y se guarde hace falta presionar el botón de actualizar datos,
-también para que el cambio de idioma sea persistente. Al ejecutar esta ación hace falta escribir la contraseña siempre
+## Detalles Técnicos y Arquitectura
 
-para iniciar sesión en modo Entrenador puedes usar las credenciales:
+* **Estructura del Proyecto:** Código organizado modularmente por paquetes según su responsabilidad (`activities`, `adapters`, `room`, etc.).
+* **Navegación y Reutilización:** Gestión de pantallas mediante *Activities*, apoyadas por el uso de un *Fragment* compartido para la cabecera. Además, se reutilizan los layouts del perfil cliente para el entrenador, habilitando controles adicionales de forma dinámica.
+* **Gestión CRUD (Modo Entrenador/Admin):** En lugar de crear vistas nuevas desde cero, las operaciones CRUD se integran sobre los layouts existentes mediante botones de acción que únicamente son visibles al iniciar sesión como entrenador.
+* **Control de Errores y Validaciones:**
+  * Uso de bloques `try-catch` para garantizar la estabilidad ante excepciones.
+  * **Registro:** Validación de formato de correo electrónico y restricción de solo letras para nombre y apellidos. *(Nota: Por acuerdo en clase, el registro está limitado exclusivamente a clientes; los entrenadores no pueden registrarse desde la app).*
+  * **Fechas:** Validación estricta del formato de fecha introducido manualmente (sin selector de calendario) con mensajes de error descriptivos ante entradas inválidas.
+* **Convenciones de Código:** Aunque los identificadores y variables se han nombrado en castellano, se han añadido al diccionario del proyecto para mantener el código limpio de *warnings* (siendo conscientes de que el estándar recomendado en la industria es el inglés).
 
-**mail:** carlos@gmail.com
-**password:** password: 1234
+---
 
-la rúbrica especifica que en los ejercicios del workout muestres su descripción, no su título, por esa razón te puede
-llevar a confusión si actualizas un dato en un ejercicio pero luego te muestra otro.
+## Notas Importantes de Uso
 
-El proyecto tiene una estructura de carpetas en la que separa y ordena por secciones: activities, adapters, room... etc  
+> **Persistencia de Ajustes (Idioma y Tema):**  
+> Para que los cambios de **modo claro/oscuro** o de **idioma** se apliquen y guarden de forma persistente, es necesario pulsar el botón **"Actualizar datos"**. Por seguridad, esta acción requerirá introducir siempre la contraseña actual del usuario.
 
-esperamos una puntuación máxima o cercana al 10
+> **Visualización de Ejercicios en Workouts:**  
+> Siguiendo estrictamente la rúbrica, en el listado de ejercicios se muestra su **descripción** y no su título. Ten esto en cuenta al editar un ejercicio como entrenador, ya que si modificas el título pero no la descripción, el cambio no será visible en dicha lista.
+
+---
+
+*Esperamos que el resultado cumpla con todas las expectativas de la rúbrica para optar a la máxima calificación.*
