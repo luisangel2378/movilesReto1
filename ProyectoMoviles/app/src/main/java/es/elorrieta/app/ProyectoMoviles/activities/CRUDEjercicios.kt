@@ -92,7 +92,7 @@ class CRUDEjercicios : AppCompatActivity() {
                 if (error == null){
                     Toast.makeText(
                         this@CRUDEjercicios,
-                        "Se ha modificado correctamente",
+                        getString(R.string.se_ha_modificado_correctamente),
                         Toast.LENGTH_LONG
                     ).show()
                     val intent = Intent(
@@ -109,7 +109,7 @@ class CRUDEjercicios : AppCompatActivity() {
                 }else{
                     Toast.makeText(
                         this@CRUDEjercicios,
-                        "Error al actualizar: ${error}",
+                        getString(R.string.error_al_actualizar),
                         Toast.LENGTH_LONG
                     ).show()
                 }
