@@ -6,12 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-<<<<<<< HEAD
-    tools:context=".activities.AnnadirWorkout"
-    tools:ignore="VisualLintSystemUi">
-=======
+    tools:ignore="VisualLintSystemUi"
     tools:context=".activities.CRUDWorkout">
->>>>>>> main
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentCabecera"
@@ -94,13 +90,13 @@
             android:ems="10"
             android:inputType="text"
             android:minHeight="48dp"
-            android:text="@string/tvVideo"
+            android:text=""
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.497"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:ignore="LabelFor,DuplicateSpeakableTextCheck" />
+            tools:ignore="LabelFor,DuplicateSpeakableTextCheck,SpeakableTextPresentCheck" />
 
         <EditText
             android:id="@+id/editTextNivel"
@@ -110,14 +106,14 @@
             android:ems="10"
             android:inputType="number"
             android:minHeight="48dp"
-            android:text="@string/tvNivel"
+            android:text=""
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.497"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.333"
-            tools:ignore="LabelFor,DuplicateSpeakableTextCheck" />
+            tools:ignore="LabelFor,DuplicateSpeakableTextCheck,SpeakableTextPresentCheck" />
 
         <EditText
             android:id="@+id/editTextNombre"
@@ -127,14 +123,14 @@
             android:ems="10"
             android:inputType="text"
             android:minHeight="48dp"
-            android:text="@string/nombre"
+            android:text=""
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.497"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.156"
-            tools:ignore="LabelFor,DuplicateSpeakableTextCheck" />
+            tools:ignore="LabelFor,DuplicateSpeakableTextCheck,SpeakableTextPresentCheck" />
 
         <Button
             android:id="@+id/btnGuardar"

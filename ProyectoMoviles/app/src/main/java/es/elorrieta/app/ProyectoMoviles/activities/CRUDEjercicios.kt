@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class CRUDEjercicios : AppCompatActivity() {
+    private var accion:String? = ""
     private var idWorkout = 0
     private var idEjercicio = 0
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,7 +35,7 @@ class CRUDEjercicios : AppCompatActivity() {
         idWorkout = intent.getIntExtra("idWorkout", 0)
         idEjercicio = intent.getIntExtra("idEjercicio", 0)
         findViewById<EditText>(R.id.etIDWork).isEnabled = false
-        val accion = intent.getStringExtra("accion")
+        accion = intent.getStringExtra("accion")
         if (accion == "insert") {
             findViewById<Button>(R.id.btnGuardarEjercicio).visibility = View.VISIBLE
             findViewById<Button>(R.id.btnModificarEjer).visibility = View.GONE
@@ -148,11 +149,19 @@ class CRUDEjercicios : AppCompatActivity() {
 
         }
         findViewById<Button>(R.id.btnAtrasCRUDEjer).setOnClickListener {
-            val intent = Intent(this@CRUDEjercicios, Ejercicio::class.java)
-            intent.putExtra("Id workout", idWorkout)
-            intent.putExtra("Id ejercicio", idEjercicio)
-            startActivity(intent)
-            finish()
+            if(accion == "insert") {
+                val intent = Intent(this@CRUDEjercicios, Ejercicios::class.java)
+                intent.putExtra("Id workout", idWorkout)
+                intent.putExtra("Id ejercicio", idEjercicio)
+                startActivity(intent)
+                finish()
+            }else if(accion == "update") {
+                val intent = Intent(this@CRUDEjercicios, Ejercicio::class.java)
+                intent.putExtra("Id workout", idWorkout)
+                intent.putExtra("Id ejercicio", idEjercicio)
+                startActivity(intent)
+                finish()
+            }
         }
     }
 

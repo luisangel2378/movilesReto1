@@ -108,12 +108,10 @@
     <string name="idWorkout">Id Workout:</string>
     <string name="tiempoIncorrecto">El tiempo debe ser superior a 0</string>
     <string name="ejercicioAnadido">Ejercicio añadido con exito</string>
-
-
-
     <string name="confirmar">Confirmar</string>
     <string name="cancelar">Cancelar</string>
     <string name="guardar">Guardar</string>
+    <string name="el_video_no_est_disponible">el video no está disponible</string>
 
 
 </resources>
