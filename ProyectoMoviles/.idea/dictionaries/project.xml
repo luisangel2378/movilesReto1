@@ -8,6 +8,7 @@
       <w>Atras</w>
       <w>Añadir</w>
       <w>Borrar</w>
+      <w>Botones</w>
       <w>Buscado</w>
       <w>Cliente</w>
       <w>Clientes</w>
@@ -32,10 +33,12 @@
       <w>Fuera</w>
       <w>GimnasioDB</w>
       <w>Guardado</w>
+      <w>Guardar</w>
       <w>Hechos</w>
       <w>Histórico</w>
       <w>Idioma</w>
       <w>Idiomas</w>
+      <w>Incorrecto</w>
       <w>Ingles</w>
       <w>Inicial</w>
       <w>Iniciar</w>
@@ -66,6 +69,7 @@
       <w>alguno</w>
       <w>annadir</w>
       <w>anteriores</w>
+      <w>anteriormente</w>
       <w>apelldios</w>
       <w>apellido</w>
       <w>apellidos</w>
@@ -104,8 +108,10 @@
       <w>disponibles</w>
       <w>dont</w>
       <w>editar</w>
+      <w>ejer</w>
       <w>ejercicio</w>
       <w>ejercicios</w>
+      <w>eliminado</w>
       <w>eliminar</w>
       <w>elorrieta</w>
       <w>emaa</w>
@@ -117,6 +123,7 @@
       <w>están</w>
       <w>euskera</w>
       <w>existe</w>
+      <w>exito</w>
       <w>fecha</w>
       <w>filtrar</w>
       <w>filtro</w>
@@ -125,6 +132,7 @@
       <w>foto</w>
       <w>fragmento</w>
       <w>gimnasiodb</w>
+      <w>guardar</w>
       <w>hecho</w>
       <w>hechos</w>
       <w>idioma</w>
@@ -163,6 +171,8 @@
       <w>registrate</w>
       <w>registro</w>
       <w>rellena</w>
+      <w>resultado</w>
+      <w>resultados</w>
       <w>salir</w>
       <w>segs</w>
       <w>seguro</w>

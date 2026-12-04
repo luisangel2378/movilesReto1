@@ -59,6 +59,11 @@ class Ejercicio : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btnSalirEje).setOnClickListener {
+            val intent = Intent(this@Ejercicio, Ejercicios::class.java).apply {
+                putExtra("Id workout", idWorkout)
+                putExtra("Id cliente", idCliente)
+            }
+            startActivity(intent)
             finish()
         }
         val user = appSes.usuActual
@@ -89,7 +94,11 @@ class Ejercicio : AppCompatActivity() {
                         R.string.ejerEliminado,
                         Toast.LENGTH_SHORT
                     ).show()
-
+                    val intent = Intent(this@Ejercicio, Ejercicios::class.java).apply {
+                        putExtra("Id workout", idWorkout)
+                        putExtra("Id cliente", idCliente)
+                    }
+                    startActivity(intent)
                     finish()
                 }
             }.setNegativeButton(getString(R.string.cancelar), null)

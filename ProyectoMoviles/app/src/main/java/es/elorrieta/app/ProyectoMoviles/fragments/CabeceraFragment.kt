@@ -16,6 +16,7 @@ import es.elorrieta.app.ProyectoMoviles.activities.Ejercicio
 import es.elorrieta.app.ProyectoMoviles.activities.Ejercicios
 import es.elorrieta.app.ProyectoMoviles.activities.Perfil
 import es.elorrieta.app.ProyectoMoviles.R
+import es.elorrieta.app.ProyectoMoviles.activities.CRUDEjercicios
 import es.elorrieta.app.ProyectoMoviles.activities.Workouts
 
 
@@ -61,6 +62,7 @@ class CabeceraFragment : Fragment() {
             is Ejercicios -> getString(R.string.ejercicios)
             is Ejercicio -> getString(R.string.detalle_ejercicio)
             is CRUDWorkout -> getString(R.string.a_adir_workout)
+            is CRUDEjercicios -> getString(R.string.panel_ejercicios)
             else -> getString(R.string.mi_aplicaci_n)
         }
         view.findViewById<TextView>(R.id.tvPantallaNombre).text = title
@@ -68,22 +70,11 @@ class CabeceraFragment : Fragment() {
         view.findViewById<TextView>(R.id.tvNivelCabecera).text = getString(R.string.nivel, appSes.usuActual?.lvl)
     }
 
-
-    companion object {
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            CabeceraFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
-    }
     @SuppressLint("SetTextI18n")
     override fun onResume() {
         super.onResume()
         val appSes = requireActivity().application as AppSession
-        view?.findViewById<TextView>(R.id.tvNivelCabecera)?.text = "nivel: ${appSes.usuActual?.lvl}"
+        view?.findViewById<TextView>(R.id.tvNivelCabecera)?.text = getString(R.string.nivel, appSes.usuActual?.lvl)
         val perbtn = view?.findViewById<ImageButton>(R.id.btnPerfil)
         val bitmap = BitmapFactory.decodeFile(appSes.usuActual?.img)
         if (bitmap != null) {

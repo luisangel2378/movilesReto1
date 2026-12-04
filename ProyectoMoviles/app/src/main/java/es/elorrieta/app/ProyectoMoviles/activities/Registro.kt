@@ -123,6 +123,7 @@ class Registro : AppCompatActivity() {
             if(!verif.verMail(mail)){
                 Toast.makeText(this,
                     getString(R.string.debe_ingresar_un_mail_v_lido), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
 
             lifecycleScope.launch {

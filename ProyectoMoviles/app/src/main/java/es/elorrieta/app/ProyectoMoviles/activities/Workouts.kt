@@ -43,7 +43,6 @@ class Workouts : AppCompatActivity() {
             insets
         }
         val appSes = application as AppSession
-        val db = appSes.db
         val idiomaUsuario = appSes.usuActual?.idiom ?: "es"
         val idiomaActual = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2).ifEmpty { "es" }
         if (idiomaActual != idiomaUsuario) {
@@ -172,6 +171,9 @@ class Workouts : AppCompatActivity() {
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }
+                        }else{
+                            Toast.makeText(this@Workouts,
+                                getString(R.string.el_video_no_est_disponible), Toast.LENGTH_SHORT).show()
                         }
                     }
                 }

@@ -78,7 +78,7 @@
     <string name="workoutExistente">Este workout ya ha sido registrado anteriormente</string>
     <string name="ejercicioExistente">Este ejercicio ya ha sido registrado anteriormente</string>
     <string name="no_hay_workouts_disponibles">Error: No hay workouts disponibles</string>
-    <string name="a_adir_workout">Añadir Workout</string>
+    <string name="a_adir_workout">Panel Workout</string>
     <string name="workouts">Workouts</string>
     <string name="mi_aplicaci_n">Mi aplicación</string>
     <string name="no_hay_navegador_disponible">No hay navegador disponible</string>
@@ -108,12 +108,11 @@
     <string name="idWorkout">Id Workout:</string>
     <string name="tiempoIncorrecto">El tiempo debe ser superior a 0</string>
     <string name="ejercicioAnadido">Ejercicio añadido con exito</string>
-
-
-
     <string name="confirmar">Confirmar</string>
     <string name="cancelar">Cancelar</string>
     <string name="guardar">Guardar</string>
-
-
+    <string name="el_video_no_est_disponible">el video no está disponible</string>
+    <string name="panel_ejercicios">Panel Ejercicios</string>
+    <string name="se_ha_modificado_correctamente">Se ha modificado correctamente</string>
+    <string name="error_al_actualizar">Error al actualizar</string>
 </resources>

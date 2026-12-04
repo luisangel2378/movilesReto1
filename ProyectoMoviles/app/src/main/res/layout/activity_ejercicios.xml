@@ -6,7 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".activities.Ejercicios">
+    tools:context=".activities.Ejercicios"
+    tools:ignore="VisualLintSystemUi">
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentCabecera"
@@ -47,7 +48,7 @@
                 android:inputType="text"
                 android:minHeight="48dp"
                 android:textColor="?attr/colorOnSurface"
-                tools:ignore="TextContrastCheck" />
+                tools:ignore="TextContrastCheck,VisualLintTextFieldSize" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <ImageButton
@@ -116,7 +117,7 @@
                     android:textSize="20sp"
                     app:cornerRadius="26dp"
                     app:strokeColor="?attr/colorPrimary"
-                    tools:ignore="TextContrastCheck" />
+                    tools:ignore="TextContrastCheck,VisualLintButtonSize" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCompletarWorkout"
@@ -128,7 +129,8 @@
                     android:text="@string/simbolo_completado"
                     android:textColor="?attr/colorOnPrimary"
                     android:textSize="20sp"
-                    app:cornerRadius="26dp" />
+                    app:cornerRadius="26dp"
+                    tools:ignore="VisualLintButtonSize" />
             </LinearLayout>
 
             <LinearLayout
@@ -163,7 +165,7 @@
                     android:visibility="invisible"
                     app:cornerRadius="24dp"
                     app:strokeColor="?attr/colorError"
-                    tools:ignore="TextContrastCheck" />
+                    tools:ignore="TextContrastCheck,VisualLintButtonSize,VisualLintBounds" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnEditarWorkout"
@@ -180,7 +182,7 @@
                     android:visibility="invisible"
                     app:cornerRadius="24dp"
                     app:strokeColor="?attr/colorPrimary"
-                    tools:ignore="TextContrastCheck" />
+                    tools:ignore="TextContrastCheck,VisualLintButtonSize,VisualLintBounds" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAnnadirEjercicio"
@@ -195,7 +197,8 @@
                     android:textColor="?attr/colorOnPrimary"
                     android:textSize="12sp"
                     android:visibility="invisible"
-                    app:cornerRadius="24dp" />
+                    app:cornerRadius="24dp"
+                    tools:ignore="VisualLintButtonSize,VisualLintBounds" />
             </LinearLayout>
         </LinearLayout>
 

@@ -77,10 +77,6 @@
                 android:value="true" />
         </service>
 
-        <activity
-            android:name=".activities.BORRAR"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
