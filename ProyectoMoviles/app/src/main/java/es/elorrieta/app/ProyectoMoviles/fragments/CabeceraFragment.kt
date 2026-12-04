@@ -16,6 +16,7 @@ import es.elorrieta.app.ProyectoMoviles.activities.Ejercicio
 import es.elorrieta.app.ProyectoMoviles.activities.Ejercicios
 import es.elorrieta.app.ProyectoMoviles.activities.Perfil
 import es.elorrieta.app.ProyectoMoviles.R
+import es.elorrieta.app.ProyectoMoviles.activities.CRUDEjercicios
 import es.elorrieta.app.ProyectoMoviles.activities.Workouts
 
 
@@ -61,6 +62,7 @@ class CabeceraFragment : Fragment() {
             is Ejercicios -> getString(R.string.ejercicios)
             is Ejercicio -> getString(R.string.detalle_ejercicio)
             is CRUDWorkout -> getString(R.string.a_adir_workout)
+            is CRUDEjercicios -> getString(R.string.panel_ejercicios)
             else -> getString(R.string.mi_aplicaci_n)
         }
         view.findViewById<TextView>(R.id.tvPantallaNombre).text = title

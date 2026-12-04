@@ -75,7 +75,7 @@
     <string name="workoutExistente">Workout hau jada erregistratuta dago</string>
     <string name="ejercicioExistente">Ariketa hau jada erregistratuta dago</string>
     <string name="no_hay_workouts_disponibles">Errorea: ez dago workoutik</string>
-    <string name="a_adir_workout">Gehitu workouta</string>
+    <string name="a_adir_workout">Workout panela</string>
     <string name="workouts">Workoutak</string>
     <string name="mi_aplicaci_n">Nire aplikazioa</string>
     <string name="no_hay_navegador_disponible">Ez dago nabigatzailerik erabilgarri</string>
@@ -109,4 +109,5 @@
     <string name="cancelar">Utzi</string>
     <string name="guardar">Gorde</string>
     <string name="el_video_no_est_disponible">Bideoa ez dago erabilgarri</string>
+    <string name="panel_ejercicios">Ariketen panela</string>
 </resources>
