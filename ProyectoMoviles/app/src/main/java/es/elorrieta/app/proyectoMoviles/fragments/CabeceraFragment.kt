@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles.fragments
+package es.elorrieta.app.proyectoMoviles.fragments
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -10,14 +10,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
-import es.elorrieta.app.ProyectoMoviles.activities.CRUDWorkout
-import es.elorrieta.app.ProyectoMoviles.utilities.AppSession
-import es.elorrieta.app.ProyectoMoviles.activities.Ejercicio
-import es.elorrieta.app.ProyectoMoviles.activities.Ejercicios
-import es.elorrieta.app.ProyectoMoviles.activities.Perfil
-import es.elorrieta.app.ProyectoMoviles.R
-import es.elorrieta.app.ProyectoMoviles.activities.CRUDEjercicios
-import es.elorrieta.app.ProyectoMoviles.activities.Workouts
+import es.elorrieta.app.proyectoMoviles.activities.CRUDWorkout
+import es.elorrieta.app.proyectoMoviles.utilities.AppSession
+import es.elorrieta.app.proyectoMoviles.activities.Ejercicio
+import es.elorrieta.app.proyectoMoviles.activities.Ejercicios
+import es.elorrieta.app.proyectoMoviles.activities.Perfil
+import es.elorrieta.app.proyectoMoviles.R
+import es.elorrieta.app.proyectoMoviles.activities.CRUDEjercicios
+import es.elorrieta.app.proyectoMoviles.activities.Workouts
 
 
 private const val ARG_PARAM1 = "param1"

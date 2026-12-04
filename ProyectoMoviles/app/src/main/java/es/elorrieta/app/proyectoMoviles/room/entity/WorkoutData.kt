@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles.room.entity
+package es.elorrieta.app.proyectoMoviles.room.entity
 
 data class WorkoutData(
 

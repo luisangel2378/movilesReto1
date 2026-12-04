@@ -1,10 +1,10 @@
-package es.elorrieta.app.ProyectoMoviles.room.dao
+package es.elorrieta.app.proyectoMoviles.room.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
-import es.elorrieta.app.ProyectoMoviles.room.entity.Workout
-import es.elorrieta.app.ProyectoMoviles.room.entity.WorkoutData
+import es.elorrieta.app.proyectoMoviles.room.entity.Workout
+import es.elorrieta.app.proyectoMoviles.room.entity.WorkoutData
 
 @Dao
 interface WorkoutDao {

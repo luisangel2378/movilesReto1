@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles.activities
+package es.elorrieta.app.proyectoMoviles.activities
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -13,11 +13,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import es.elorrieta.app.ProyectoMoviles.R
-import es.elorrieta.app.ProyectoMoviles.room.entity.EjercicioHecho
-import es.elorrieta.app.ProyectoMoviles.room.entity.WorkoutHecho
-import es.elorrieta.app.ProyectoMoviles.utilities.AppSession
-import es.elorrieta.app.ProyectoMoviles.utilities.db
+import es.elorrieta.app.proyectoMoviles.R
+import es.elorrieta.app.proyectoMoviles.room.entity.EjercicioHecho
+import es.elorrieta.app.proyectoMoviles.room.entity.WorkoutHecho
+import es.elorrieta.app.proyectoMoviles.utilities.AppSession
+import es.elorrieta.app.proyectoMoviles.utilities.db
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

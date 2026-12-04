@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles.activities
+package es.elorrieta.app.proyectoMoviles.activities
 
 import android.content.Intent
 import android.media.AudioAttributes
@@ -10,13 +10,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import es.elorrieta.app.ProyectoMoviles.R
-import es.elorrieta.app.ProyectoMoviles.room.entity.Client
-import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
+import es.elorrieta.app.proyectoMoviles.R
+import es.elorrieta.app.proyectoMoviles.room.entity.Client
+import es.elorrieta.app.proyectoMoviles.room.roomDatabase.RoomDB
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import es.elorrieta.app.ProyectoMoviles.room.entity.Workout
-import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
+import es.elorrieta.app.proyectoMoviles.room.entity.Workout
+import es.elorrieta.app.proyectoMoviles.room.entity.Ejercicio
 
 class MainActivity : AppCompatActivity() {
     private lateinit var db: RoomDB
