@@ -8,10 +8,6 @@ import es.elorrieta.app.ProyectoMoviles.room.entity.WorkoutData
 
 @Dao
 interface WorkoutDao {
-    @Query("select * from Workout")
-    fun getAll () : List<Workout>
-
-
     @Query("select * from Workout order by level")
     fun getAllOrdered () : List<Workout>
 
@@ -34,9 +30,6 @@ interface WorkoutDao {
 
     @Query("SELECT COUNT(*) FROM Workout")
     suspend fun getWorkoutCount(): Int
-
-    @Query("DELETE FROM workout")
-    suspend fun deleteAllWorkouts()
 
     @Query("SELECT id FROM Workout ORDER BY id ASC")
     suspend fun getWorkoutID(): List<Long>

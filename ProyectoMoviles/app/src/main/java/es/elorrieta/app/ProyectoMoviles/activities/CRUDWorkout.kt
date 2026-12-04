@@ -93,14 +93,14 @@ class CRUDWorkout : AppCompatActivity() {
                     }
                     Toast.makeText(
                         this@CRUDWorkout,
-                        "Se ha modificado correctamente",
+                        getString(R.string.se_ha_modificado_correctamente),
                         Toast.LENGTH_LONG
                     ).show()
 
-                }catch (e : Exception){
+                }catch (_ : Exception){
                     Toast.makeText(
                         this@CRUDWorkout,
-                        "Error al actualizar: ${e.message}",
+                        getString(R.string.error_al_actualizar),
                         Toast.LENGTH_LONG
                     ).show()
                 }

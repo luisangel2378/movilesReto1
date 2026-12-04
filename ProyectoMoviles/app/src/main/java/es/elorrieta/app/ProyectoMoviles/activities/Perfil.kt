@@ -154,19 +154,24 @@ class Perfil : AppCompatActivity() {
             val idioma = codigosIdioma[spinner.selectedItemPosition]
             val bmp = imageBitmap
             val verif = Verificaciones()
-            if(!verif.verFecha(fecha)){
+
+            if (nombre.isBlank() || apellido.isBlank() || correo.isBlank() || fecha.isBlank() || pass1.isBlank() || pass2.isBlank()) {
+                Toast.makeText(this, getString(R.string.rellena_todos_los_campos), Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            else if(!verif.verFecha(fecha)){
                 Toast.makeText(this, getString(R.string.el_formato_de_fecha_debe_ser_aaaa_mm_dd), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            if(!verif.verMail(correo)){
+            else if(!verif.verMail(correo)){
                 Toast.makeText(this, getString(R.string.debe_ingresar_un_mail_v_lido), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            if(!verif.verText(nombre) || !verif.verText(apellido)){
+            else if(!verif.verText(nombre) || !verif.verText(apellido)){
                 Toast.makeText(this, getString(R.string.solo_debe_introducir_letras), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            if (pass1 != pass2) {
+            else if (pass1 != pass2) {
                 Toast.makeText(this, getString(R.string.contrasena_no_coincide), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
@@ -211,6 +216,10 @@ class Perfil : AppCompatActivity() {
                 AppCompatDelegate.setDefaultNightMode(
                     if (swi.isChecked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
                 )
+                val idiomaActivo = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2).ifEmpty { "es" }
+                if (idioma != idiomaActivo) {
+                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(idioma))
+                }
             }
         }
     }

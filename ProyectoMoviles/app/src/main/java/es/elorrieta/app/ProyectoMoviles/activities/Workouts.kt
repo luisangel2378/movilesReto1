@@ -171,6 +171,9 @@ class Workouts : AppCompatActivity() {
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }
+                        }else{
+                            Toast.makeText(this@Workouts,
+                                getString(R.string.el_video_no_est_disponible), Toast.LENGTH_SHORT).show()
                         }
                     }
                 }

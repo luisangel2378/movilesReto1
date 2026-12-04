@@ -4,6 +4,6 @@ data class WorkoutData(
 
     val name: String,
     val level: Int,
-    val video: String
+    val video: String?
 )
 

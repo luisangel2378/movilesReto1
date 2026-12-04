@@ -62,7 +62,7 @@
                     android:inputType="number"
                     android:minHeight="48dp"
                     android:textColor="?attr/colorOnSurface"
-                    tools:ignore="TextContrastCheck" />
+                    tools:ignore="TextContrastCheck,VisualLintTextFieldSize" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <ImageButton
