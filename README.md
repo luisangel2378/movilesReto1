@@ -36,6 +36,8 @@ para iniciar sesión en modo Entrenador puedes usar las credenciales:
 **password:** password: 1234
 
 la rúbrica especifica que en los ejercicios del workout muestres su descripción, no su título, por esa razón te puede
-llevar a confusión si actualizas un dato en un ejercicio pero luego te muestra otro
+llevar a confusión si actualizas un dato en un ejercicio pero luego te muestra otro.
+
+El proyecto tiene una estructura de carpetas en la que separa y ordena por secciones: activities, adapters, room... etc  
 
 esperamos una puntuación máxima o cercana al 10
