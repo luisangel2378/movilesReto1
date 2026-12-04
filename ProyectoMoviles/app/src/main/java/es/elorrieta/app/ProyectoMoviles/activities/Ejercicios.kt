@@ -90,6 +90,7 @@ class Ejercicios : AppCompatActivity() {
                             putExtra("Id cliente", idCliente)
                         }
                         startActivity(intent)
+
                     }
                 )
                 recycler.adapter = adapter

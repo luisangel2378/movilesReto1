@@ -211,6 +211,10 @@ class Perfil : AppCompatActivity() {
                 AppCompatDelegate.setDefaultNightMode(
                     if (swi.isChecked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
                 )
+                val idiomaActivo = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2).ifEmpty { "es" }
+                if (idioma != idiomaActivo) {
+                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(idioma))
+                }
             }
         }
     }
