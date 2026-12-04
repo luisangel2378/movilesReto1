@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles.activities
+package es.elorrieta.app.proyectoMoviles.activities
 
 import android.content.Intent
 import android.os.Bundle
@@ -17,10 +17,10 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import es.elorrieta.app.ProyectoMoviles.R
-import es.elorrieta.app.ProyectoMoviles.adapters.WorkoutsAdapter
-import es.elorrieta.app.ProyectoMoviles.utilities.AppSession
-import es.elorrieta.app.ProyectoMoviles.utilities.db
+import es.elorrieta.app.proyectoMoviles.R
+import es.elorrieta.app.proyectoMoviles.adapters.WorkoutsAdapter
+import es.elorrieta.app.proyectoMoviles.utilities.AppSession
+import es.elorrieta.app.proyectoMoviles.utilities.db
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

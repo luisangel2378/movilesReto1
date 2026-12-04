@@ -1,10 +1,10 @@
-package es.elorrieta.app.ProyectoMoviles.utilities
+package es.elorrieta.app.proyectoMoviles.utilities
 
 import android.app.Application
 import androidx.room.Room
-import es.elorrieta.app.ProyectoMoviles.R
-import es.elorrieta.app.ProyectoMoviles.room.entity.Client
-import es.elorrieta.app.ProyectoMoviles.room.roomDatabase.RoomDB
+import es.elorrieta.app.proyectoMoviles.R
+import es.elorrieta.app.proyectoMoviles.room.entity.Client
+import es.elorrieta.app.proyectoMoviles.room.roomDatabase.RoomDB
 
 val db: RoomDB
     get() = AppSession.instance.db

@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "es.elorrieta.app.ProyectoMoviles"
+    namespace = "es.elorrieta.app.proyectoMoviles"
     compileSdk {
         version = release(37)
     }

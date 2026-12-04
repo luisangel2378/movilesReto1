@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles.utilities
+package es.elorrieta.app.proyectoMoviles.utilities
 
 import android.util.Patterns
 
