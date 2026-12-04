@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles.activities
+package es.elorrieta.app.proyectoMoviles.activities
 
 import android.Manifest
 import android.graphics.Bitmap
@@ -27,9 +27,9 @@ import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import es.elorrieta.app.ProyectoMoviles.R
-import es.elorrieta.app.ProyectoMoviles.utilities.AppSession
-import es.elorrieta.app.ProyectoMoviles.utilities.Verificaciones
+import es.elorrieta.app.proyectoMoviles.R
+import es.elorrieta.app.proyectoMoviles.utilities.AppSession
+import es.elorrieta.app.proyectoMoviles.utilities.Verificaciones
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

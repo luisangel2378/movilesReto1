@@ -1,4 +1,4 @@
-package es.elorrieta.app.ProyectoMoviles.adapters
+package es.elorrieta.app.proyectoMoviles.adapters
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
@@ -6,8 +6,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import es.elorrieta.app.ProyectoMoviles.R
-import es.elorrieta.app.ProyectoMoviles.room.entity.Ejercicio
+import es.elorrieta.app.proyectoMoviles.R
+import es.elorrieta.app.proyectoMoviles.room.entity.Ejercicio
 
 class EjerciciosAdapter (
     private var listaCompleta: List<Ejercicio>,

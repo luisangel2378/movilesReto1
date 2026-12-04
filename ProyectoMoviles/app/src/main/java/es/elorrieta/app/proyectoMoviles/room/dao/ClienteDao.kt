@@ -1,9 +1,9 @@
-package es.elorrieta.app.ProyectoMoviles.room.dao
+package es.elorrieta.app.proyectoMoviles.room.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
-import es.elorrieta.app.ProyectoMoviles.room.entity.Client
+import es.elorrieta.app.proyectoMoviles.room.entity.Client
 
 @Dao
 interface ClienteDao {
