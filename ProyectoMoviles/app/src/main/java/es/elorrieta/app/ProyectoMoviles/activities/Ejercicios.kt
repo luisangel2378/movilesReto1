@@ -34,6 +34,7 @@ class Ejercicios : AppCompatActivity() {
     private var idWorkout: Int = 0
     private var idCliente: Int = 0
 
+    private var idEjercicio : Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -79,6 +80,7 @@ class Ejercicios : AppCompatActivity() {
                     listaCompleta = listaEjercicios,
                     idsCompletados = idsHechos,
                     onClickEjercicio = { ejercicio ->
+                        idEjercicio = ejercicio.id
                         val intent = Intent(
                             this@Ejercicios,
                             es.elorrieta.app.ProyectoMoviles.activities.Ejercicio::class.java
@@ -129,7 +131,9 @@ class Ejercicios : AppCompatActivity() {
         findViewById<Button>(R.id.btnAnnadirEjercicio).setOnClickListener {
             val intent = Intent(this, CRUDEjercicios::class.java)
             intent.putExtra("idWorkout",idWorkout)
+            intent.putExtra("idEjercicio", idEjercicio)
             intent.putExtra("accion", "insert")
+            startActivity(intent)
         }
         findViewById<Button>(R.id.btnEliminarWorkoutEjercicios).setOnClickListener {
             AlertDialog.Builder(this).setTitle(getString(R.string.eliminar))
@@ -145,10 +149,10 @@ class Ejercicios : AppCompatActivity() {
                         if (::adapter.isInitialized){
                             adapter.actualizarLista(listaEjercicios)
                         }
+                        val intent = Intent(this@Ejercicios,Workouts::class.java)
+                        startActivity(intent)
+                        finish()
                     }
-                    val intent = Intent(this,Workouts::class.java)
-                    startActivity(intent)
-                    finish()
                 }
                 .setNegativeButton(getString(R.string.cancelar), null)
                 .show()

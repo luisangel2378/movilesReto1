@@ -53,6 +53,7 @@ class Ejercicio : AppCompatActivity() {
             completarEjercicio()
         }
 
+
         btnDescompletar.setOnClickListener {
             desmarcarEjercicio()
         }
@@ -70,8 +71,10 @@ class Ejercicio : AppCompatActivity() {
         findViewById<Button>(R.id.btnEditEjerc).setOnClickListener {
             val intent = Intent(this, CRUDEjercicios::class.java)
             intent.putExtra("accion", "update")
+            intent.putExtra("idEjercicio", idEjercicio)
+            intent.putExtra("idWorkout", idWorkout)
             startActivity(intent)
-
+            finish()
         }
         findViewById<Button>(R.id.btnEliminarEjer).setOnClickListener {
             AlertDialog.Builder(this).setTitle(getString(R.string.eliminar))
