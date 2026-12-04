@@ -27,6 +27,8 @@ Para iniciar sesión en modo cliente puedes usar las credenciales:
 **mail:** alejandro@gmail.com
 **password:** 1234
 
+Al marcar los ejercicios como completado seguimos la explicación dada en clase sobre la rúbrica que al no ser posible completar el ejercicio 4 si no tienes completado el 1, 2 y 3 marcamos como completado todos los anteriores al ejercicio que estamos marcando como completado en ese momento
+
 para que el modo claro/oscuro pueda visualizarse y se guarde hace falta presionar el botón de actualizar datos,
 también para que el cambio de idioma sea persistente. Al ejecutar esta ación hace falta escribir la contraseña siempre
 
