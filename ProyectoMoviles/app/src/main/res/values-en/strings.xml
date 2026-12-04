@@ -110,4 +110,6 @@
     <string name="guardar">Save</string>
     <string name="el_video_no_est_disponible">The video is not available</string>
     <string name="panel_ejercicios">Exercises Panel</string>
+    <string name="se_ha_modificado_correctamente">Updated successfully</string>
+    <string name="error_al_actualizar">Error updating</string>
 </resources>

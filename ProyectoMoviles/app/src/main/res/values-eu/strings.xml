@@ -110,4 +110,6 @@
     <string name="guardar">Gorde</string>
     <string name="el_video_no_est_disponible">Bideoa ez dago erabilgarri</string>
     <string name="panel_ejercicios">Ariketen panela</string>
+    <string name="se_ha_modificado_correctamente">Ondo aldatu da</string>
+    <string name="error_al_actualizar">Errorea eguneratzean</string>
 </resources>
